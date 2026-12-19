@@ -2730,7 +2730,185 @@ export const RAJASTHAN_CET_12TH_ANSWER_KEY_2026: VacancyItem = {
   updatedAt: '2026-12-18'
 };
 
+export const RAILWAY_GROUP_D_35600_VACANCY_2026_NEWS: VacancyItem = {
+  id: 'railway-group-d-35600-vacancy-2026-news',
+  title: 'Railway Group D 35,600 Vacancy 2026 Approved: 15 Categories Post Breakup, NWR 1,354 Posts & Indent Schedule',
+  titleHi: 'रेलवे ग्रुप-D के 35,600 पदों पर जल्द आएगी भर्ती: रेल मंत्रालय ने दी मंजूरी, 15 श्रेणियों व उत्तर पश्चिम रेलवे (1,354 पद) का पूरा विवरण',
+  shortTitle: 'Railway Group D 35,600 Posts News 2026',
+  shortTitleHi: 'रेलवे ग्रुप-D 35,600 पदों पर जल्द भर्ती (मंजूरी मिली)',
+  organization: 'Railway Board',
+  department: 'Railway Board, Ministry of Railways, Government of India',
+  departmentHi: 'रेलवे बोर्ड, रेल मंत्रालय, भारत सरकार',
+  advtNo: 'Level-1 (Group D) Approval — 2026',
+  category: 'news',
+  tags: [
+    'news',
+    'latest news',
+    'railway group d 35600 vacancy 2026',
+    'railway level 1 recruitment 2026',
+    'north western railway 1354 posts',
+    'rrb ajmer group d news',
+    '10th pass railway job'
+  ],
+  isTrending: true,
+  isHighDemand: true,
+  isHot: true,
+  isNew: true,
+  clicksCount: 19200,
+  savesCount: 4480,
+  totalPosts: '35,600 पद (स्वीकृत / जल्द अधिसूचना)',
+  postName: 'Railway Level-1 (Group D) — 15 Categories (Track Maintainer, Pointsman, Assistant S&T, C&W, Workshop & Others)',
+  postNameHi: 'रेलवे लेवल-1 (ग्रुप-डी) — 15 श्रेणियां (ट्रैक मेंटेनर, पॉइंट्समैन, असिस्टेंट एसएंडटी, सीएंडडब्ल्यू, वर्कशॉप व अन्य)',
+  qualification: ['10th', 'ITI/Diploma'],
+  qualificationDetails: '10th Pass / or ITI equivalent (final eligibility criteria to be confirmed in the official RRB notification).',
+  qualificationDetailsHi: '10वीं पास / या ITI समकक्ष (अंतिम विस्तृत योग्यता आधिकारिक RRB अधिसूचना जारी होने पर स्पष्ट होगी)।',
+  briefSummary: 'The Railway Board (Ministry of Railways) has approved recruitment to 35,600 Level-1 (Group D) posts across 15 categories in 2026, including 1,354 posts for North Western Railway. Zonal railways are completing the final online indent process between 18 and 26 December 2026, after which the nodal RRB process will begin.',
+  briefSummaryHi: 'रेलवे में नौकरी की तैयारी कर रहे युवाओं के लिए बड़ी खबर है। रेल मंत्रालय (रेलवे बोर्ड) ने वर्ष 2026 में लेवल-1 (ग्रुप डी) श्रेणी के 35,600 पदों पर भर्ती को मंजूरी दे दी है। भर्ती 15 अलग-अलग श्रेणियों में होगी, जिसमें ट्रैक मेंटेनर (14,000) और पॉइंट्समैन (12,000) के पद सबसे अधिक हैं। उत्तर पश्चिम रेलवे के हिस्से में कुल 1,354 पद स्वीकृत किए गए हैं।',
+  description: 'Railway Group D (Level-1) 35,600 posts approved by Railway Board for 2026 across 15 categories. Check category-wise vacancies (Track Maintainer 14,000, Pointsman 12,000, Asst S&T 3,000), North Western Railway 1,354 posts, indent schedule (18–26 Dec), and inter-railway transfer details.',
+  descriptionHi: 'रेलवे बोर्ड ने वर्ष 2026 में लेवल-1 (ग्रुप डी) के कुल 35,600 पदों को मंजूरी दे दी है और इन पदों पर भर्ती की अधिसूचना जल्द जारी की जा सकती है।\n\n• प्रमुख श्रेणियां: ट्रैक मेंटेनर (14,000), पॉइंट्समैन (12,000), असिस्टेंट एसएंडटी (3,000), असिस्टेंट सीएंडडब्ल्यू (1,300) और असिस्टेंट वर्कशॉप (1,300) सहित कुल 15 श्रेणियों में पद स्वीकृत हैं। शेष पद इलेक्ट्रिकल, इंजीनियरिंग, मैकेनिकल, जनरल और अकाउंट्स विभाग की विभिन्न श्रेणियों में रखे गए हैं।\n• उत्तर पश्चिम रेलवे (NWR) के हिस्से में 1,354 पद: जोनवार वितरण सूची के अनुसार उत्तर पश्चिम रेलवे के लिए लेवल-1 के कुल 1,354 पद स्वीकृत किए गए हैं। आदेश में RRB अजमेर के लिए अलग से कुल पदों का आंकड़ा नहीं दिया गया है, बल्कि जोनवार स्वीकृत पदों का विवरण दिया गया है।\n• अब जोनल रेलवे भेजेंगे अंतिम मांग: सभी जोनल रेलवे और उत्पादन इकाइयों को तत्काल अंतिम इंडेंट तैयार कर ऑनलाइन इंडेंट मैनेजमेंट सिस्टम पोर्टल पर दर्ज करने के निर्देश दिए गए हैं। 18 से 22 दिसंबर तक इंडेंटिंग यूनिट, 23 से 24 दिसंबर तक पीसीपीओ (PCPO) और 24 से 26 दिसंबर तक आरआरबी (RRB) स्तर पर प्रक्रिया पूरी की जाएगी। 26 दिसंबर से नोडल आरआरबी की प्रक्रिया शुरू होगी।\n• इंटर रेलवे ट्रांसफर का भी हिसाब: बोर्ड के अनुसार स्वीकृत पदों में दो तरह की रिक्तियां शामिल हैं—पहली संबंधित जोन की अनुमानित रिक्तियों के अनुपात में और दूसरी इंटर रेलवे रिक्वेस्ट ट्रांसफर के लंबित आवेदनों के कारण बनने वाली रिक्तियां। ऐसे कर्मचारियों को नई भर्ती से अभ्यर्थियों के कार्यभार ग्रहण करने के बाद संबंधित जोन से अनिवार्य रूप से कार्यमुक्त करना होगा।',
+  jobLocation: 'All India (Indian Railways Zones — North Western Railway: 1,354 Posts)',
+  salary: 'Railway Level-1 Pay Scale (As per Official Notification)',
+  salaryHi: 'लेवल-1 (ग्रुप-डी) वेतनमान (आधिकारिक अधिसूचना के अनुसार)',
+  applicationMode: 'Online (आधिकारिक अधिसूचना जारी होने के बाद)',
+  ageLimit: {
+    min: 18,
+    max: 33,
+    asOnDate: 'TBA',
+    relaxationNotes: 'Exact age limit and category-wise age relaxation will be notified in the official CEN notification.',
+    relaxationNotesHi: 'न्यूनतम व अधिकतम आयु सीमा एवं आरक्षित वर्ग को छूट की सटीक जानकारी आधिकारिक भर्ती अधिसूचना जारी होने पर घोषित की जाएगी।'
+  },
+  applicationFee: [
+    { category: 'आवेदन शुल्क (Application Fee)', amount: 'आधिकारिक अधिसूचना जारी होने पर निर्धारित होगा' }
+  ],
+  importantDates: [
+    { key: 'notificationDate', label: 'रेलवे बोर्ड द्वारा पद मंजूरी सूचना', value: 'दिसंबर 2026 (35,600 पद स्वीकृत)' },
+    { key: 'applyStartDate', label: 'इंडेंटिंग यूनिट अंतिम इंडेंट अवधि', value: '18 से 22 दिसंबर 2026' },
+    { key: 'applyLastDate', label: 'पीसीपीओ (PCPO) स्तर पर प्रक्रिया', value: '23 से 24 दिसंबर 2026' },
+    { key: 'feeLastDate', label: 'आरआरबी (RRB) स्तर पर प्रक्रिया', value: '24 से 26 दिसंबर 2026' },
+    { key: 'admitCardDate', label: 'नोडल आरआरबी प्रक्रिया प्रारम्भ', value: '26 दिसंबर 2026 से' },
+    { key: 'examDate', label: 'आधिकारिक अधिसूचना व आवेदन तिथि', value: 'जल्द जारी होगी (Expected Soon)' }
+  ],
+  officialNotificationExcerpt: {
+    authority: 'रेलवे बोर्ड, रेल मंत्रालय, भारत सरकार',
+    refNo: 'Level-1 (Group D) 2026 — जोनवार एवं श्रेणीवार पद स्वीकृति',
+    date: 'इंडेंट प्रक्रिया: 18 से 26 दिसंबर 2026 | नोडल RRB प्रक्रिया: 26 दिसंबर से',
+    titleRed: 'रेलवे ग्रुप-D के 35,600 पदों पर जल्द आएगी भर्ती — 15 श्रेणियों में मंजूरी',
+    titleSubtitle: 'ट्रैक मेंटेनर: 14,000 | पॉइंट्समैन: 12,000 | असिस्टेंट एसएंडटी: 3,000 | उत्तर पश्चिम रेलवे (NWR): 1,354 पद',
+    body: 'रेलवे बोर्ड ने सभी जोनल रेलवे और उत्पादन इकाइयों को तत्काल अंतिम इंडेंट तैयार कर ऑनलाइन इंडेंट मैनेजमेंट सिस्टम पोर्टल पर दर्ज करने के निर्देश दिए हैं। स्वीकृत 35,600 पदों में संबंधित जोन की अनुमानित रिक्तियों तथा इंटर रेलवे रिक्वेस्ट ट्रांसफर के लंबित आवेदनों से बनने वाली रिक्तियां शामिल हैं। नई भर्ती के अभ्यर्थियों के कार्यभार ग्रहण करने के बाद इंटर रेलवे ट्रांसफर वाले कर्मचारियों को संबंधित जोन से अनिवार्य रूप से कार्यमुक्त करना होगा।'
+  },
+  postBreakdown: [
+    { postName: 'General Assistant', postNameHi: 'जनरल असिस्टेंट', postsCount: 300, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
+    { postName: 'Office Assistant', postNameHi: 'ऑफिस असिस्टेंट', postsCount: 100, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
+    { postName: 'Assistant Loco Shed (Diesel)', postNameHi: 'असिस्टेंट लोको शेड (डीजल)', postsCount: 500, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
+    { postName: 'Assistant TL & AC', postNameHi: 'असिस्टेंट टीएल एवं एसी', postsCount: 500, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
+    { postName: 'Assistant Loco Shed (Electrical)', postNameHi: 'असिस्टेंट लोको शेड (इलेक्ट्रिकल)', postsCount: 500, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
+    { postName: 'Assistant Operation (Electrical)', postNameHi: 'असिस्टेंट ऑपरेशन (इलेक्ट्रिकल)', postsCount: 400, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
+    { postName: 'Assistant TRD', postNameHi: 'असिस्टेंट टीआरडी', postsCount: 500, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
+    { postName: 'Assistant Bridge', postNameHi: 'असिस्टेंट ब्रिज', postsCount: 400, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
+    { postName: 'Assistant Track Machine', postNameHi: 'असिस्टेंट ट्रैक मशीन', postsCount: 300, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
+    { postName: 'Assistant P-Way', postNameHi: 'असिस्टेंट पी-वे', postsCount: 500, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
+    { postName: 'Assistant C&W', postNameHi: 'असिस्टेंट सीएंडडब्ल्यू', postsCount: 1300, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
+    { postName: 'Assistant Workshop', postNameHi: 'असिस्टेंट वर्कशॉप', postsCount: 1300, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
+    { postName: 'Assistant S&T', postNameHi: 'असिस्टेंट एसएंडटी', postsCount: 3000, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
+    { postName: 'Pointsman', postNameHi: 'पॉइंट्समैन', postsCount: 12000, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
+    { postName: 'Track Maintainer', postNameHi: 'ट्रैक मेंटेनर', postsCount: 14000, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' }
+  ],
+  customSections: [
+    {
+      id: 'railway_group_d_15_categories_table',
+      title: '15 Categories Approved Vacancies (Total: 35,600 Posts)',
+      titleHi: '15 श्रेणियों में स्वीकृत 35,600 पदों का श्रेणीवार विवरण',
+      content: 'Category-wise approved Level-1 (Group D) posts by the Railway Board for 2026:',
+      contentHi: 'रेलवे बोर्ड द्वारा स्वीकृत लेवल-1 (ग्रुप-डी) की सभी 15 श्रेणियों के पदों की संख्या नीचे तालिका में दी गई है:',
+      sectionType: 'table',
+      tableData: {
+        headers: ['क्र.सं.', 'पद का नाम', 'स्वीकृत पद'],
+        rows: [
+          ['1', 'जनरल असिस्टेंट (General Assistant)', '300'],
+          ['2', 'ऑफिस असिस्टेंट (Office Assistant)', '100'],
+          ['3', 'असिस्टेंट लोको शेड (डीजल)', '500'],
+          ['4', 'असिस्टेंट टीएल एवं एसी', '500'],
+          ['5', 'असिस्टेंट लोको शेड (इलेक्ट्रिकल)', '500'],
+          ['6', 'असिस्टेंट ऑपरेशन (इलेक्ट्रिकल)', '400'],
+          ['7', 'असिस्टेंट टीआरडी (Assistant TRD)', '500'],
+          ['8', 'असिस्टेंट ब्रिज (Assistant Bridge)', '400'],
+          ['9', 'असिस्टेंट ट्रैक मशीन', '300'],
+          ['10', 'असिस्टेंट पी-वे (Assistant P-Way)', '500'],
+          ['11', 'असिस्टेंट सीएंडडब्ल्यू (Assistant C&W)', '1,300'],
+          ['12', 'असिस्टेंट वर्कशॉप (Assistant Workshop)', '1,300'],
+          ['13', 'असिस्टेंट एसएंडटी (Assistant S&T)', '3,000'],
+          ['14', 'पॉइंट्समैन (Pointsman)', '12,000'],
+          ['15', 'ट्रैक मेंटेनर (Track Maintainer)', '14,000'],
+          ['कुल', 'कुल स्वीकृत पद (Grand Total)', '35,600']
+        ]
+      }
+    },
+    {
+      id: 'railway_group_d_nwr_transfer_info',
+      title: 'North Western Railway (1,354 Posts) & Inter-Railway Transfer Provision',
+      titleHi: 'उत्तर पश्चिम रेलवे के हिस्से में 1,354 पद व इंटर रेलवे ट्रांसफर का हिसाब',
+      content: 'Zone-wise allocation notes and pending inter-railway transfer adjustment details:',
+      contentHi: 'जोनवार वितरण सूची के अनुसार उत्तर पश्चिम रेलवे के लिए लेवल-1 के कुल 1,354 पद स्वीकृत किए गए हैं। इसमें विभिन्न विभागों की अलग-अलग श्रेणियों के पद शामिल हैं। हालांकि, आदेश में आरआरबी अजमेर के लिए अलग से कुल पदों का आंकड़ा नहीं दिया गया है—जोनवार स्वीकृत पदों का विवरण दिया गया है।\n\nरिक्तियों में दो प्रकार के पद शामिल हैं:\n1. संबंधित जोन की अनुमानित रिक्तियों के अनुपात में पद।\n2. इंटर रेलवे रिक्वेस्ट ट्रांसफर के लंबित आवेदनों के कारण बनने वाली रिक्तियां। ऐसे कर्मचारियों को नई भर्ती से अभ्यर्थियों के कार्यभार ग्रहण करने के बाद संबंधित जोन से अनिवार्य रूप से कार्यमुक्त करना होगा।',
+      sectionType: 'alert_box'
+    }
+  ],
+  latestNews: [
+    {
+      id: 'railway-group-d-35600-approval-dec-2026',
+      date: '19 दिसंबर 2026',
+      badge: 'BREAKING NEWS',
+      headline: 'रेलवे बोर्ड ने लेवल-1 (ग्रुप-डी) के 35,600 पदों पर भर्ती को दी मंजूरी — 26 दिसंबर से नोडल RRB प्रक्रिया शुरू',
+      details: 'रेल मंत्रालय ने 15 श्रेणियों में 35,600 पदों को स्वीकृति दी है, जिसमें ट्रैक मेंटेनर के 14,000 और पॉइंट्समैन के 12,000 पद शामिल हैं। उत्तर पश्चिम रेलवे के लिए 1,354 पद स्वीकृत हैं। 18 से 22 दिसंबर तक इंडेंटिंग यूनिट, 23 से 24 दिसंबर तक पीसीपीओ और 24 से 26 दिसंबर तक आरआरबी स्तर पर अंतिम इंडेंट प्रक्रिया पूरी की जाएगी।',
+      linkUrl: 'https://www.rrbajmer.gov.in/',
+      linkText: 'RRB अजमेर वेबसाइट देखें',
+      isHighlighted: true
+    }
+  ],
+  selectionProcess: [
+    'Final online indent submission by Zonal Railways & Production Units (18 to 26 December 2026)',
+    'Nodal RRB recruitment process initiation from 26 December 2026',
+    'Official notification release followed by CBT, PET, Document Verification & Medical Examination (as per official notification)'
+  ],
+  selectionProcessHi: [
+    'इंडेंटिंग यूनिट, पीसीपीओ व आरआरबी स्तर पर अंतिम इंडेंट प्रक्रिया (18 से 26 दिसंबर 2026)',
+    '26 दिसंबर 2026 से नोडल आरआरबी की प्रक्रिया शुरू',
+    'आधिकारिक भर्ती अधिसूचना जारी होने के बाद तय चरणों (CBT / PET / DV / मेडिकल) के अनुसार चयन'
+  ],
+  directLinks: [
+    { label: 'RRB Ajmer Official Website (आधिकारिक अपडेट के लिए)', actionText: 'RRB Ajmer', url: 'https://www.rrbajmer.gov.in/', isPrimary: true },
+    { label: 'Join Official WhatsApp Channel (ताज़ा भर्ती अलर्ट)', actionText: 'Join WhatsApp', url: 'https://whatsapp.com/channel/0029VbEOVh74dTnTUUmjcS0j' },
+    { label: 'Join Telegram Channel', actionText: 'Join Telegram', url: 'https://t.me/sarkarivacancynew' }
+  ],
+  officialLinks: {
+    officialWebsiteUrl: 'https://www.rrbajmer.gov.in/'
+  },
+  faqs: [
+    {
+      q: 'How many Railway Group D (Level-1) posts have been approved for 2026?',
+      qHi: 'रेलवे ग्रुप-डी (लेवल-1) 2026 के लिए कुल कितने पदों को मंजूरी मिली है?',
+      a: 'The Railway Board has approved a total of 35,600 Level-1 (Group D) posts across 15 categories, with Track Maintainer (14,000) and Pointsman (12,000) having the highest number of posts.',
+      aHi: 'रेलवे बोर्ड ने 15 अलग-अलग श्रेणियों में कुल 35,600 पदों को मंजूरी दी है। इनमें ट्रैक मेंटेनर (14,000) और पॉइंट्समैन (12,000) के पदों की संख्या सबसे अधिक है।'
+    },
+    {
+      q: 'How many posts are approved for North Western Railway (NWR)?',
+      qHi: 'उत्तर पश्चिम रेलवे के हिस्से में कितने पद स्वीकृत किए गए हैं?',
+      a: 'A total of 1,354 Level-1 posts have been approved for North Western Railway in the zone-wise distribution list. Separate figures for RRB Ajmer are not listed in the order.',
+      aHi: 'जोनवार वितरण सूची के अनुसार उत्तर पश्चिम रेलवे के लिए कुल 1,354 पद स्वीकृत किए गए हैं। आदेश में आरआरबी अजमेर के लिए अलग से कुल पदों का आंकड़ा नहीं दिया गया है।'
+    },
+    {
+      q: 'What is the qualification and final indent schedule for Railway Group D 35,600 posts?',
+      qHi: 'इस भर्ती की शैक्षणिक योग्यता और अंतिम इंडेंट प्रक्रिया का शेड्यूल क्या है?',
+      a: 'The qualification is 10th pass or ITI equivalent. Final indenting runs 18–22 Dec (Indenting Unit), 23–24 Dec (PCPO), 24–26 Dec (RRB), and Nodal RRB process begins from 26 December 2026.',
+      aHi: 'शैक्षणिक योग्यता 10वीं पास / या ITI समकक्ष रखी गई है। अंतिम इंडेंट प्रक्रिया 18 से 22 दिसंबर (इंडेंटिंग यूनिट), 23 से 24 दिसंबर (पीसीपीओ), 24 से 26 दिसंबर (आरआरबी) तक चलेगी और 26 दिसंबर से नोडल आरआरबी की प्रक्रिया शुरू होगी।'
+    }
+  ],
+  status: 'upcoming',
+  createdAt: '2026-12-19',
+  updatedAt: '2026-12-19'
+};
+
 export const ALL_SECTION_UPDATES_NOV_2026: VacancyItem[] = [
+  RAILWAY_GROUP_D_35600_VACANCY_2026_NEWS,
   RAJASTHAN_CET_12TH_ANSWER_KEY_2026,
   RRC_ER_ACT_APPRENTICE_2026_NEWS,
   RAJASTHAN_WHATSAPP_EMITRA_2026_NEWS,

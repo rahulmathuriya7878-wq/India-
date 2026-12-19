@@ -105,6 +105,7 @@ const ACTIVE_VACANCY_SLUGS: readonly string[] = [
   'rajasthan-whatsapp-e-mitra-2026',
   'ugc-net-december-2026-admit-card',
   'rrc-er-act-apprentice-recruitment-2026',
+  'railway-group-d-35600-vacancy-2026-news',
   'up-police-si-recruitment-2026',
   'uptet-2026-notification-online-form',
   'rajasthan-gargi-puraskar-balika-protsahan-yojana-2026',
