@@ -3,8 +3,14 @@ name: Build & Deploy (Cloudflare Workers)
 on:
   push:
     branches: [main, master]
+    paths-ignore:
+      - '**.md'
+      - '.env.example'
   pull_request:
     branches: [main, master]
+    paths-ignore:
+      - '**.md'
+      - '.env.example'
   workflow_dispatch:
 
 concurrency:
@@ -14,11 +20,16 @@ concurrency:
 env:
   NODE_ENV: production
   NEXT_TELEMETRY_DISABLED: '1'
+  WRANGLER_SEND_METRICS: 'false'
+  npm_config_update_notifier: 'false'
+  npm_config_audit: 'false'
+  npm_config_fund: 'false'
   NEXT_PUBLIC_SITE_URL: 'https://sarkarivacancynews.com'
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
