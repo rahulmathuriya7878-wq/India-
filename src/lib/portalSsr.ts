@@ -73,6 +73,10 @@ export const REMOVED_STATIC_VACANCY_IDS = new Set([
   'indian-army-tes-57-recruitment-2026',
   'rajasthan-police-constable-recruitment-2026',
   'rajasthan-high-court-system-assistant-clerk-2026',
+  'rrc-nr-apprentice-recruitment-2026',
+  'dsssb-sweeper-chowkidar-recruitment-2026',
+  'ibps-so-specialist-officer-recruitment-2026',
+  'ssc-gd-constable-recruitment-2026',
 ]);
 
 export function buildVacancyMetadata(matched: VacancyItem): Metadata {
@@ -175,7 +179,7 @@ export function buildPortalSsrSchemas({
       publisher: {
         '@type': 'Organization',
         name: 'sarkarivacancynews.com',
-        url: `${CANONICAL_ORIGIN}/`,
+        url: CANONICAL_ORIGIN,
         logo: {
           '@type': 'ImageObject',
           url: `${CANONICAL_ORIGIN}/og-preview.png`,
@@ -203,7 +207,7 @@ export function buildPortalSsrSchemas({
       : activeVacancies;
     const pageUrl = normalizedCat
       ? `${CANONICAL_ORIGIN}/?category=${encodeURIComponent(normalizedCat)}`
-      : `${CANONICAL_ORIGIN}/`;
+      : CANONICAL_ORIGIN;
     const pageTitle = normalizedCat
       ? `${CATEGORY_TITLES[normalizedCat] || getBreadcrumbCategoryLabel(normalizedCat, 'hi')} - sarkarivacancynews.com`
       : 'sarkarivacancynews.com - Latest Govt Jobs, RPSC, RSMSSB & Sarkari Result Portal';

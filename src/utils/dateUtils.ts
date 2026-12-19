@@ -76,6 +76,7 @@ export const resolveJobDates = (v?: any): IntegratedJobDates => {
   }
 
   const isScheme = v.category === 'scheme';
+  const isNews = v.category === 'news';
   const raw = v.importantDates;
   let notif = '';
   let applyStart = '';
@@ -93,19 +94,21 @@ export const resolveJobDates = (v?: any): IntegratedJobDates => {
     exam = raw.examDate || raw.examSchedule || '';
   } else if (Array.isArray(raw)) {
     for (const item of raw) {
+      const key = String(item?.key || '').trim();
       const lbl = String(item?.label || '').toLowerCase();
       const val = String(item?.value || '');
-      if (!notif && (item?.key === 'notificationDate' || lbl.includes('notif') || lbl.includes('अधिसूचना') || lbl.includes('विज्ञप्ति') || lbl.includes('released'))) {
+      const isInternalSchedule = lbl.includes('इंडेंट') || lbl.includes('indent') || lbl.includes('नोडल') || lbl.includes('nodal');
+      if (!notif && (key === 'notificationDate' || lbl.includes('notif') || lbl.includes('अधिसूचना') || lbl.includes('विज्ञप्ति') || lbl.includes('released') || lbl.includes('मंजूरी'))) {
         notif = val;
-      } else if (!applyStart && (item?.key === 'applyStartDate' || lbl.includes('begin') || lbl.includes('start') || lbl.includes('शुरू') || lbl.includes('प्रारंभ') || lbl.includes('आवेदन'))) {
+      } else if (!applyStart && !isInternalSchedule && (key === 'applyStartDate' || (!key && (lbl.includes('begin') || lbl.includes('start') || lbl.includes('शुरू') || lbl.includes('प्रारंभ') || lbl.includes('आवेदन'))))) {
         applyStart = val;
-      } else if (!applyLast && (item?.key === 'applyLastDate' || lbl.includes('last') || lbl.includes('अंतिम') || lbl.includes('समाप्त'))) {
+      } else if (!applyLast && !isInternalSchedule && (key === 'applyLastDate' || (!key && (lbl.includes('last') || lbl.includes('अंतिम') || lbl.includes('समाप्त'))))) {
         applyLast = val;
-      } else if (!feeLast && (item?.key === 'feeLastDate' || lbl.includes('fee') || lbl.includes('शुल्क'))) {
+      } else if (!feeLast && (key === 'feeLastDate' || (!key && (lbl.includes('fee') || lbl.includes('शुल्क'))))) {
         feeLast = val;
-      } else if (!admitCard && (item?.key === 'admitCardDate' || lbl.includes('admit') || lbl.includes('एडमिट') || lbl.includes('प्रवेश पत्र'))) {
+      } else if (!admitCard && (key === 'admitCardDate' || (!key && (lbl.includes('admit') || lbl.includes('एडमिट') || lbl.includes('प्रवेश पत्र'))))) {
         admitCard = val;
-      } else if (!exam && (item?.key === 'examDate' || lbl.includes('exam') || lbl.includes('परीक्षा'))) {
+      } else if (!exam && (key === 'examDate' || (!key && (lbl.includes('exam') || lbl.includes('परीक्षा'))))) {
         exam = val;
       }
     }
@@ -115,6 +118,18 @@ export const resolveJobDates = (v?: any): IntegratedJobDates => {
     if (!notif) notif = v.updatedAt || v.createdAt || '';
     if (!applyStart) applyStart = v.yojanaOverview?.applyStartDate || v.createdAt || '';
     if (!applyLast) applyLast = v.yojanaOverview?.applyLastDate || '';
+    return {
+      notificationDate: notif,
+      applyStartDate: applyStart,
+      applyLastDate: applyLast,
+      feeLastDate: feeLast,
+      admitCardDate: admitCard,
+      examDate: exam
+    };
+  }
+
+  if (isNews) {
+    if (!notif) notif = v.updatedAt || v.createdAt || '';
     return {
       notificationDate: notif,
       applyStartDate: applyStart,

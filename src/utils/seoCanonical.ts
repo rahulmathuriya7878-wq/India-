@@ -81,8 +81,8 @@ export function buildCanonicalUrl(params: CanonicalParams = {}): string {
     }
   }
 
-  // 5. Default Home Portal URL with trailing slash (Google standard)
-  return `${origin}/`;
+  // 5. Default Home Portal URL (matches Next.js SSR canonical without trailing slash)
+  return origin;
 }
 
 /**
@@ -170,7 +170,7 @@ export function buildBreadcrumbSchema(input: BreadcrumbTrailInput = {}) {
   const origin = (input.origin || getCanonicalOrigin()).replace(/\/+$/, '');
   const lang = input.lang || 'hi';
   const homeName = lang === 'hi' ? 'मुख्य पृष्ठ (Home)' : 'Home';
-  const homeUrl = `${origin}/`;
+  const homeUrl = origin;
 
   const items: Array<{
     '@type': 'ListItem';

@@ -158,24 +158,14 @@ export const Header: React.FC<HeaderProps> = ({
                   </div>
                   <div className="inline-flex items-center gap-6" aria-hidden="true">
                     {tickerItems.map((item) => (
-                      <a
+                      <span
                         key={`${item.id}-dup`}
-                        href={`/${encodeURIComponent(item.id)}`}
-                        tabIndex={-1}
-                        onClick={(e) => {
-                          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                          if (onSelectVacancy) {
-                            e.preventDefault();
-                            onSelectVacancy(item);
-                          }
-                        }}
-                        className="inline-flex items-center gap-1.5 hover:text-[#15803d] transition text-[11px] sm:text-xs font-medium cursor-pointer group/item text-left"
-                        title={isHi ? item.titleHi : item.title}
+                        className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-left"
                       >
                         <span className="text-[10px] bg-white text-slate-700 border border-slate-200 px-1.5 py-0.5 rounded font-bold uppercase tracking-wide shrink-0">
                           {item.organization || (isHi ? 'भर्ती' : 'Job')}
                         </span>
-                        <span className="group-hover/item:underline underline-offset-2 text-slate-800 font-semibold">
+                        <span className="text-slate-800 font-semibold">
                           {isHi ? (item.titleHi || item.title) : item.title}
                         </span>
                         {typeof item.totalPosts === 'number' && item.totalPosts > 0 && (
@@ -183,8 +173,8 @@ export const Header: React.FC<HeaderProps> = ({
                             {item.totalPosts} {isHi ? 'पद' : 'Posts'}
                           </span>
                         )}
-                        <span aria-hidden="true" className="text-slate-400 font-mono select-none mx-1.5">•</span>
-                      </a>
+                        <span className="text-slate-400 font-mono select-none mx-1.5">•</span>
+                      </span>
                     ))}
                   </div>
                 </>

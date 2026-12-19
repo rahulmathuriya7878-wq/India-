@@ -820,9 +820,9 @@ export const RPSC_PROTECTION_OFFICER_ADMIT_CARD_2026: VacancyItem = {
   qualificationDetails: 'Master degree in Social Work or Law (LLB) / Graduate as per RPSC rules.',
   qualificationDetailsHi: 'सोशल वर्क में स्नातकोत्तर अथवा विधि (Law) में स्नातक डिग्री।',
   briefSummary: 'RPSC has released the admit card for Protection Officer Examination 2026 scheduled on 15 November 2026.',
-  briefSummaryHi: 'राजस्थान लोक सेवा आयोग (RPSC) द्वारा संरक्षण अधिकारी (Protection Officer) परीक्षा 2026 के एडमिट कार्ड जारी कर दिए गए हैं। परीक्षा 15 नवंबर 2026 को दो पारियों में आयोजित होगी। अभ्यर्थी SSO पोर्टल अथवा RPSC की आधिकारिक वेबसाइट से प्रवेश पत्र डाउनलोड कर सकते हैं।',
+  briefSummaryHi: 'राजस्थान लोक सेवा आयोग (RPSC) द्वारा महिला अधिकारिता विभाग हेतु संरक्षण अधिकारी (Protection Officer) परीक्षा 2026 के प्रवेश पत्र जारी कर दिए गए हैं। यह परीक्षा 15 नवंबर 2026 को दो पारियों में आयोजित की जाएगी। अभ्यर्थी अपने SSO पोर्टल (sso.rajasthan.gov.in) या RPSC की वेबसाइट से ई-एडमिट कार्ड डाउनलोड कर सकते हैं।',
   description: 'Download RPSC Protection Officer Admit Card 2026 using Application Number and Date of Birth via rpsc.rajasthan.gov.in or sso.rajasthan.gov.in.',
-  descriptionHi: 'RPSC प्रोटेक्शन ऑफिसर भर्ती परीक्षा 15 नवंबर 2026 को आयोजित की जाएगी। प्रवेश पत्र आयोग की वेबसाइट व SSO पोर्टल पर उपलब्ध हैं। परीक्षा केंद्र पर मूल फोटो पहचान पत्र साथ लाना अनिवार्य है।',
+  descriptionHi: 'RPSC प्रोटेक्शन ऑफिसर परीक्षा में दो प्रश्न-पत्र (Paper-I सामान्य अध्ययन एवं Paper-II सामाजिक कार्य/विधि) शामिल हैं। प्रत्येक पेपर 300 अंकों का होगा तथा गलत उत्तर पर 1/3 नकारात्मक अंकन (Negative Marking) लागू रहेगा। परीक्षा केंद्र पर गेट परीक्षा से 60 मिनट पूर्व बंद हो जाएगा, इसलिए अभ्यर्थी समय से 90 मिनट पहले मूल फोटो पहचान पत्र (आधार कार्ड/पैन कार्ड) व रंगीन फोटो के साथ पहुंचें।',
   jobLocation: 'Rajasthan (Ajmer / Jaipur Centres)',
   salary: 'Pay Level-11 / State Govt Rules',
   salaryHi: 'राजस्थान सरकार पे मैट्रिक्स लेवल-11 के अनुसार वेतन',
@@ -837,7 +837,54 @@ export const RPSC_PROTECTION_OFFICER_ADMIT_CARD_2026: VacancyItem = {
     examDate: '2026-11-15'
   },
   selectionProcess: ['Written Exam (Paper-I & Paper-II)', 'Document Verification'],
-  selectionProcessHi: ['लिखित परीक्षा (पेपर-I व पेपर-II)', 'दस्तावेज सत्यापन'],
+  selectionProcessHi: ['लिखित परीक्षा (पेपर-I व पेपर-II — 600 अंक)', 'दस्तावेज सत्यापन (Document Verification)'],
+  requiredDocumentsHi: [
+    'RPSC प्रोटेक्शन ऑफिसर ई-एडमिट कार्ड का स्पष्ट प्रिंटआउट।',
+    'मूल वैध फोटो पहचान पत्र (Original Aadhaar Card / Voter ID / Driving License)।',
+    'नवीनतम रंगीन पासपोर्ट साइज फोटो (2.5 सेमी × 2.5 सेमी) एवं पारदर्शी नीला बॉल पेन।'
+  ],
+  howToApplyHi: [
+    'चरण 1: राजस्थान SSO पोर्टल (sso.rajasthan.gov.in) अथवा rpsc.rajasthan.gov.in पर जाएं।',
+    'चरण 2: अपनी SSO ID व पासवर्ड से लॉगिन करके "Recruitment Portal -> Get Admit Card" विकल्प खोलें।',
+    'चरण 3: "Protection Officer Exam 2026" के सामने क्लिक कर अपना ई-एडमिट कार्ड PDF डाउनलोड करें और परीक्षा पारी व केंद्र की पुष्टि करें।'
+  ],
+  customSections: [
+    {
+      id: 'po-exam-pattern',
+      title: 'RPSC Protection Officer Exam Pattern 2026',
+      titleHi: 'RPSC संरक्षण अधिकारी परीक्षा पैटर्न एवं शिफ्ट विवरण',
+      content: 'Paper-wise marks and duration for RPSC Protection Officer Exam 2026:',
+      contentHi: 'RPSC प्रोटेक्शन ऑफिसर परीक्षा 15 नवंबर 2026 के दोनों प्रश्न-पत्रों का पैटर्न नीचे देखें:',
+      sectionType: 'table',
+      tableData: {
+        headers: ['प्रश्न-पत्र (Paper)', 'विषय (Subject)', 'अधिकतम अंक व प्रश्न', 'समयावधि'],
+        rows: [
+          ['Paper-I (प्रथम पारी)', 'सामान्य ज्ञान एवं सामाजिक अध्ययन', '150 प्रश्न / 300 अंक', '3 घंटे'],
+          ['Paper-II (द्वितीय पारी)', 'सामाजिक कार्य (Social Work) / विधि (Law)', '150 प्रश्न / 300 अंक', '3 घंटे']
+        ]
+      }
+    }
+  ],
+  faqs: [
+    {
+      qHi: 'RPSC प्रोटेक्शन ऑफिसर एडमिट कार्ड 2026 कैसे डाउनलोड करें?',
+      aHi: 'अभ्यर्थी अपनी SSO ID से sso.rajasthan.gov.in पर लॉगिन कर Recruitment Portal में Get Admit Card लिंक से या rpsc.rajasthan.gov.in पर आवेदन क्रमांक व जन्मतिथि डालकर एडमिट कार्ड डाउनलोड कर सकते हैं।',
+      q: 'How to download RPSC Protection Officer Admit Card 2026?',
+      a: 'Log in at sso.rajasthan.gov.in -> Recruitment Portal -> Get Admit Card, or visit rpsc.rajasthan.gov.in with Application ID and Date of Birth.'
+    },
+    {
+      qHi: 'RPSC Protection Officer परीक्षा किस तारीख को है और कुल कितने अंकों के पेपर होंगे?',
+      aHi: 'यह परीक्षा 15 नवंबर 2026 को दो पारियों में आयोजित होगी — Paper-I और Paper-II प्रत्येक 300 अंक (150 प्रश्न) के होंगे।',
+      q: 'When is RPSC Protection Officer Exam 2026 and what is the paper pattern?',
+      a: 'The exam is scheduled on 15 November 2026 in two shifts covering Paper-I and Paper-II of 300 marks (150 questions) each.'
+    },
+    {
+      qHi: 'परीक्षा केंद्र पर प्रवेश के लिए कौन-कौन से दस्तावेज आवश्यक हैं?',
+      aHi: 'ई-एडमिट कार्ड प्रिंटआउट के साथ मूल फोटो पहचान पत्र (आधार कार्ड/पैन/वोटर आईडी), 1 रंगीन पासपोर्ट फोटो व पारदर्शी नीला बॉल पेन साथ लाना अनिवार्य है।',
+      q: 'What documents are mandatory at the exam centre?',
+      a: 'Carry printed e-Admit Card, original photo ID proof (Aadhaar/Voter ID/PAN), 1 recent passport photograph, and a transparent blue ballpoint pen.'
+    }
+  ],
   directLinks: [
     { label: 'Download Admit Card (SSO Portal / RPSC Link)', actionText: 'Download Admit Card', url: 'https://sso.rajasthan.gov.in/', isPrimary: true },
     { label: 'RPSC Official Website', actionText: 'Visit RPSC', url: 'https://rpsc.rajasthan.gov.in/' },
@@ -878,7 +925,7 @@ export const RSSB_TEACHING_ASSOCIATE_ADMIT_CARD_2026: VacancyItem = {
   briefSummary: 'RSSB has activated the admit card download link for Teaching Associate Exam starting 17 November 2026.',
   briefSummaryHi: 'राजस्थान कर्मचारी चयन बोर्ड (RSSB) द्वारा टीचिंग एसोसिएट भर्ती परीक्षा 2026 के एडमिट कार्ड जारी कर दिए गए हैं। पेपर-I (राजस्थान सामान्य ज्ञान) की परीक्षा 17 नवंबर 2026 से तथा विषयवार पेपर-II की परीक्षा 07 से 21 दिसंबर 2026 तक आयोजित होगी।',
   description: 'RSSB Teaching Associate Admit Card 2026 download guide via rssb.rajasthan.gov.in and SSO Rajasthan.',
-  descriptionHi: 'अभ्यर्थी अपना आवेदन क्रमांक व जन्मतिथि दर्ज कर RSSB की वेबसाइट या SSO पोर्टल से प्रवेश पत्र डाउनलोड कर सकते हैं।',
+  descriptionHi: 'अभ्यर्थी अपना आवेदन क्रमांक व जन्मतिथि दर्ज कर RSSB की वेबसाइट (rssb.rajasthan.gov.in) या SSO पोर्टल (sso.rajasthan.gov.in) से प्रवेश पत्र डाउनलोड कर सकते हैं। OMR परीक्षा में 5वां विकल्प (E गोला) नियम लागू रहेगा तथा परीक्षा केंद्र का गेट प्रारंभ समय से 60 मिनट पहले बंद कर दिया जाएगा।',
   jobLocation: 'Rajasthan',
   salary: 'As per State Govt Norms',
   salaryHi: 'राज्य सरकार नियमानुसार वेतनमान',
@@ -890,10 +937,57 @@ export const RSSB_TEACHING_ASSOCIATE_ADMIT_CARD_2026: VacancyItem = {
     applyLastDate: '2026-11-17',
     feeLastDate: '2026-11-17',
     admitCardDate: '2026-11-12',
-    examDate: '2026-11-17'
+    examDate: '2026-11-17 (Paper-I) व 07–21 दिसंबर 2026 (Paper-II)'
   },
   selectionProcess: ['Written Exam (Paper-I & Paper-II)', 'Document Verification'],
-  selectionProcessHi: ['लिखित परीक्षा', 'दस्तावेज सत्यापन'],
+  selectionProcessHi: ['लिखित परीक्षा (पेपर-I सामान्य ज्ञान व पेपर-II संबंधित विषय)', 'दस्तावेज सत्यापन (Document Verification)'],
+  requiredDocumentsHi: [
+    'RSSB टीचिंग एसोसिएट ई-एडमिट कार्ड प्रिंटआउट।',
+    'मूल वैध फोटो पहचान पत्र (आधार कार्ड — जन्मतिथि सहित / वोटर आईडी / ड्राइविंग लाइसेंस)।',
+    '2.5 × 2.5 सेमी नवीनतम रंगीन पासपोर्ट फोटो एवं पारदर्शी नीला बॉल पेन।'
+  ],
+  howToApplyHi: [
+    'चरण 1: राजस्थान कर्मचारी चयन बोर्ड (rssb.rajasthan.gov.in) या sso.rajasthan.gov.in पर जाएं।',
+    'चरण 2: SSO में Recruitment Portal -> Get Admit Card पर क्लिक करें अथवा RSSB Admit Card लिंक चुनें।',
+    'चरण 3: Application Number और Date of Birth भरकर अपना Teaching Associate Admit Card डाउनलोड करें।'
+  ],
+  customSections: [
+    {
+      id: 'ta-schedule-table',
+      title: 'RSSB Teaching Associate 2026 Exam Schedule',
+      titleHi: 'RSSB टीचिंग एसोसिएट परीक्षा चरण एवं समय-सारणी',
+      content: 'Paper-wise schedule for RSSB Teaching Associate Exam 2026:',
+      contentHi: 'बोर्ड द्वारा घोषित पेपर-I एवं विषयवार पेपर-II परीक्षा का विवरण:',
+      sectionType: 'table',
+      tableData: {
+        headers: ['परीक्षा चरण', 'विषय विवरण', 'निर्धारित तिथि'],
+        rows: [
+          ['Paper-I', 'राजस्थान सामान्य ज्ञान एवं शैक्षणिक अभिरुचि', '17 नवंबर 2026 से प्रारंभ'],
+          ['Paper-II', 'संबंधित विषय (Subject-Wise Main Paper)', '07 दिसंबर से 21 दिसंबर 2026']
+        ]
+      }
+    }
+  ],
+  faqs: [
+    {
+      qHi: 'RSSB टीचिंग एसोसिएट एडमिट कार्ड 2026 कहाँ से डाउनलोड करें?',
+      aHi: 'अभ्यर्थी sso.rajasthan.gov.in पर लॉगिन कर Recruitment Portal -> Get Admit Card से या rssb.rajasthan.gov.in से प्रवेश पत्र डाउनलोड कर सकते हैं।',
+      q: 'Where to download RSSB Teaching Associate Admit Card 2026?',
+      a: 'Download via sso.rajasthan.gov.in -> Recruitment Portal -> Get Admit Card or directly from rssb.rajasthan.gov.in.'
+    },
+    {
+      qHi: 'टीचिंग एसोसिएट पेपर-I और पेपर-II परीक्षा की तिथियां क्या हैं?',
+      aHi: 'पेपर-I परीक्षा 17 नवंबर 2026 से तथा विषयवार पेपर-II परीक्षा 07 से 21 दिसंबर 2026 के बीच आयोजित की जाएगी।',
+      q: 'What are the exam dates for Teaching Associate Paper-I and Paper-II?',
+      a: 'Paper-I begins on 17 November 2026 and subject-specific Paper-II exams run from 07 to 21 December 2026.'
+    },
+    {
+      qHi: 'RSSB परीक्षा में 5वें विकल्प (E) का क्या नियम है?',
+      aHi: 'OMR शीट में यदि किसी प्रश्न का उत्तर नहीं देना हो, तो 5वां गोला (E) भरना अनिवार्य है; 10% से अधिक प्रश्न खाली छोड़ने पर अभ्यर्थी अयोग्य घोषित हो सकता है।',
+      q: 'What is the 5th option rule in RSSB exams?',
+      a: 'Marking the 5th bubble (E) is mandatory for unattempted questions; leaving more than 10% questions completely blank leads to disqualification.'
+    }
+  ],
   directLinks: [
     { label: 'Download RSSB Admit Card (आधिकारिक लिंक)', actionText: 'Download Admit Card', url: 'https://rssb.rajasthan.gov.in/', isPrimary: true },
     { label: 'SSO Rajasthan Portal', actionText: 'Open SSO', url: 'https://sso.rajasthan.gov.in/' },
@@ -934,7 +1028,7 @@ export const IBPS_RRB_OFFICER_SCALE_1_ADMIT_CARD_2026: VacancyItem = {
   briefSummary: 'IBPS has released the Preliminary Examination Call Letter for CRP RRBs XV Officer Scale-I scheduled on 21 and 22 November 2026.',
   briefSummaryHi: 'IBPS द्वारा क्षेत्रीय ग्रामीण बैंक (CRP RRBs-XV) ऑफिसर स्केल-I प्रारंभिक परीक्षा के कॉल लेटर आधिकारिक वेबसाइट ibps.in पर जारी कर दिए गए हैं। परीक्षा 21 एवं 22 नवंबर 2026 को देशभर के केंद्रों पर आयोजित होगी।',
   description: 'Download IBPS RRB Officer Scale-I Prelims Admit Card 2026 from ibps.in.',
-  descriptionHi: 'अभ्यर्थी रजिस्ट्रेशन नंबर व पासवर्ड/जन्मतिथि की मदद से IBPS वेबसाइट से अपना प्रीलिम्स कॉल लेटर डाउनलोड कर सकते हैं।',
+  descriptionHi: 'अभ्यर्थी रजिस्ट्रेशन नंबर व पासवर्ड/जन्मतिथि (DD-MM-YY) की मदद से ibps.in से अपना प्रीलिम्स कॉल लेटर और परीक्षा निर्देश पुस्तिका डाउनलोड कर सकते हैं। प्रारंभिक परीक्षा में रीजनिंग और क्वांटिटेटिव एप्टीट्यूड के कुल 80 प्रश्न (80 अंक) 45 मिनट की समयावधि में पूछे जाएंगे तथा प्रत्येक गलत उत्तर के लिए 0.25 अंक की नेगेटिव मार्किंग होगी।',
   jobLocation: 'All India',
   salary: '₹52,000 – ₹78,000/- Approx.',
   salaryHi: 'अधिकारी वेतनमान (लगभग ₹52,000 से ₹78,000/- प्रति माह)',
@@ -946,10 +1040,58 @@ export const IBPS_RRB_OFFICER_SCALE_1_ADMIT_CARD_2026: VacancyItem = {
     applyLastDate: '2026-11-22',
     feeLastDate: '2026-11-22',
     admitCardDate: '2026-11-11',
-    examDate: '2026-11-21'
+    examDate: '21 एवं 22 नवंबर 2026'
   },
-  selectionProcess: ['Prelims Exam', 'Mains Exam', 'Personal Interview'],
-  selectionProcessHi: ['प्रारंभिक परीक्षा', 'मुख्य परीक्षा', 'साक्षात्कार'],
+  selectionProcess: ['Prelims Exam (80 Marks)', 'Mains Exam (200 Marks)', 'Personal Interview'],
+  selectionProcessHi: ['प्रारंभिक परीक्षा (80 अंक — क्वालीफाइंग)', 'मुख्य परीक्षा (200 अंक)', 'व्यक्तिगत साक्षात्कार (Interview)'],
+  requiredDocumentsHi: [
+    'IBPS RRB स्केल-I कॉल लेटर (स्व-चिपकाए गए पासपोर्ट फोटो सहित)।',
+    'मूल फोटो पहचान पत्र एवं उसकी एक स्पष्ट फोटोकॉपी (आधार कार्ड / पैन कार्ड / पासपोर्ट / वोटर आईडी)।',
+    'दो अतिरिक्त रंगीन पासपोर्ट फोटो तथा नीला/काला बॉल पेन।'
+  ],
+  howToApplyHi: [
+    'चरण 1: IBPS की आधिकारिक वेबसाइट ibps.in पर जाएं और "CRP RRBs" सेक्शन चुनें।',
+    'चरण 2: "Online Preliminary Exam Call Letter for CRP-RRBs-XV Officer Scale-I" लिंक खोलें।',
+    'चरण 3: Registration Number / Roll Number, Password / DOB (DD-MM-YY) और कैप्चा दर्ज कर कॉल लेटर डाउनलोड करें।'
+  ],
+  customSections: [
+    {
+      id: 'ibps-rrb-prelims-pattern',
+      title: 'IBPS RRB Officer Scale-I Prelims Exam Pattern',
+      titleHi: 'IBPS RRB ऑफिसर स्केल-I प्रारंभिक परीक्षा पैटर्न (CRP RRBs-XV)',
+      content: 'Section-wise questions, marks, and composite timing:',
+      contentHi: 'प्रीलिम्स ऑनलाइन परीक्षा (CBT) में दोनों अनुभागों का विवरण नीचे तालिका में देखें:',
+      sectionType: 'table',
+      tableData: {
+        headers: ['विषय (Section)', 'प्रश्न संख्या', 'अधिकतम अंक', 'समयावधि'],
+        rows: [
+          ['Reasoning (तर्कशक्ति)', '40 प्रश्न', '40 अंक', '25 मिनट (या संयुक्त 45 मिनट)'],
+          ['Quantitative Aptitude (संख्यात्मक अभियोग्यता)', '40 प्रश्न', '40 अंक', '20 मिनट (कुल 45 मिनट)'],
+          ['कुल योग (Total)', '80 प्रश्न', '80 अंक', '45 मिनट (0.25 नेगेटिव मार्किंग)']
+        ]
+      }
+    }
+  ],
+  faqs: [
+    {
+      qHi: 'IBPS RRB ऑफिसर स्केल-I प्रीलिम्स एडमिट कार्ड 2026 कैसे डाउनलोड करें?',
+      aHi: 'अभ्यर्थी ibps.in पर जाकर CRP RRBs-XV Call Letter लिंक खोलें और अपना Registration Number तथा Password या Date of Birth दर्ज करके कॉल लेटर डाउनलोड करें।',
+      q: 'How to download IBPS RRB Officer Scale-I Prelims Call Letter 2026?',
+      a: 'Visit ibps.in -> CRP RRBs-XV Call Letter link and log in with your Registration Number and Password or DOB (DD-MM-YY).'
+    },
+    {
+      qHi: 'परीक्षा हॉल में मूल पहचान पत्र के साथ फोटोकॉपी ले जाना क्यों आवश्यक है?',
+      aHi: 'IBPS परीक्षा नियमों के अनुसार कॉल लेटर के साथ वैध मूल फोटो आईडी और उसकी एक स्व-हस्ताक्षरित फोटोकॉपी परीक्षा केंद्र पर जमा करानी होती है।',
+      q: 'Is carrying a photocopy of Photo ID mandatory for IBPS RRB exam?',
+      a: 'Yes, candidates must carry both the original Photo ID and one clear photocopy along with the pasted photograph on the Call Letter.'
+    },
+    {
+      qHi: 'IBPS RRB PO प्रीलिम्स परीक्षा में नेगेटिव मार्किंग कितनी है?',
+      aHi: 'प्रत्येक गलत उत्तर के लिए उस प्रश्न को आवंटित अंक का एक-चौथाई (0.25 अंक) काटा जाएगा।',
+      q: 'What is the negative marking in IBPS RRB Officer Scale-I Prelims?',
+      a: 'There is a penalty of 0.25 mark (1/4th) for each wrong answer marked in the Prelims CBT.'
+    }
+  ],
   directLinks: [
     { label: 'Download IBPS RRB Scale-I Call Letter', actionText: 'Download Call Letter', url: 'https://www.ibps.in/', isPrimary: true },
     { label: 'Join Official WhatsApp Channel', actionText: 'Join WhatsApp', url: 'https://whatsapp.com/channel/0029VbEOVh74dTnTUUmjcS0j' },
@@ -990,7 +1132,7 @@ export const SSC_CGL_TIER_1_RESULT_2026: VacancyItem = {
   briefSummary: 'SSC has released CGL Tier-1 Result 2026 along with category-wise cut-off marks and shortlisted candidate lists for Tier-2 on ssc.gov.in.',
   briefSummaryHi: 'कर्मचारी चयन आयोग (SSC) द्वारा संयुक्त स्नातक स्तरीय (CGL) टियर-1 परीक्षा का परिणाम व आधिकारिक कट-ऑफ अंक जारी कर दिए गए हैं। शॉर्टलिस्ट किए गए अभ्यर्थी अब टियर-2 मुख्य परीक्षा में शामिल होंगे।',
   description: 'Check SSC CGL Tier-1 Result 2026 PDF merit list and category cut-off marks.',
-  descriptionHi: 'अभ्यर्थी आधिकारिक वेबसाइट ssc.gov.in के Result टैब पर जाकर रोल नंबर व नाम के अनुसार मेरिट लिस्ट PDF (List-1, List-2, List-3) में अपना परिणाम और नॉर्मलाइज्ड स्कोर देख सकते हैं।',
+  descriptionHi: 'अभ्यर्थी आधिकारिक वेबसाइट ssc.gov.in के Result टैब पर जाकर रोल नंबर व नाम के अनुसार मेरिट लिस्ट PDF (List-1, List-2, List-3) में अपना परिणाम और नॉर्मलाइज्ड स्कोर देख सकते हैं। टियर-1 परीक्षा केवल क्वालीफाइंग (Qualifying) है; अंतिम मेरिट टियर-2 मुख्य परीक्षा में प्राप्त अंकों एवं डेटा एंट्री टेस्ट (DEST) के आधार पर बनेगी।',
   jobLocation: 'All India',
   salary: 'Pay Level-4 to Level-8 (₹25,500 – ₹1,51,100/-)',
   salaryHi: 'लेवल-4 से लेवल-8 (₹25,500 से ₹1,51,100/- प्रति माह)',
@@ -1081,6 +1223,26 @@ export const SSC_CGL_TIER_1_RESULT_2026: VacancyItem = {
     { label: 'Join Official WhatsApp Channel', actionText: 'Join WhatsApp', url: 'https://whatsapp.com/channel/0029VbEOVh74dTnTUUmjcS0j' },
     { label: 'Join Telegram Channel', actionText: 'Join Telegram', url: 'https://t.me/sarkarivacancynew' }
   ],
+  faqs: [
+    {
+      qHi: 'SSC CGL टियर-1 रिजल्ट 2026 की मेरिट लिस्ट PDF कहाँ से डाउनलोड करें?',
+      aHi: 'आधिकारिक वेबसाइट ssc.gov.in पर Result सेक्शन में जाकर JSO, Statistical Investigator और Other All Posts की रोल नंबर PDF डाउनलोड करें और Ctrl+F से अपना रोल नंबर खोजें।',
+      q: 'Where can I download SSC CGL Tier-1 Result 2026 Merit List PDF?',
+      a: 'Visit ssc.gov.in -> Result tab, download List-1/2/3 Merit PDFs, and press Ctrl+F to search your Roll Number.'
+    },
+    {
+      qHi: 'SSC CGL टियर-1 2026 की जनरल (UR) और OBC कट-ऑफ कितनी रही है?',
+      aHi: 'सामान्य पदों (Other Posts) के लिए टियर-1 कट-ऑफ General (UR) हेतु 146.50, OBC के लिए 139.25 तथा EWS के लिए 136.00 अंक निर्धारित की गई है।',
+      q: 'What is the SSC CGL Tier-1 2026 UR and OBC cut-off?',
+      a: 'For General posts, the Tier-1 cut-off is 146.50 (UR), 139.25 (OBC), and 136.00 (EWS).'
+    },
+    {
+      qHi: 'क्या अंतिम चयन में SSC CGL टियर-1 के अंक जुड़ते हैं?',
+      aHi: 'नहीं, टियर-1 केवल क्वालीफाइंग चरण है; अंतिम चयन व पद आवंटन टियर-2 परीक्षा के प्राप्तांकों व DEST टाइपिंग पात्रता पर निर्भर करता है।',
+      q: 'Are SSC CGL Tier-1 marks counted in the final merit list?',
+      a: 'No, Tier-1 is qualifying in nature; final merit and post allocation are decided solely on Tier-2 performance plus DEST qualification.'
+    }
+  ],
   officialLinks: {
     resultPdfUrl: 'https://ssc.gov.in/',
     officialWebsiteUrl: 'https://ssc.gov.in/'
@@ -1115,7 +1277,7 @@ export const RSMSSB_JUNIOR_INSTRUCTOR_RESULT_2026: VacancyItem = {
   briefSummary: 'RSMSSB has declared the written examination result and category-wise cut-off marks for Junior Instructor Recruitment 2026 on rssb.rajasthan.gov.in.',
   briefSummaryHi: 'राजस्थान कर्मचारी चयन बोर्ड (RSMSSB) द्वारा कनिष्ठ अनुदेशक (Junior Instructor) भर्ती परीक्षा का परिणाम और Non-TSP व TSP क्षेत्र की वर्गवार कट-ऑफ जारी कर दी गई है। अभ्यर्थी आधिकारिक वेबसाइट rssb.rajasthan.gov.in व sso.rajasthan.gov.in के माध्यम से अपना परिणाम व स्कोर देख सकते हैं।',
   description: 'Check RSMSSB Junior Instructor Result 2026 roll number list and document verification schedule.',
-  descriptionHi: 'चयनित अभ्यर्थियों (2 गुना सूची) को अब SSO पोर्टल के माध्यम से ऑनलाइन स्क्रूटनी फॉर्म भरने व दस्तावेज सत्यापन (Document Verification) के लिए उपस्थित होना होगा।',
+  descriptionHi: 'चयनित अभ्यर्थियों (2 गुना सूची) को अब SSO पोर्टल (sso.rajasthan.gov.in) के माध्यम से ऑनलाइन विस्तृत आवेदन (Scrutiny Form) भरने व दस्तावेज सत्यापन (Document Verification) के लिए उपस्थित होना होगा। ट्रेड-वार Non-TSP और TSP क्षेत्र की अलग-अलग रोल नंबर सूची व कट-ऑफ मार्क्स rssb.rajasthan.gov.in पर उपलब्ध हैं।',
   jobLocation: 'Rajasthan',
   salary: 'Pay Matrix Level-10 (₹33,800 – ₹1,06,700/-)',
   salaryHi: 'राजस्थान पे मैट्रिक्स लेवल-10 (₹33,800 – ₹1,06,700/- प्रति माह)',
@@ -1203,6 +1365,26 @@ export const RSMSSB_JUNIOR_INSTRUCTOR_RESULT_2026: VacancyItem = {
     { label: 'Join Official WhatsApp Channel', actionText: 'Join WhatsApp', url: 'https://whatsapp.com/channel/0029VbEOVh74dTnTUUmjcS0j' },
     { label: 'Join Telegram Channel', actionText: 'Join Telegram', url: 'https://t.me/sarkarivacancynew' }
   ],
+  faqs: [
+    {
+      qHi: 'RSMSSB कनिष्ठ अनुदेशक (Junior Instructor) रिजल्ट 2026 कैसे देखें?',
+      aHi: 'rssb.rajasthan.gov.in पर Results टैब से अपने ट्रेड की मेरिट PDF डाउनलोड करें या sso.rajasthan.gov.in पर लॉगिन करके स्कोरकार्ड देखें।',
+      q: 'How to check RSMSSB Junior Instructor Result 2026?',
+      a: 'Download the trade-wise Merit List PDF from rssb.rajasthan.gov.in or check your marks on sso.rajasthan.gov.in.'
+    },
+    {
+      qHi: 'कनिष्ठ अनुदेशक परिणाम में पास होने के बाद आगे क्या प्रक्रिया होगी?',
+      aHi: 'शॉर्टलिस्ट हुए 2 गुना अभ्यर्थियों को SSO ID से ऑनलाइन स्क्रूटनी फॉर्म भरकर मूल शैक्षणिक, तकनीकी (ITI/CITS) व अनुभव प्रमाण पत्रों का सत्यापन कराना होगा।',
+      q: 'What is the next step after RSMSSB Junior Instructor Result 2026?',
+      a: 'Shortlisted candidates (2x ratio) must submit the online scrutiny form via SSO ID and appear for Document Verification with original ITI/CITS and experience certificates.'
+    },
+    {
+      qHi: 'RSMSSB Junior Instructor परीक्षा की Non-TSP जनरल कट-ऑफ क्या रही?',
+      aHi: 'Non-TSP क्षेत्र में 120 अंकों में से General (UR) कट-ऑफ 84.33, OBC 81.67 और EWS 78.40 अंक रही है।',
+      q: 'What was the Non-TSP General cut-off for Junior Instructor 2026?',
+      a: 'Out of 120 marks, the Non-TSP cut-off stands at 84.33 (UR), 81.67 (OBC), and 78.40 (EWS).'
+    }
+  ],
   officialLinks: {
     resultPdfUrl: 'https://rssb.rajasthan.gov.in/',
     officialWebsiteUrl: 'https://rssb.rajasthan.gov.in/'
@@ -1236,7 +1418,7 @@ export const IBPS_PO_MAINS_RESULT_2026: VacancyItem = {
   briefSummary: 'IBPS has released Probationary Officer (PO) Mains Result 2026 and sectional scorecard on ibps.in. Qualified candidates will appear for the Personal Interview round.',
   briefSummaryHi: 'बैंकिंग कार्मिक चयन संस्थान (IBPS) द्वारा प्रोबेशनरी ऑफिसर (PO/MT-XVI) मुख्य परीक्षा का परिणाम व स्कोरकार्ड आधिकारिक पोर्टल ibps.in पर जारी कर दिया गया है। शॉर्टलिस्ट अभ्यर्थियों को अब व्यक्तिगत साक्षात्कार (Personal Interview) के लिए बुलाया जाएगा।',
   description: 'Check IBPS PO Mains Result 2026 via registration number and password on ibps.in.',
-  descriptionHi: 'अभ्यर्थी अपना Registration Number / Roll Number व Password / Date of Birth दर्ज करके Mains Result Status व सेक्शन-वाइज अंक ऑनलाइन डाउनलोड कर सकते हैं।',
+  descriptionHi: 'अभ्यर्थी अपना Registration Number / Roll Number व Password / Date of Birth दर्ज करके ibps.in पर Mains Result Status व सेक्शन-वाइज अंक ऑनलाइन डाउनलोड कर सकते हैं। मुख्य परीक्षा (225 अंक) के प्राप्तांकों को अंतिम चयन में 80% वेटेज तथा व्यक्तिगत साक्षात्कार (100 अंक) को 20% वेटेज दिया जाता है।',
   jobLocation: 'All India (Public Sector Banks)',
   salary: '₹57,000 – ₹85,000/- Approx. (Basic Pay + Allowances)',
   salaryHi: 'लगभग ₹57,000 से ₹85,000/- प्रति माह (बैंक भत्तों सहित)',
@@ -1304,6 +1486,26 @@ export const IBPS_PO_MAINS_RESULT_2026: VacancyItem = {
     { label: 'Join Official WhatsApp Channel', actionText: 'Join WhatsApp', url: 'https://whatsapp.com/channel/0029VbEOVh74dTnTUUmjcS0j' },
     { label: 'Join Telegram Channel', actionText: 'Join Telegram', url: 'https://t.me/sarkarivacancynew' }
   ],
+  faqs: [
+    {
+      qHi: 'IBPS PO मेंस रिजल्ट व स्कोरकार्ड 2026 ऑनलाइन कैसे चेक करें?',
+      aHi: 'ibps.in पर CRP PO/MT-XVI Result लिंक खोलें और Registration Number, Password/DOB तथा कैप्चा कोड भरकर लॉगिन करें।',
+      q: 'How to check IBPS PO Mains Result and Scorecard 2026?',
+      a: 'Open ibps.in -> CRP PO/MT-XVI -> Mains Result & Scorecard link and log in using Registration Number and Password/DOB.'
+    },
+    {
+      qHi: 'IBPS PO 2026 फाइनल मेरिट में Mains और Interview का वेटेज कितना होता है?',
+      aHi: 'अंतिम मेरिट लिस्ट मुख्य परीक्षा (Mains) के 80% और साक्षात्कार (Interview) के 20% अंकों के अनुपात (80:20) से तैयार की जाती है।',
+      q: 'What is the weightage of Mains and Interview in IBPS PO final selection?',
+      a: 'The final allotment follows an 80:20 ratio between Mains Exam (80%) and Personal Interview (20%).'
+    },
+    {
+      qHi: 'IBPS PO Mains 2026 में जनरल (UR) वर्ग की कट-ऑफ कितनी रही?',
+      aHi: '225 अंकों की मुख्य परीक्षा में सामान्य वर्ग (UR) कट-ऑफ 72.50, OBC 69.75 और EWS 68.50 अंक रही है।',
+      q: 'What is the General category cut-off in IBPS PO Mains 2026?',
+      a: 'Out of 225 marks, the Mains cut-off is 72.50 for General (UR), 69.75 for OBC (NCL), and 68.50 for EWS.'
+    }
+  ],
   officialLinks: {
     resultPdfUrl: 'https://www.ibps.in/',
     officialWebsiteUrl: 'https://www.ibps.in/'
@@ -1337,26 +1539,74 @@ export const RPSC_RAS_PRELIMS_EXAM_DATE_2026: VacancyItem = {
   qualificationDetails: 'Graduation degree in any stream.',
   qualificationDetailsHi: 'मान्यता प्राप्त विश्वविद्यालय से स्नातक डिग्री।',
   briefSummary: 'RPSC has released the Exam City (District Location) for RAS Prelims Exam 2026 scheduled on 06 December 2026. Admit cards will be released on 03 December 2026.',
-  briefSummaryHi: 'राजस्थान लोक सेवा आयोग (RPSC) द्वारा आरएएस (RAS/RTS) प्रारंभिक परीक्षा 2026 के लिए परीक्षा शहर (Exam City / District Location) जारी कर दिए गए हैं। अभ्यर्थी अपनी SSO ID (sso.rajasthan.gov.in) पर लॉगिन करके परीक्षा जिले की जानकारी देख सकते हैं। आयोग के निर्देशानुसार मुख्य प्रवेश पत्र (Admit Card) 03 दिसंबर 2026 को जारी किए जाएंगे, तथा परीक्षा 06 दिसंबर 2026 को आयोजित होगी।',
+  briefSummaryHi: 'राजस्थान लोक सेवा आयोग (RPSC) द्वारा आरएएस (RAS/RTS) प्रारंभिक परीक्षा 2026 के लिए परीक्षा शहर (Exam City / District Location) जारी कर दिए गए हैं। अभ्यर्थी अपनी SSO ID (sso.rajasthan.gov.in) व recruitment.rajasthan.gov.in पर लॉगिन करके आवंटित जिला लोकेशन देख सकते हैं। परीक्षा 06 दिसंबर 2026 को आयोजित होगी तथा मुख्य प्रवेश पत्र 03 दिसंबर 2026 से उपलब्ध हैं।',
   description: 'Download RPSC RAS Prelims Exam City Intimation slip and check district location via sso.rajasthan.gov.in and recruitment.rajasthan.gov.in.',
-  descriptionHi: 'आरएएस प्री परीक्षा 06 दिसंबर 2026 को आयोजित होगी। परीक्षा केंद्र व जिला लोकेशन की जांच अभ्यर्थी SSO पोर्टल या recruitment.rajasthan.gov.in पर जाकर कर सकते हैं। एडमिट कार्ड 03 दिसंबर को डाउनलोड के लिए उपलब्ध होंगे।',
-  jobLocation: 'Rajasthan',
+  descriptionHi: 'आरएएस प्रारंभिक परीक्षा (RAS Prelims 2026) 06 दिसंबर 2026 को एकल प्रश्न-पत्र (सामान्य ज्ञान एवं सामान्य विज्ञान — 150 प्रश्न, 200 अंक, 3 घंटे) के रूप में आयोजित होगी। गलत उत्तर पर 1/3 अंक की नेगेटिव मार्किंग तथा 5वें विकल्प (E गोला) नियम लागू रहेगा। मुख्य एडमिट कार्ड डाउनलोड करने के लिए इस पेज के Important Links में दिए RPSC RAS Admit Card लिंक का उपयोग भी कर सकते हैं।',
+  jobLocation: 'Rajasthan (All Divisional & District Centres)',
   salary: 'Pay Level-10 to Level-14',
   salaryHi: 'राज्य सेवा वेतनमान लेवल-10 से लेवल-14',
   ageLimit: { min: 21, max: 40, asOnDate: '2026-01-01' },
-  applicationFee: [{ category: 'Exam Schedule Notice', amount: 'आधिकारिक नोटिस जारी' }],
+  applicationFee: [],
   importantDates: {
     notificationDate: '2026-11-13',
     applyStartDate: '2026-11-13',
     applyLastDate: '2026-12-06',
     feeLastDate: '2026-12-06',
-    admitCardDate: '2026-12-03 (जारी होंगे)',
+    admitCardDate: '2026-12-03',
     examDate: '06 दिसंबर 2026 (Exam Date)'
   },
-  selectionProcess: ['RAS Prelims Exam (06 Dec 2026)', 'RAS Mains Exam', 'Interview'],
-  selectionProcessHi: ['प्रारंभिक परीक्षा (06 दिसंबर 2026)', 'मुख्य परीक्षा', 'साक्षात्कार'],
+  selectionProcess: ['RAS Prelims Exam (06 Dec 2026 - 200 Marks)', 'RAS Mains Exam (800 Marks)', 'Personality Test & Viva-Voce (100 Marks)'],
+  selectionProcessHi: ['प्रारंभिक परीक्षा (06 दिसंबर 2026 — 200 अंक, क्वालीफाइंग)', 'मुख्य परीक्षा (4 प्रश्न-पत्र, 800 अंक)', 'व्यक्तित्व एवं मौखिक परीक्षा (साक्षात्कार — 100 अंक)'],
+  howToApplyHi: [
+    'चरण 1: राजस्थान SSO पोर्टल (sso.rajasthan.gov.in) या recruitment.rajasthan.gov.in खोलें।',
+    'चरण 2: अपनी SSO ID से लॉगिन कर Recruitment Portal -> "Know Your Centre District Location" पर क्लिक करें।',
+    'चरण 3: Application Number और जन्मतिथि दर्ज कर अपना आवंटित परीक्षा शहर देखें और 03 दिसंबर 2026 से मुख्य एडमिट कार्ड डाउनलोड करें।'
+  ],
+  customSections: [
+    {
+      id: 'ras-prelims-pattern',
+      title: 'RPSC RAS Prelims 2026 Exam Pattern',
+      titleHi: 'RPSC RAS प्रारंभिक परीक्षा पैटर्न (200 अंक)',
+      content: 'Single objective paper details for RAS Prelims 2026:',
+      contentHi: 'आरएएस प्री परीक्षा के प्रश्न संख्या, कुल अंक व नकारात्मक अंकन का विवरण:',
+      sectionType: 'table',
+      tableData: {
+        headers: ['पेपर नाम', 'कुल प्रश्न व अंक', 'समयावधि', 'नकारात्मक अंकन'],
+        rows: [
+          ['सामान्य ज्ञान एवं सामान्य विज्ञान (GK & GS)', '150 प्रश्न / 200 अंक', '3 घंटे (180 मिनट)', '1/3 अंक नेगेटिव मार्किंग (5वां विकल्प E अनिवार्य)']
+        ]
+      }
+    }
+  ],
+  faqs: [
+    {
+      qHi: 'RPSC RAS प्री 2026 परीक्षा किस तारीख को आयोजित की जाएगी?',
+      aHi: 'RPSC RAS प्रारंभिक परीक्षा 06 दिसंबर 2026 को राजस्थान के निर्धारित परीक्षा केंद्रों पर आयोजित की जाएगी।',
+      q: 'When will RPSC RAS Prelims 2026 exam be held?',
+      a: 'RPSC RAS Prelims 2026 will be conducted on 06 December 2026 across Rajasthan centres.'
+    },
+    {
+      qHi: 'RAS Prelims 2026 Exam City और Admit Card कब व कहाँ जारी हुए?',
+      aHi: 'परीक्षा जिला लोकेशन 28 नवंबर 2026 को तथा मुख्य प्रवेश पत्र 03 दिसंबर 2026 को recruitment.rajasthan.gov.in व sso.rajasthan.gov.in पर जारी किए गए हैं।',
+      q: 'Where to check RAS Prelims 2026 Exam City and Admit Card?',
+      a: 'District location and e-Admit Cards are available via sso.rajasthan.gov.in and recruitment.rajasthan.gov.in.'
+    },
+    {
+      qHi: 'RPSC RAS प्रारंभिक परीक्षा में कुल कितने प्रश्न और अंक होते हैं?',
+      aHi: 'प्रारंभिक परीक्षा में 150 वस्तुनिष्ठ प्रश्न (200 अंक) होते हैं जिसके लिए 3 घंटे का समय मिलता है तथा प्रत्येक गलत उत्तर पर 1/3 अंक कटते हैं।',
+      q: 'How many questions and marks are in RAS Prelims?',
+      a: 'RAS Prelims has 150 objective questions carrying 200 marks with a duration of 3 hours and 1/3rd negative marking.'
+    },
+    {
+      qHi: 'क्या RAS प्री परीक्षा के अंक अंतिम मेरिट में जुड़ते हैं?',
+      aHi: 'नहीं, प्रारंभिक परीक्षा केवल मुख्य परीक्षा हेतु स्क्रीनिंग (Qualifying) है; अंतिम मेरिट Mains (800 अंक) व Interview (100 अंक) के आधार पर बनती है।',
+      q: 'Are RAS Prelims marks added to the final merit list?',
+      a: 'No, RAS Prelims is only a screening test; final ranking depends on RAS Mains (800 marks) and Interview (100 marks).'
+    }
+  ],
   directLinks: [
-    { label: 'Check Exam City / District Location (SSO Portal)', actionText: 'SSO Portal', url: 'https://sso.rajasthan.gov.in/', isPrimary: true },
+    { label: 'Download RPSC RAS Prelims Admit Card 2026 (Complete Guide)', actionText: 'Admit Card Page', url: '/rpsc-ras-prelims-admit-card-2026', isPrimary: true },
+    { label: 'Check Exam City / District Location (SSO Portal)', actionText: 'SSO Portal', url: 'https://sso.rajasthan.gov.in/' },
     { label: 'RPSC Recruitment Portal (Official Link)', actionText: 'Recruitment Portal', url: 'https://recruitment.rajasthan.gov.in/' },
     { label: 'RPSC Official Website', actionText: 'Visit RPSC', url: 'https://rpsc.rajasthan.gov.in/' },
     { label: 'Join Official WhatsApp Channel', actionText: 'Join WhatsApp', url: 'https://whatsapp.com/channel/0029VbEOVh74dTnTUUmjcS0j' },
@@ -1368,7 +1618,7 @@ export const RPSC_RAS_PRELIMS_EXAM_DATE_2026: VacancyItem = {
   },
   status: 'active',
   createdAt: '2026-11-13',
-  updatedAt: '2026-11-13'
+  updatedAt: '2026-12-03'
 };
 
 export const SSC_CHSL_TIER_1_EXAM_DATE_2026: VacancyItem = {
@@ -1394,14 +1644,14 @@ export const SSC_CHSL_TIER_1_EXAM_DATE_2026: VacancyItem = {
   qualificationDetails: '12th Pass (10+2) from a recognized board.',
   qualificationDetailsHi: 'मान्यता प्राप्त बोर्ड से 12वीं कक्षा उत्तीर्ण।',
   briefSummary: 'SSC CHSL Tier-1 Examination 2026 will be conducted from 30 November to 31 December 2026 across India.',
-  briefSummaryHi: 'कर्मचारी चयन आयोग (SSC) द्वारा CHSL (10+2) टियर-1 परीक्षा का आधिकारिक कार्यक्रम घोषित कर दिया गया है। परीक्षा 30 नवंबर 2026 से प्रारंभ होकर 31 दिसंबर 2026 तक विभिन्न शिफ्टों में आयोजित की जाएगी। एडमिट कार्ड 27 नवंबर से जारी होने संभावित हैं।',
+  briefSummaryHi: 'कर्मचारी चयन आयोग (SSC) द्वारा CHSL (10+2) टियर-1 परीक्षा का आधिकारिक कार्यक्रम घोषित कर दिया गया है। कंप्यूटर आधारित परीक्षा (CBT) 30 नवंबर 2026 से प्रारंभ होकर 31 दिसंबर 2026 तक देशभर के केंद्रों पर विभिन्न शिफ्टों में आयोजित की जाएगी।',
   description: 'SSC CHSL 2026 Tier-1 Exam Date and City Intimation details.',
-  descriptionHi: 'अभ्यर्थी एग्जाम सिटी स्लिप और एडमिट कार्ड ssc.gov.in पर अपने रजिस्ट्रेशन नंबर से डाउनलोड कर सकेंगे।',
+  descriptionHi: 'अभ्यर्थी अपनी परीक्षा तिथि से 7–10 दिन पूर्व एग्जाम सिटी इंटिमेशन स्लिप तथा 3–4 दिन पूर्व ई-एडमिट कार्ड ssc.gov.in पर अपने रजिस्ट्रेशन नंबर व पासवर्ड से डाउनलोड कर सकेंगे। टियर-1 CBT परीक्षा में 100 बहुविकल्पीय प्रश्न (कुल 200 अंक, 60 मिनट) होंगे तथा प्रत्येक गलत उत्तर पर 0.50 अंक की नेगेटिव मार्किंग लागू होगी।',
   jobLocation: 'All India',
   salary: 'Pay Level-2 to Level-5',
   salaryHi: 'लेवल-2 से लेवल-5 (₹19,900 से ₹92,300/-)',
   ageLimit: { min: 18, max: 27, asOnDate: '2026-08-01' },
-  applicationFee: [{ category: 'Exam Schedule', amount: 'आधिकारिक कैलेंडर जारी' }],
+  applicationFee: [],
   importantDates: {
     notificationDate: '2026-11-12',
     applyStartDate: '2026-11-12',
@@ -1410,8 +1660,59 @@ export const SSC_CHSL_TIER_1_EXAM_DATE_2026: VacancyItem = {
     admitCardDate: '2026-11-27',
     examDate: '30 नवंबर से 31 दिसंबर 2026'
   },
-  selectionProcess: ['Tier-1 CBT', 'Tier-2 CBT + Skill/Typing Test', 'Document Verification'],
-  selectionProcessHi: ['टियर-1 परीक्षा', 'टियर-2 व टाइपिंग टेस्ट', 'दस्तावेज सत्यापन'],
+  selectionProcess: ['Tier-1 CBT (100 Qs / 200 Marks)', 'Tier-2 CBT + Skill/Typing Test', 'Document Verification'],
+  selectionProcessHi: ['टियर-1 CBT परीक्षा (200 अंक — क्वालीफाइंग)', 'टियर-2 मुख्य परीक्षा व टाइपिंग/कौशल परीक्षण (DEST)', 'दस्तावेज सत्यापन एवं अंतिम पद आवंटन (LDC/JSA/DEO)'],
+  howToApplyHi: [
+    'चरण 1: कर्मचारी चयन आयोग की आधिकारिक वेबसाइट ssc.gov.in पर जाएं।',
+    'चरण 2: होमपेज पर "Latest News / Examination Calendar" सेक्शन में SSC CHSL (10+2) Tier-I Schedule नोटिस देखें।',
+    'चरण 3: अपनी परीक्षा तिथि से 7 दिन पूर्व Candidate Login (Registration No. व Password) करके Exam City Slip चेक करें और 3–4 दिन पहले एडमिट कार्ड डाउनलोड करें।'
+  ],
+  customSections: [
+    {
+      id: 'ssc-chsl-tier1-pattern',
+      title: 'SSC CHSL Tier-1 Exam Pattern 2026',
+      titleHi: 'SSC CHSL (10+2) टियर-1 CBT परीक्षा पैटर्न (200 अंक)',
+      content: 'Subject-wise marks and timing for SSC CHSL Tier-1 CBT:',
+      contentHi: 'SSC CHSL टियर-1 परीक्षा में चार अनुभागों से कुल 100 प्रश्न पूछे जाएंगे (समयावधि: 60 मिनट):',
+      sectionType: 'table',
+      tableData: {
+        headers: ['विषय (Subject)', 'प्रश्न संख्या', 'अधिकतम अंक', 'नकारात्मक अंकन'],
+        rows: [
+          ['English Language (अंग्रेजी भाषा)', '25 प्रश्न', '50 अंक', '0.50 अंक प्रत्येक गलत उत्तर'],
+          ['General Intelligence (रीजनिंग)', '25 प्रश्न', '50 अंक', '0.50 अंक प्रत्येक गलत उत्तर'],
+          ['Quantitative Aptitude (गणित)', '25 प्रश्न', '50 अंक', '0.50 अंक प्रत्येक गलत उत्तर'],
+          ['General Awareness (सामान्य जागरूकता)', '25 प्रश्न', '50 अंक', '0.50 अंक प्रत्येक गलत उत्तर'],
+          ['कुल योग (Total CBT)', '100 प्रश्न', '200 अंक', '60 मिनट (दिव्यांग हेतु 80 मिनट)']
+        ]
+      }
+    }
+  ],
+  faqs: [
+    {
+      qHi: 'SSC CHSL (10+2) टियर-1 परीक्षा 2026 कब से कब तक होगी?',
+      aHi: 'आधिकारिक कैलेंडर के अनुसार SSC CHSL टियर-1 CBT परीक्षा 30 नवंबर से 31 दिसंबर 2026 तक आयोजित की जाएगी।',
+      q: 'What are the SSC CHSL 2026 Tier-1 exam dates?',
+      a: 'SSC CHSL Tier-1 CBT will be conducted from 30 November to 31 December 2026 across India.'
+    },
+    {
+      qHi: 'SSC CHSL एडमिट कार्ड व एग्जाम सिटी स्लिप कैसे डाउनलोड करें?',
+      aHi: 'ssc.gov.in पर अपने Registration Number और Password से लॉगिन करके Exam City (7 दिन पूर्व) और Admit Card (3–4 दिन पूर्व) डाउनलोड करें।',
+      q: 'How to download SSC CHSL Exam City Slip and Admit Card?',
+      a: 'Log in at ssc.gov.in using Registration Number & Password to check Exam City (7 days before) and download Admit Card (3–4 days before).'
+    },
+    {
+      qHi: 'SSC CHSL टियर-1 परीक्षा में कितने प्रश्न व नेगेटिव मार्किंग होती है?',
+      aHi: 'कुल 100 प्रश्न (200 अंक) के लिए 60 मिनट मिलते हैं तथा प्रत्येक गलत उत्तर पर 0.50 अंक काटे जाते हैं।',
+      q: 'What is the exam pattern and negative marking in SSC CHSL Tier-1?',
+      a: 'It consists of 100 questions (200 marks) in 60 minutes with 0.50 mark negative marking per wrong answer.'
+    },
+    {
+      qHi: 'SSC CHSL भर्ती के अंतर्गत किन पदों पर चयन किया जाता है?',
+      aHi: 'इस भर्ती से लोअर डिवीजन क्लर्क (LDC), जूनियर सेक्रेटेरिएट असिस्टेंट (JSA) और डेटा एंट्री ऑपरेटर (DEO) पदों पर नियुक्ति होती है।',
+      q: 'Which posts are filled through SSC CHSL 2026?',
+      a: 'Recruitments are made for LDC, Junior Secretariat Assistant (JSA), and Data Entry Operator (DEO) posts.'
+    }
+  ],
   directLinks: [
     { label: 'SSC CHSL Exam Schedule Notice PDF', actionText: 'View Schedule', url: 'https://ssc.gov.in/', isPdf: true, isPrimary: true },
     { label: 'Join Official WhatsApp Channel', actionText: 'Join WhatsApp', url: 'https://whatsapp.com/channel/0029VbEOVh74dTnTUUmjcS0j' },
@@ -1448,24 +1749,75 @@ export const UPSC_IFS_MAINS_EXAM_DATE_2026: VacancyItem = {
   qualificationDetails: 'Bachelor degree in Science / Engineering / Agriculture / Forestry.',
   qualificationDetailsHi: 'विज्ञान, कृषि, वानिकी अथवा इंजीनियरिंग में स्नातक डिग्री।',
   briefSummary: 'UPSC Indian Forest Service (IFS) Main Examination 2026 commences from 22 November 2026.',
-  briefSummaryHi: 'संघ लोक सेवा आयोग (UPSC) द्वारा भारतीय वन सेवा (IFS) मुख्य परीक्षा 2026 की समय-सारणी जारी कर दी गई है। यह परीक्षा 22 नवंबर 2026 से प्रारंभ होकर 7 दिनों तक चलेगी। ई-एडमिट कार्ड upsc.gov.in पर उपलब्ध हैं।',
+  briefSummaryHi: 'संघ लोक सेवा आयोग (UPSC) द्वारा भारतीय वन सेवा (IFS) मुख्य परीक्षा 2026 की समय-सारणी जारी कर दी गई है। यह परीक्षा 22 नवंबर 2026 से प्रारंभ होकर 7 दिनों तक देश के प्रमुख परीक्षा केंद्रों पर आयोजित होगी। ई-एडमिट कार्ड upsc.gov.in एवं upsconline.nic.in पर उपलब्ध हैं।',
   description: 'UPSC IFS Mains Exam Schedule 2026 and admit card details.',
-  descriptionHi: 'मुख्य परीक्षा में सफल होने वाले अभ्यर्थियों को व्यक्तित्व परीक्षण (साक्षात्कार) के लिए आमंत्रित किया जाएगा।',
+  descriptionHi: 'भारतीय वन सेवा (IFS) मुख्य परीक्षा में कुल 6 वर्णनात्मक प्रश्न-पत्र (कुल 1400 अंक) शामिल हैं जिनमें Paper-I General English (300 अंक), Paper-II General Knowledge (300 अंक) तथा दो वैकल्पिक विषयों के चार प्रश्न-पत्र (200–200 अंक प्रत्येक) आयोजित किए जाते हैं। मुख्य परीक्षा में सफल अभ्यर्थियों को 300 अंकों के व्यक्तित्व परीक्षण (साक्षात्कार) के लिए बुलाया जाएगा।',
   jobLocation: 'All India Centres',
   salary: 'Pay Level-10 Senior Scale & Above',
   salaryHi: 'ऑल इंडिया सर्विस लेवल-10 व उच्च वेतनमान',
   ageLimit: { min: 21, max: 32, asOnDate: '2026-08-01' },
-  applicationFee: [{ category: 'Exam Timetable', amount: 'आधिकारिक जारी' }],
+  applicationFee: [],
   importantDates: {
     notificationDate: '2026-11-11',
     applyStartDate: '2026-11-11',
     applyLastDate: '2026-11-22',
     feeLastDate: '2026-11-22',
     admitCardDate: 'जारी (upsconline.nic.in)',
-    examDate: '2026-11-22'
+    examDate: '22 नवंबर से 29 नवंबर 2026'
   },
-  selectionProcess: ['Prelims', 'Mains (22 Nov 2026)', 'Personality Test (Interview)'],
-  selectionProcessHi: ['प्रारंभिक परीक्षा', 'मुख्य परीक्षा (22 नवंबर से)', 'साक्षात्कार'],
+  selectionProcess: ['Civil Services / IFS Prelims', 'IFS Mains Exam (1400 Marks)', 'Personality Test (300 Marks)'],
+  selectionProcessHi: ['प्रारंभिक परीक्षा (Prelims — क्वालीफाइंग)', 'मुख्य परीक्षा (6 लिखित पेपर — 1400 अंक, 22 नवंबर से)', 'व्यक्तित्व परीक्षण (साक्षात्कार — 300 अंक)'],
+  howToApplyHi: [
+    'चरण 1: संघ लोक सेवा आयोग की वेबसाइट upsc.gov.in या upsconline.nic.in पर जाएं।',
+    'चरण 2: "Examination -> Time Table" से Indian Forest Service (Main) Examination, 2026 शेड्यूल PDF डाउनलोड करें।',
+    'चरण 3: e-Admit Card लिंक पर क्लिक करके अपने Registration ID / Roll Number व जन्मतिथि से मुख्य परीक्षा प्रवेश पत्र डाउनलोड करें।'
+  ],
+  customSections: [
+    {
+      id: 'upsc-ifs-mains-scheme',
+      title: 'UPSC IFS Mains 2026 Written Examination Scheme',
+      titleHi: 'UPSC भारतीय वन सेवा (IFS) मुख्य परीक्षा योजना (1400 अंक)',
+      content: 'Compulsory and optional paper structure for UPSC IFS Mains 2026:',
+      contentHi: 'IFS मुख्य परीक्षा के छह प्रश्न-पत्रों और साक्षात्कार अंकों का विवरण नीचे देखें:',
+      sectionType: 'table',
+      tableData: {
+        headers: ['प्रश्न-पत्र (Paper)', 'विषय (Subject)', 'अधिकतम अंक', 'समयावधि'],
+        rows: [
+          ['Paper I', 'General English (सामान्य अंग्रेजी)', '300 अंक', '3 घंटे'],
+          ['Paper II', 'General Knowledge (सामान्य ज्ञान)', '300 अंक', '3 घंटे'],
+          ['Paper III & IV', 'Optional Subject-I (Paper 1 & 2)', '200 + 200 = 400 अंक', '3-3 घंटे'],
+          ['Paper V & VI', 'Optional Subject-II (Paper 1 & 2)', '200 + 200 = 400 अंक', '3-3 घंटे'],
+          ['कुल लिखित परीक्षा + साक्षात्कार', 'Mains (1400) + Personality Test (300)', 'कुल 1700 अंक', 'अंतिम मेरिट आधार']
+        ]
+      }
+    }
+  ],
+  faqs: [
+    {
+      qHi: 'UPSC भारतीय वन सेवा (IFS) मुख्य परीक्षा 2026 कब आयोजित होगी?',
+      aHi: 'UPSC IFS मुख्य परीक्षा 22 नवंबर 2026 से प्रारंभ होकर निर्धारित शिफ्टों (सुबह 9–12 व दोपहर 2:30–5:30) में आयोजित की जाएगी।',
+      q: 'When will UPSC IFS Mains 2026 commence?',
+      a: 'UPSC IFS Main Examination 2026 commences from 22 November 2026 across designated centres.'
+    },
+    {
+      qHi: 'UPSC IFS मुख्य परीक्षा में कुल कितने अंकों के पेपर व इंटरव्यू होता है?',
+      aHi: 'मुख्य परीक्षा 1400 अंकों (6 पेपर) तथा व्यक्तित्व परीक्षण (साक्षात्कार) 300 अंकों का होता है; अंतिम मेरिट 1700 अंकों में से बनती है।',
+      q: 'What is the total marks scheme for UPSC IFS Mains and Interview?',
+      a: 'The Mains written exam carries 1,400 marks (6 papers) and the Personality Test carries 300 marks (1,700 total).'
+    },
+    {
+      qHi: 'UPSC IFS मुख्य परीक्षा ई-एडमिट कार्ड कहाँ से डाउनलोड करें?',
+      aHi: 'अभ्यर्थी upsconline.nic.in अथवा upsc.gov.in पर जाकर Registration ID या Roll Number से अपना ई-एडमिट कार्ड डाउनलोड कर सकते हैं।',
+      q: 'Where can candidates download the UPSC IFS Mains e-Admit Card?',
+      a: 'Download the e-Admit Card at upsconline.nic.in or upsc.gov.in using Registration ID or Roll Number.'
+    },
+    {
+      qHi: 'परीक्षा केंद्र पर प्रवेश द्वार कितने समय पहले बंद होता है?',
+      aHi: 'UPSC के निर्देशानुसार प्रत्येक सत्र प्रारंभ होने से ठीक 30 मिनट पहले परीक्षा केंद्र का प्रवेश द्वार बंद कर दिया जाता है।',
+      q: 'When does the exam hall entry close for UPSC Mains?',
+      a: 'Entry gates close strictly 30 minutes before the scheduled start of each session.'
+    }
+  ],
   directLinks: [
     { label: 'Download UPSC IFS Timetable & Admit Card', actionText: 'Visit UPSC', url: 'https://www.upsc.gov.in/', isPrimary: true },
     { label: 'Join Official WhatsApp Channel', actionText: 'Join WhatsApp', url: 'https://whatsapp.com/channel/0029VbEOVh74dTnTUUmjcS0j' },
@@ -1506,7 +1858,7 @@ export const SJED_SCHOLARSHIP_DATE_EXTEND_NEWS_2026: VacancyItem = {
   briefSummary: 'SJED Rajasthan has extended the deadline for Post-Matric Scholarship 2026-27 online applications till 31 December 2026.',
   briefSummaryHi: 'सामाजिक न्याय एवं अधिकारिता विभाग (SJED), राजस्थान ने शैक्षणिक सत्र 2026-27 के लिए उत्तर मैट्रिक छात्रवृत्ति (SC/ST/OBC/EBC/MBC/अल्पसंख्यक) हेतु ऑनलाइन आवेदन करने की अंतिम तिथि बढ़ाकर 31 दिसंबर 2026 कर दी है। छात्र अपनी SSO ID व जन आधार के माध्यम से आवेदन कर सकते हैं।',
   description: 'Rajasthan SJED Scholarship 2026-27 last date extension notice and required documents.',
-  descriptionHi: 'आवेदन से पूर्व छात्र का जन आधार कार्ड, आय प्रमाण पत्र, जाति प्रमाण पत्र एवं आधार से लिंक बैंक खाता अपडेट होना आवश्यक है।',
+  descriptionHi: 'आवेदन से पूर्व छात्र का जन आधार कार्ड, आय प्रमाण पत्र, जाति प्रमाण पत्र एवं आधार से लिंक बैंक खाता अपडेट होना आवश्यक है। विभाग के निर्देशानुसार आवेदन के बाद प्रत्येक विद्यार्थी को अपने शिक्षण संस्थान में जाकर बायोमेट्रिक / फेस ऑथेंटिकेशन उपस्थिति सत्यापन कराना भी अनिवार्य होगा, तभी छात्रवृत्ति राशि DBT द्वारा बैंक खाते में भेजी जाएगी।',
   jobLocation: 'Rajasthan',
   salary: 'Full Tuition Fee Reimbursement + Maintenance Allowance',
   salaryHi: 'संपूर्ण शिक्षण शुल्क पुनर्भरण एवं छात्रवृत्ति भत्ता',
@@ -1520,8 +1872,63 @@ export const SJED_SCHOLARSHIP_DATE_EXTEND_NEWS_2026: VacancyItem = {
     admitCardDate: 'DBT पोर्टल सत्यापन',
     examDate: 'आवेदन 31 दिसंबर तक'
   },
-  selectionProcess: ['SSO Online Application', 'Institute Verification', 'SJED Approval & DBT'],
-  selectionProcessHi: ['SSO पोर्टल से ऑनलाइन आवेदन', 'कॉलेज/संस्थान द्वारा सत्यापन', 'छात्रवृत्ति सीधे बैंक खाते (DBT) में'],
+  selectionProcess: ['SSO Online Application', 'Institute Verification & Biometric Attendance', 'SJED Approval & DBT'],
+  selectionProcessHi: ['SSO पोर्टल से ऑनलाइन आवेदन', 'कॉलेज/संस्थान में दस्तावेज व बायोमेट्रिक सत्यापन', 'छात्रवृत्ति सीधे जन-आधार बैंक खाते (DBT) में'],
+  requiredDocumentsHi: [
+    'जन आधार कार्ड (बैंक खाता व आय/जाति प्रमाण पत्र ई-केवाईसी सहित अपडेटेड)।',
+    'विद्यार्थी का आधार कार्ड एवं पिछली उत्तीर्ण कक्षा की अंकतालिका।',
+    'वर्तमान संस्थान की मूल फीस रसीद (Fee Receipt) व बोनाफाइड प्रमाण पत्र।',
+    'पारिवारिक आय प्रमाण पत्र (₹2.50 लाख तक वार्षिक आय — नियम अनुसार) एवं जाति प्रमाण पत्र।'
+  ],
+  howToApplyHi: [
+    'चरण 1: राजस्थान SSO पोर्टल (sso.rajasthan.gov.in) पर लॉगिन कर "Scholarship (SJE)" ऐप खोलें।',
+    'चरण 2: अपनी जन आधार संख्या चुनकर Student Profile अपडेट करें और आय/जाति विवरण की पुष्टि करें।',
+    'चरण 3: शैक्षणिक सत्र 2026-27 के अंतर्गत अपना कॉलेज, पाठ्यक्रम व फीस रसीद अपलोड करके आवेदन फाइनल सबमिट करें।'
+  ],
+  customSections: [
+    {
+      id: 'sjed-scholarship-categories',
+      title: 'SJED Rajasthan Post-Matric Scholarship Eligibility Overview',
+      titleHi: 'SJED उत्तर मैट्रिक छात्रवृत्ति 2026-27 प्रमुख पात्र श्रेणियाँ एवं लाभ',
+      content: 'Category-wise income limit and fee reimbursement under SJED Scholarship:',
+      contentHi: 'विभिन्न वर्गों के लिए पारिवारिक आय सीमा व मिलने वाला लाभ नीचे देखें:',
+      sectionType: 'table',
+      tableData: {
+        headers: ['पात्र वर्ग (Category)', 'अधिकतम वार्षिक आय सीमा', 'देय छात्रवृत्ति लाभ'],
+        rows: [
+          ['SC / ST / SBC / Dr. Ambedkar EBC', '₹2,50,000/- तक', 'संपूर्ण शिक्षण शुल्क + मासिक निर्वाह भत्ता'],
+          ['OBC (BPL / अंत्योदय / अनाथ / विधवा श्रेणी)', '₹1,50,000/- से ₹2,50,000/-', 'निर्धारित शिक्षण शुल्क पुनर्भरण + भत्ता'],
+          ['अंतिम तिथि (Last Date Extended)', '31 दिसंबर 2026 तक', 'SSO ID + जन आधार से ऑनलाइन आवेदन']
+        ]
+      }
+    }
+  ],
+  faqs: [
+    {
+      qHi: 'राजस्थान SJED उत्तर मैट्रिक छात्रवृत्ति 2026-27 आवेदन की बढ़ी हुई अंतिम तिथि क्या है?',
+      aHi: 'सामाजिक न्याय एवं अधिकारिता विभाग ने सत्र 2026-27 के लिए ऑनलाइन आवेदन की अंतिम तिथि बढ़ाकर 31 दिसंबर 2026 कर दी है।',
+      q: 'What is the extended last date for Rajasthan SJED Scholarship 2026-27?',
+      a: 'The online application deadline for SJED Post-Matric Scholarship 2026-27 has been extended until 31 December 2026.'
+    },
+    {
+      qHi: 'SJED छात्रवृत्ति फॉर्म भरने के लिए क्या जन आधार e-KYC अनिवार्य है?',
+      aHi: 'हाँ, जन आधार में छात्र की जन्मतिथि, आय, जाति प्रमाण पत्र और बैंक खाता सीडिंग अपडेट होना जरूरी है।',
+      q: 'Is Jan Aadhaar e-KYC mandatory for SJED Scholarship?',
+      a: 'Yes, updated Jan Aadhaar e-KYC with linked bank account, caste, and income certificate details is mandatory.'
+    },
+    {
+      qHi: 'क्या छात्रवृत्ति फॉर्म भरने के बाद कॉलेज में बायोमेट्रिक उपस्थिति जरूरी है?',
+      aHi: 'हाँ, SJED नियमों के तहत आवेदन स्वीकृति और बिल जनरेशन के लिए कॉलेज/संस्थान में बायोमेट्रिक सत्यापन आवश्यक है।',
+      q: 'Is biometric verification at the college mandatory?',
+      a: 'Yes, institute-level biometric/face verification is compulsory before final scholarship disbursement.'
+    },
+    {
+      qHi: 'SJED छात्रवृत्ति का पेमेंट स्टेटस कहाँ चेक करें?',
+      aHi: 'अभ्यर्थी sso.rajasthan.gov.in पर Scholarship (SJE) ऐप या jansoochna.rajasthan.gov.in पर अपने आवेदन की वर्तमान स्थिति देख सकते हैं।',
+      q: 'Where can students check SJED scholarship payment status?',
+      a: 'Students can track live status on sso.rajasthan.gov.in (Scholarship SJE App) or jansoochna.rajasthan.gov.in.'
+    }
+  ],
   directLinks: [
     { label: 'Apply via SJED / SSO Rajasthan Portal', actionText: 'Apply Online', url: 'https://sso.rajasthan.gov.in/', isPrimary: true },
     { label: 'SJED Official Scholarship Portal', actionText: 'Official Portal', url: 'https://sje.rajasthan.gov.in/' },
@@ -1563,7 +1970,7 @@ export const CM_HIGHER_EDUCATION_SCHOLARSHIP_YOJANA_2026: VacancyItem = {
   briefSummary: 'Rajasthan CM Higher Education Scholarship 2026-27 online form is active till 30 November 2026 via scholarship.rajasthan.gov.in and SSO portal.',
   briefSummaryHi: 'राजस्थान सरकार के कॉलेज शिक्षा आयुक्तालय द्वारा मुख्यमंत्री उच्च शिक्षा छात्रवृत्ति योजना 2026-27 के ऑनलाइन आवेदन आमंत्रित किए जा रहे हैं। पात्र विद्यार्थियों को प्रति माह ₹500 (वार्षिक ₹5,000/-, दिव्यांग विद्यार्थियों को ₹10,000/-) की छात्रवृत्ति दी जाती है। अंतिम तिथि 30 नवंबर 2026 है।',
   description: 'Eligibility, documents, benefits, and online application process for Rajasthan CM Higher Education Scholarship Scheme 2026-27.',
-  descriptionHi: 'इच्छुक विद्यार्थी SSO ID (sso.rajasthan.gov.in) पर Scholarship (DCE) ऐप के माध्यम से 30 नवंबर 2026 तक ऑनलाइन फॉर्म भर सकते हैं।',
+  descriptionHi: 'इच्छुक विद्यार्थी SSO ID (sso.rajasthan.gov.in) पर Scholarship (DCE) ऐप के माध्यम से 30 नवंबर 2026 तक ऑनलाइन फॉर्म भर सकते हैं। RBSE 12वीं वरीयता सूची के प्रथम 1 लाख पात्र विद्यार्थियों को महाविद्यालय सत्यापन के बाद ₹5,000/- (तथा 40%+ दिव्यांग विद्यार्थियों को ₹10,000/-) की वार्षिक छात्रवृत्ति बिना किसी अतिरिक्त परीक्षा के सीधे बैंक खाते (DBT) में दी जाती है।',
   jobLocation: 'Rajasthan',
   salary: '₹5,000/- प्रति वर्ष (दिव्यांग हेतु ₹10,000/-)',
   salaryHi: '₹5,000/- वार्षिक छात्रवृत्ति (दिव्यांग छात्र हेतु ₹10,000/-)',
@@ -1627,6 +2034,43 @@ export const CM_HIGHER_EDUCATION_SCHOLARSHIP_YOJANA_2026: VacancyItem = {
       'परिवार के माता-पिता/अभिभावक की सभी स्रोतों से कुल वार्षिक आय ₹2,50,000/- (2.50 लाख रुपये) से अधिक नहीं होनी चाहिए।'
     ]
   },
+  requiredDocumentsHi: [
+    'जन आधार कार्ड, आधार कार्ड एवं राजस्थान का मूल निवास प्रमाण पत्र।',
+    'RBSE 12वीं बोर्ड परीक्षा की अंकतालिका (न्यूनतम 60% अंक सहित) एवं 10वीं अंकतालिका।',
+    'वर्तमान महाविद्यालय/विश्वविद्यालय में नियमित प्रवेश की फीस रसीद एवं बोनाफाइड प्रमाण पत्र।',
+    '₹2.50 लाख से कम वार्षिक पारिवारिक आय का प्रमाण पत्र एवं जन-आधार से जुड़ा बैंक खाता।'
+  ],
+  howToApplyHi: [
+    'चरण 1: sso.rajasthan.gov.in पर अपनी SSO ID से लॉगिन करके "Scholarship (DCE)" आइकन चुनें।',
+    'चरण 2: जन आधार संख्या दर्ज कर छात्र की प्रोफाइल व 12वीं बोर्ड रोल नंबर की जानकारी सत्यापित करें।',
+    'चरण 3: "मुख्यमंत्री उच्च शिक्षा छात्रवृत्ति योजना 2026-27" चुनें, कॉलेज प्रवेश रसीद व आय प्रमाण अपलोड कर आवेदन सबमिट करें।'
+  ],
+  faqs: [
+    {
+      qHi: 'मुख्यमंत्री उच्च शिक्षा छात्रवृत्ति योजना 2026-27 में कितनी राशि मिलती है?',
+      aHi: 'पात्र सामान्य विद्यार्थियों को ₹500 प्रति माह (अधिकतम 10 माह के लिए ₹5,000/- सालाना) और दिव्यांग विद्यार्थियों को ₹10,000/- प्रति वर्ष मिलते हैं।',
+      q: 'How much scholarship is paid under CM Higher Education Scholarship 2026?',
+      a: 'Eligible students get ₹5,000/year (₹500/month for 10 months) and differently-abled students receive ₹10,000/year via DBT.'
+    },
+    {
+      qHi: 'इस छात्रवृत्ति के लिए न्यूनतम कितने प्रतिशत अंक और आय सीमा जरूरी है?',
+      aHi: 'RBSE 12वीं परीक्षा में न्यूनतम 60% अंक (प्रथम 1 लाख वरीयता सूची में) तथा परिवार की वार्षिक आय ₹2.50 लाख तक होनी चाहिए।',
+      q: 'What are the marks and income criteria?',
+      a: 'Candidates need at least 60% in RBSE Class 12th (within top 1,00,000 merit list) and annual family income not exceeding ₹2.50 Lakh.'
+    },
+    {
+      qHi: 'क्या इस छात्रवृत्ति के साथ कोई अन्य सरकारी छात्रवृत्ति ली जा सकती है?',
+      aHi: 'नहीं, यदि विद्यार्थी SJED या अन्य किसी समान सरकारी छात्रवृत्ति योजना का लाभ ले रहा है, तो वह इस योजना हेतु पात्र नहीं होगा।',
+      q: 'Can students avail another government scholarship along with this?',
+      a: 'No, beneficiaries already receiving another state/central scholarship cannot claim CM Higher Education Scholarship simultaneously.'
+    },
+    {
+      qHi: 'आवेदन की अंतिम तिथि और सत्यापन प्रक्रिया क्या है?',
+      aHi: 'ऑनलाइन आवेदन 30 नवंबर 2026 तक भरे जा सकते हैं; इसके बाद संबंधित कॉलेज प्राचार्य और कॉलेज शिक्षा आयुक्तालय द्वारा सत्यापन होगा।',
+      q: 'What is the last date and verification process?',
+      a: 'Online applications close on 30 November 2026, followed by verification by the college principal and Commissionerate of College Education.'
+    }
+  ],
   status: 'active',
   createdAt: '2026-11-13',
   updatedAt: '2026-11-13'
@@ -1657,7 +2101,7 @@ export const DEVNARAYAN_SCOOTY_YOJANA_2026: VacancyItem = {
   briefSummary: 'Online applications for Rajasthan Devnarayan Girls Scooty & Incentive Distribution Scheme 2026-27 are open till 30 November 2026.',
   briefSummaryHi: 'राजस्थान सरकार द्वारा अति पिछड़ा वर्ग (MBC - बंजारा, गाडिया लुहार, गुर्जर, रायका/रेबारी) की मेधावी छात्राओं के लिए देवनारायण छात्रा स्कूटी व प्रोत्साहन राशि योजना 2026-27 के ऑनलाइन आवेदन शुरू हैं। अंतिम तिथि 30 नवंबर 2026 निर्धारित है।',
   description: 'Complete eligibility, benefits, and SSO application guide for Devnarayan Chhatra Scooty Yojana 2026-27.',
-  descriptionHi: 'चयनित छात्राओं को निःशुल्क स्कूटी (या ₹10,000 से ₹20,000 तक प्रोत्साहन राशि) प्रदान की जाती है।',
+  descriptionHi: 'चयनित छात्राओं को निःशुल्क स्कूटी (1 वर्ष बीमा, हेलमेट व रजिस्ट्रेशन सहित) अथवा स्नातक में ₹10,000 प्रति वर्ष तथा स्नातकोत्तर (PG) में ₹20,000 प्रति वर्ष प्रोत्साहन राशि प्रदान की जाती है। वरीयता सूची 12वीं में प्राप्त प्रतिशत अंकों के आधार पर तैयार की जाती है तथा आवेदन sso.rajasthan.gov.in पर Scholarship (DCE) ऐप से ऑनलाइन स्वीकार किए जाते हैं।',
   jobLocation: 'Rajasthan',
   salary: 'निःशुल्क स्कूटी / ₹10,000 – ₹20,000 प्रोत्साहन राशि',
   salaryHi: 'निःशुल्क स्कूटी अथवा ₹10,000 से ₹20,000/- प्रोत्साहन राशि',
@@ -1720,6 +2164,61 @@ export const DEVNARAYAN_SCOOTY_YOJANA_2026: VacancyItem = {
       'माता-पिता/अभिभावक/पति की कुल वार्षिक आय ₹2,50,000/- (2.50 लाख रुपये) से अधिक न हो।'
     ]
   },
+  requiredDocumentsHi: [
+    'जन आधार कार्ड, आधार कार्ड एवं राजस्थान का मूल निवास प्रमाण पत्र।',
+    'अति पिछड़ा वर्ग (MBC — गुर्जर, बंजारा, गाडिया लुहार, रायका/रेबारी, गडरिया) का वैध जाति प्रमाण पत्र।',
+    '12वीं कक्षा की मूल अंकतालिका (न्यूनतम 50% अंक) एवं कॉलेज नियमित प्रवेश की शुल्क रसीद।',
+    '₹2.50 लाख से कम पारिवारिक आय का प्रमाण पत्र एवं आधार-लिंक्ड बैंक खाता पासबुक।'
+  ],
+  howToApplyHi: [
+    'चरण 1: राजस्थान SSO पोर्टल (sso.rajasthan.gov.in) पर लॉगिन करके "Scholarship (DCE)" ऐप खोलें।',
+    'चरण 2: जन आधार कार्ड से छात्रा का विवरण चुनें व MBC श्रेणी, 12वीं अंक और कॉलेज विवरण दर्ज करें।',
+    'चरण 3: "देवनारायण छात्रा स्कूटी एवं प्रोत्साहन राशि योजना 2026-27" का विकल्प चुनकर सभी दस्तावेज अपलोड करें व फाइनल सबमिट करें।'
+  ],
+  customSections: [
+    {
+      id: 'devnarayan-scooty-slabs',
+      title: 'Devnarayan Chhatra Scooty & Incentive Benefits 2026-27',
+      titleHi: 'देवनारायण छात्रा स्कूटी व प्रोत्साहन राशि योजना के लाभ (Scooty vs Cash Incentive)',
+      content: 'Benefit distribution rules for selected MBC girl students:',
+      contentHi: 'चयनित MBC वर्ग की छात्राओं को वरीयता क्रम अनुसार मिलने वाले लाभ का विवरण:',
+      sectionType: 'table',
+      tableData: {
+        headers: ['लाभ श्रेणी (Benefit Type)', 'पात्रता व पाठ्यक्रम', 'देय सहायता'],
+        rows: [
+          ['निःशुल्क स्कूटी वितरण (1,500+ स्कूटी)', '12वीं (50%+) के बाद स्नातक प्रथम वर्ष में नियमित छात्रा', '1 निःशुल्क स्कूटी + 1 वर्ष बीमा + हेलमेट'],
+          ['स्नातक प्रोत्साहन राशि (UG Incentive)', 'स्कूटी से वंचित वरीयता प्राप्त नियमित छात्राएं (प्रथम/द्वितीय/तृतीय वर्ष)', '₹10,000/- प्रति वर्ष (DBT)'],
+          ['स्नातकोत्तर प्रोत्साहन राशि (PG Incentive)', 'स्नातक में 60%+ अंक व PG (प्रथम/द्वितीय वर्ष) में नियमित प्रवेश', '₹20,000/- प्रति वर्ष (DBT)']
+        ]
+      }
+    }
+  ],
+  faqs: [
+    {
+      qHi: 'देवनारायण छात्रा स्कूटी योजना 2026-27 का लाभ किन छात्राओं को मिलता है?',
+      aHi: 'राजस्थान की मूल निवासी अति पिछड़ा वर्ग (MBC) की वे छात्राएं जिन्होंने 12वीं में न्यूनतम 50% अंक प्राप्त कर कॉलेज में नियमित प्रवेश लिया हो, इसके पात्र हैं।',
+      q: 'Who is eligible for Devnarayan Chhatra Scooty Yojana 2026-27?',
+      a: 'MBC category girl students of Rajasthan who passed Class 12th with at least 50% marks and enrolled in a regular degree course are eligible.'
+    },
+    {
+      qHi: 'देवनारायण योजना में स्नातक व स्नातकोत्तर प्रोत्साहन राशि कितनी मिलती है?',
+      aHi: 'प्रथम 1,500+ मेधावी छात्राओं को निःशुल्क स्कूटी और अन्य पात्र छात्राओं को स्नातक में ₹10,000/वर्ष तथा PG में ₹20,000/वर्ष प्रोत्साहन राशि मिलती है।',
+      q: 'How much cash incentive is given under Devnarayan Yojana?',
+      a: 'Top 1,500+ merit candidates receive a free scooty, while other shortlisted regular students get ₹10,000/year in UG and ₹20,000/year in PG.'
+    },
+    {
+      qHi: 'क्या कालीबाई भील मेधावी स्कूटी और देवनारायण स्कूटी योजना में एक साथ आवेदन कर सकते हैं?',
+      aHi: 'छात्रा किसी एक ही राज्य स्कूटी योजना के अंतर्गत अंतिम लाभ (स्कूटी या प्रोत्साहन राशि) प्राप्त कर सकती है।',
+      q: 'Can a student receive benefits from both Kalibai and Devnarayan Scooty schemes?',
+      a: 'No, an eligible candidate can avail the scooty/incentive benefit under only one state scooty scheme.'
+    },
+    {
+      qHi: 'देवनारायण स्कूटी योजना की अंतिम तिथि क्या है?',
+      aHi: 'शैक्षणिक सत्र 2026-27 के लिए ऑनलाइन आवेदन की अंतिम तिथि 30 नवंबर 2026 निर्धारित है।',
+      q: 'What is the last date for Devnarayan Scooty Yojana 2026-27?',
+      a: 'Online applications via the SSO Scholarship portal remain open until 30 November 2026.'
+    }
+  ],
   status: 'active',
   createdAt: '2026-11-11',
   updatedAt: '2026-11-11'
@@ -1751,7 +2250,7 @@ export const RRB_GROUP_D_RESULT_2026_NEWS: VacancyItem = {
   briefSummary: 'Latest RRB Group D Result 2026 News: Railway Recruitment Boards (RRBs) zone-wise CBT result, normalization scorecard, category-wise cutoff marks, and Physical Efficiency Test (PET) schedule details.',
   briefSummaryHi: 'रेलवे भर्ती बोर्ड (RRB) द्वारा ग्रुप डी (Level-1) भर्ती परीक्षा 2026 के रिजल्ट, नॉर्मलाइज्ड स्कोरकार्ड, जोन-वाइज (RRB Ajmer, Ahmedabad, Allahabad, Chandigarh, Mumbai आदि) कटऑफ अंक तथा अगले चरण की शारीरिक दक्षता परीक्षा (PET) व डॉक्यूमेंट वेरिफिकेशन को लेकर ताज़ा अपडेट जारी की गई है। अभ्यर्थी अपने रजिस्ट्रेशन नंबर व जन्मतिथि से आधिकारिक RRB वेबसाइट पर रिजल्ट व स्कोरकार्ड स्टेटस चेक कर सकते हैं।',
   description: 'Complete news update on RRB Group D Result 2026, zone-wise merit list PDF, expected/official cut-off marks, scorecard download steps, and PET selection details.',
-  descriptionHi: 'रेलवे ग्रुप डी (CEN Level-1) परीक्षा के बाद सभी क्षेत्रीय रेलवे भर्ती बोर्ड (RRBs) अपनी आधिकारिक वेबसाइट पर मेरिट लिस्ट PDF व स्कोरकार्ड लिंक सक्रिय करते हैं। PET के लिए चयनित अभ्यर्थियों के रोल नंबर की सूची अलग से प्रकाशित की जाती है।',
+  descriptionHi: 'रेलवे ग्रुप डी (CEN Level-1) परीक्षा के बाद सभी क्षेत्रीय रेलवे भर्ती बोर्ड (RRBs) अपनी आधिकारिक वेबसाइट पर मेरिट लिस्ट PDF व स्कोरकार्ड लिंक सक्रिय करते हैं। कई शिफ्टों में परीक्षा होने के कारण परसेंटाइल नॉर्मलाइजेशन फॉर्मूला लागू होता है तथा कुल रिक्तियों के तीन गुना (3x) अभ्यर्थियों को शारीरिक दक्षता परीक्षा (PET) के लिए शॉर्टलिस्ट किया जाता है।',
   jobLocation: 'All India (RRB Zones including Ajmer / Jaipur)',
   salary: '₹18,000 – ₹56,900/- (Level-1 Pay Matrix)',
   salaryHi: '₹18,000 – ₹56,900/- (7th CPC Level-1 वेतनमान व भत्ते)',
@@ -1777,6 +2276,23 @@ export const RRB_GROUP_D_RESULT_2026_NEWS: VacancyItem = {
     'दस्तावेज सत्यापन (Document Verification)',
     'चिकित्सा परीक्षण (Medical Test) व अंतिम चयन'
   ],
+  customSections: [
+    {
+      id: 'rrb-group-d-pet-norms',
+      title: 'RRB Group D Physical Efficiency Test (PET) Standards',
+      titleHi: 'RRB ग्रुप डी शारीरिक दक्षता परीक्षा (PET) मानक (पुरुष व महिला)',
+      content: 'Qualifying PET running and weight carrying norms for RRB Level-1 recruitment:',
+      contentHi: 'CBT में चयनित अभ्यर्थियों को अगले चरण (PET) में निम्नलिखित शारीरिक परीक्षण पास करना अनिवार्य होगा:',
+      sectionType: 'table',
+      tableData: {
+        headers: ['वर्ग (Category)', 'वजन उठाने की परीक्षा (Weight Carry)', 'दौड़ (Running Test)'],
+        rows: [
+          ['पुरुष अभ्यर्थी (Male)', '35 किग्रा वजन लेकर 2 मिनट में 100 मीटर चलना', '1000 मीटर की दौड़ 4 मिनट 15 सेकंड में'],
+          ['महिला अभ्यर्थी (Female)', '20 किग्रा वजन लेकर 2 मिनट में 100 मीटर चलना', '1000 मीटर की दौड़ 5 मिनट 40 सेकंड में']
+        ]
+      }
+    }
+  ],
   faqs: [
     {
       qHi: 'RRB Group D Result 2026 ऑनलाइन कैसे चेक करें?',
@@ -1789,6 +2305,18 @@ export const RRB_GROUP_D_RESULT_2026_NEWS: VacancyItem = {
       aHi: 'CBT में शॉर्टलिस्ट हुए अभ्यर्थियों को शारीरिक दक्षता परीक्षा (PET) के लिए बुलाया जाता है, जिसके बाद डॉक्यूमेंट वेरिफिकेशन व मेडिकल जांच होती है।',
       q: 'What is the next stage after RRB Group D CBT Result?',
       a: 'Shortlisted candidates are called for the Physical Efficiency Test (PET), followed by Document Verification (DV) and Medical Examination.'
+    },
+    {
+      qHi: 'RRB Group D PET परीक्षा में पुरुष व महिला उम्मीदवारों के लिए दौड़ के नियम क्या हैं?',
+      aHi: 'पुरुषों को 4 मिनट 15 सेकंड में और महिलाओं को 5 मिनट 40 सेकंड में 1000 मीटर की दौड़ एक ही प्रयास में पूरी करनी होती है।',
+      q: 'What are the running norms in RRB Group D PET?',
+      a: 'Male candidates must run 1000m in 4 min 15 sec and female candidates in 5 min 40 sec in a single chance.'
+    },
+    {
+      qHi: 'क्या RRB Group D की अंतिम मेरिट में PET के अंक जुड़ते हैं?',
+      aHi: 'नहीं, PET केवल क्वालीफाइंग प्रकृति का है; अंतिम चयन CBT के नॉर्मलाइज्ड अंकों व डॉक्यूमेंट वेरिफिकेशन के आधार पर होता है।',
+      q: 'Do PET marks count toward the final RRB Group D merit?',
+      a: 'No, PET is qualifying only; final selection is based on normalized CBT marks followed by Document Verification and Medical fitness.'
     }
   ],
   directLinks: [
@@ -1833,7 +2361,7 @@ export const GOPAL_CREDIT_CARD_YOJANA_2026: VacancyItem = {
   briefSummary: 'Rajasthan Gopal Credit Card Yojana 2026 provides interest-free short-term loan up to ₹1,00,000 for dairy and livestock farmers. Check eligibility, required documents, and SSO/RajSahakar apply online steps.',
   briefSummaryHi: 'राजस्थान सरकार द्वारा पशुपालकों और दुग्ध उत्पादक किसानों की आर्थिक मदद के लिए गोपाल क्रेडिट कार्ड योजना (GCCY 2026) संचालित की जा रही है। इस योजना के अंतर्गत पात्र गोपालक परिवारों को डेयरी उपकरण, पशु शेड निर्माण, चारा कटर व पशु आहार हेतु ₹1,00,000/- तक का अल्पकालीन ऋण 0% ब्याज दर (ब्याज-मुक्त) पर बिना किसी गारंटी के उपलब्ध कराया जाता है। इच्छुक पशुपालक SSO पोर्टल, राजसहकार पोर्टल या नजदीकी E-Mitra के माध्यम से ऑनलाइन आवेदन कर सकते हैं।',
   description: 'Complete details of Rajasthan Gopal Credit Card Yojana 2026 including ₹1 Lakh loan benefit, eligibility conditions, cooperative bank process, documents, and online application steps.',
-  descriptionHi: 'किसान क्रेडिट कार्ड (KCC) की तर्ज पर शुरू की गई गोपाल क्रेडिट कार्ड योजना से 1 वर्ष के भीतर ऋण चुकाने पर कोई ब्याज नहीं देना होता है।',
+  descriptionHi: 'किसान क्रेडिट कार्ड (KCC) की तर्ज पर शुरू की गई गोपाल क्रेडिट कार्ड योजना से 1 वर्ष के भीतर ऋण चुकाने पर कोई ब्याज नहीं देना होता है। यह ऋण केवल राजस्थान की प्राथमिक दुग्ध उत्पादक सहकारी समितियों से जुड़े पशुपालकों को केंद्रीय सहकारी बैंकों के माध्यम से पशु शेड, चारा कटर, मिल्किंग मशीन व पशु आहार खरीद हेतु बिना किसी गारंटी के दिया जाता है।',
   jobLocation: 'Rajasthan (All Districts)',
   salary: '₹1,00,000/- तक ब्याज-मुक्त ऋण (0% Interest)',
   salaryHi: '₹1,00,000/- तक का अल्पकालीन ब्याज-मुक्त ऋण (0% ब्याज)',
@@ -1859,6 +2387,17 @@ export const GOPAL_CREDIT_CARD_YOJANA_2026: VacancyItem = {
     'गोपाल क्रेडिट कार्ड स्वीकृति (Credit Limit Approval)',
     'बैंक खाते में ₹1 लाख तक ऋण राशि ट्रांसफर'
   ],
+  requiredDocumentsHi: [
+    'पशुपालक का जन आधार कार्ड, आधार कार्ड एवं राजस्थान का मूल निवास प्रमाण पत्र।',
+    'प्राथमिक दुग्ध उत्पादक सहकारी समिति (Dairy Society) की सदस्यता एवं दूध आपूर्ति की पासबुक।',
+    'पशुओं (गाय/भैंस) का विवरण, पशुधन बीमा/टैग जानकारी एवं आधार-लिंक्ड बैंक खाता पासबुक।',
+    'नवीनतम पासपोर्ट फोटो व सक्रिय मोबाइल नंबर (e-KYC हेतु)।'
+  ],
+  howToApplyHi: [
+    'चरण 1: sso.rajasthan.gov.in पर लॉगिन करके RajSahakar ऐप खोलें अथवा नजदीकी E-Mitra / ग्राम सेवा सहकारी समिति से संपर्क करें।',
+    'चरण 2: जन आधार संख्या दर्ज कर अपनी डेयरी सहकारी समिति (Dairy Society) और बैंक खाता विवरण का चयन करें।',
+    'चरण 3: आवश्यक दस्तावेज अपलोड कर आवेदन सबमिट करें — समिति एवं सहकारी बैंक सत्यापन के बाद ₹1 लाख तक का क्रेडिट कार्ड जारी हो जाएगा।'
+  ],
   faqs: [
     {
       qHi: 'राजस्थान गोपाल क्रेडिट कार्ड योजना में कितना लोन मिलता है?',
@@ -1871,6 +2410,18 @@ export const GOPAL_CREDIT_CARD_YOJANA_2026: VacancyItem = {
       aHi: 'आप अपनी राजस्थान SSO ID से sso.rajasthan.gov.in पर लॉगिन करके RajSahakar (Cooperative) ऐप के माध्यम से अथवा नजदीकी E-Mitra / ग्राम सेवा सहकारी समिति पर जाकर आवेदन कर सकते हैं।',
       q: 'How to apply online for Gopal Credit Card Yojana?',
       a: 'Log in to sso.rajasthan.gov.in, select the RajSahakar portal, fill in your Jan Aadhaar and dairy society details, upload documents, and submit online or via your nearest E-Mitra.'
+    },
+    {
+      qHi: 'गोपाल क्रेडिट कार्ड पर 0% ब्याज छूट की प्रमुख शर्त क्या है?',
+      aHi: 'ऋण वितरण की तिथि से 1 वर्ष (12 माह) के भीतर समय पर पूरा भुगतान करने पर ही 100% ब्याज अनुदान (0% ब्याज) मिलता है।',
+      q: 'What is the condition for 0% interest on Gopal Credit Card loan?',
+      a: 'Repaying the short-term loan within 12 months of disbursement qualifies for full interest subvention (0% interest).'
+    },
+    {
+      qHi: 'क्या इस लोन के लिए डेयरी सहकारी समिति का सदस्य होना जरूरी है?',
+      aHi: 'हाँ, प्राथमिकता उन पशुपालकों को दी जाती है जो प्राथमिक दुग्ध उत्पादक सहकारी समिति (PACS/Dairy Society) के नियमित सदस्य हैं और किसी बैंक के डिफॉल्टर नहीं हैं।',
+      q: 'Is dairy cooperative society membership required for this loan?',
+      a: 'Yes, applicants must be active members of a primary dairy cooperative society and free of any bank loan default.'
     }
   ],
   directLinks: [
@@ -2739,7 +3290,7 @@ export const RAILWAY_GROUP_D_35600_VACANCY_2026_NEWS: VacancyItem = {
   organization: 'Railway Board',
   department: 'Railway Board, Ministry of Railways, Government of India',
   departmentHi: 'रेलवे बोर्ड, रेल मंत्रालय, भारत सरकार',
-  advtNo: 'Level-1 (Group D) Approval — 2026',
+  advtNo: 'रेल मंत्रालय / रेलवे बोर्ड पद स्वीकृति सूचना 2026',
   category: 'news',
   tags: [
     'news',
@@ -2756,37 +3307,66 @@ export const RAILWAY_GROUP_D_35600_VACANCY_2026_NEWS: VacancyItem = {
   isNew: true,
   clicksCount: 19200,
   savesCount: 4480,
-  totalPosts: '35,600 पद (स्वीकृत / जल्द अधिसूचना)',
+  totalPosts: '35,600 पद (रेलवे बोर्ड से स्वीकृत)',
   postName: 'Railway Level-1 (Group D) — 15 Categories (Track Maintainer, Pointsman, Assistant S&T, C&W, Workshop & Others)',
   postNameHi: 'रेलवे लेवल-1 (ग्रुप-डी) — 15 श्रेणियां (ट्रैक मेंटेनर, पॉइंट्समैन, असिस्टेंट एसएंडटी, सीएंडडब्ल्यू, वर्कशॉप व अन्य)',
   qualification: ['10th', 'ITI/Diploma'],
-  qualificationDetails: '10th Pass / or ITI equivalent (final eligibility criteria to be confirmed in the official RRB notification).',
-  qualificationDetailsHi: '10वीं पास / या ITI समकक्ष (अंतिम विस्तृत योग्यता आधिकारिक RRB अधिसूचना जारी होने पर स्पष्ट होगी)।',
-  briefSummary: 'The Railway Board (Ministry of Railways) has approved recruitment to 35,600 Level-1 (Group D) posts across 15 categories in 2026, including 1,354 posts for North Western Railway. Zonal railways are completing the final online indent process between 18 and 26 December 2026, after which the nodal RRB process will begin.',
+  qualificationDetails: '10th Pass / or ITI equivalent (detailed eligibility criteria will be released in the official RRB notification).',
+  qualificationDetailsHi: '10वीं पास / या ITI समकक्ष (विस्तृत पात्रता व नियम आधिकारिक RRB अधिसूचना जारी होने पर स्पष्ट होंगे)।',
+  briefSummary: 'The Railway Board (Ministry of Railways) has approved recruitment for 35,600 Level-1 (Group D) posts across 15 categories in 2026, including 1,354 posts for North Western Railway. Final indenting runs from 18 to 26 December 2026 before the nodal RRB process begins.',
   briefSummaryHi: 'रेलवे में नौकरी की तैयारी कर रहे युवाओं के लिए बड़ी खबर है। रेल मंत्रालय (रेलवे बोर्ड) ने वर्ष 2026 में लेवल-1 (ग्रुप डी) श्रेणी के 35,600 पदों पर भर्ती को मंजूरी दे दी है। भर्ती 15 अलग-अलग श्रेणियों में होगी, जिसमें ट्रैक मेंटेनर (14,000) और पॉइंट्समैन (12,000) के पद सबसे अधिक हैं। उत्तर पश्चिम रेलवे के हिस्से में कुल 1,354 पद स्वीकृत किए गए हैं।',
-  description: 'Railway Group D (Level-1) 35,600 posts approved by Railway Board for 2026 across 15 categories. Check category-wise vacancies (Track Maintainer 14,000, Pointsman 12,000, Asst S&T 3,000), North Western Railway 1,354 posts, indent schedule (18–26 Dec), and inter-railway transfer details.',
-  descriptionHi: 'रेलवे बोर्ड ने वर्ष 2026 में लेवल-1 (ग्रुप डी) के कुल 35,600 पदों को मंजूरी दे दी है और इन पदों पर भर्ती की अधिसूचना जल्द जारी की जा सकती है।\n\n• प्रमुख श्रेणियां: ट्रैक मेंटेनर (14,000), पॉइंट्समैन (12,000), असिस्टेंट एसएंडटी (3,000), असिस्टेंट सीएंडडब्ल्यू (1,300) और असिस्टेंट वर्कशॉप (1,300) सहित कुल 15 श्रेणियों में पद स्वीकृत हैं। शेष पद इलेक्ट्रिकल, इंजीनियरिंग, मैकेनिकल, जनरल और अकाउंट्स विभाग की विभिन्न श्रेणियों में रखे गए हैं।\n• उत्तर पश्चिम रेलवे (NWR) के हिस्से में 1,354 पद: जोनवार वितरण सूची के अनुसार उत्तर पश्चिम रेलवे के लिए लेवल-1 के कुल 1,354 पद स्वीकृत किए गए हैं। आदेश में RRB अजमेर के लिए अलग से कुल पदों का आंकड़ा नहीं दिया गया है, बल्कि जोनवार स्वीकृत पदों का विवरण दिया गया है।\n• अब जोनल रेलवे भेजेंगे अंतिम मांग: सभी जोनल रेलवे और उत्पादन इकाइयों को तत्काल अंतिम इंडेंट तैयार कर ऑनलाइन इंडेंट मैनेजमेंट सिस्टम पोर्टल पर दर्ज करने के निर्देश दिए गए हैं। 18 से 22 दिसंबर तक इंडेंटिंग यूनिट, 23 से 24 दिसंबर तक पीसीपीओ (PCPO) और 24 से 26 दिसंबर तक आरआरबी (RRB) स्तर पर प्रक्रिया पूरी की जाएगी। 26 दिसंबर से नोडल आरआरबी की प्रक्रिया शुरू होगी।\n• इंटर रेलवे ट्रांसफर का भी हिसाब: बोर्ड के अनुसार स्वीकृत पदों में दो तरह की रिक्तियां शामिल हैं—पहली संबंधित जोन की अनुमानित रिक्तियों के अनुपात में और दूसरी इंटर रेलवे रिक्वेस्ट ट्रांसफर के लंबित आवेदनों के कारण बनने वाली रिक्तियां। ऐसे कर्मचारियों को नई भर्ती से अभ्यर्थियों के कार्यभार ग्रहण करने के बाद संबंधित जोन से अनिवार्य रूप से कार्यमुक्त करना होगा।',
-  jobLocation: 'All India (Indian Railways Zones — North Western Railway: 1,354 Posts)',
-  salary: 'Railway Level-1 Pay Scale (As per Official Notification)',
-  salaryHi: 'लेवल-1 (ग्रुप-डी) वेतनमान (आधिकारिक अधिसूचना के अनुसार)',
-  applicationMode: 'Online (आधिकारिक अधिसूचना जारी होने के बाद)',
+  description: 'Railway Group D (Level-1) 35,600 posts approved by Railway Board for 2026 across 15 categories. Check category-wise vacancies (Track Maintainer 14,000, Pointsman 12,000, Asst S&T 3,000), North Western Railway 1,354 posts, indent schedule (18–26 Dec), and inter-railway transfer rules.',
+  descriptionHi: 'रेलवे बोर्ड ने वर्ष 2026 में लेवल-1 (ग्रुप डी) के कुल 35,600 पदों को मंजूरी दे दी है और इन पदों पर भर्ती की अधिसूचना जल्द जारी की जा सकती है।\n\n• प्रमुख श्रेणियां: ट्रैक मेंटेनर (14,000), पॉइंट्समैन (12,000), असिस्टेंट एसएंडटी (3,000), असिस्टेंट सीएंडडब्ल्यू (1,300) और असिस्टेंट वर्कशॉप (1,300) सहित कुल 15 श्रेणियों में पद स्वीकृत हैं। शेष पद इलेक्ट्रिकल, इंजीनियरिंग, मैकेनिकल, जनरल और अकाउंट्स विभाग की विभिन्न श्रेणियों में रखे गए हैं।\n• उत्तर पश्चिम रेलवे (NWR) के हिस्से में 1,354 पद: जोनवार वितरण सूची के अनुसार उत्तर पश्चिम रेलवे के लिए लेवल-1 के कुल 1,354 पद स्वीकृत किए गए हैं। आदेश में आरआरबी अजमेर के लिए अलग से कुल पदों का आंकड़ा नहीं दिया गया है, बल्कि जोनवार स्वीकृत पदों का विवरण दिया गया है।\n• अब जोनल रेलवे भेजेंगे अंतिम मांग: सभी जोनल रेलवे और उत्पादन इकाइयों को तत्काल अंतिम इंडेंट तैयार कर ऑनलाइन इंडेंट मैनेजमेंट सिस्टम पोर्टल पर दर्ज करने के निर्देश दिए गए हैं। 18 से 22 दिसंबर तक इंडेंटिंग यूनिट, 23 से 24 दिसंबर तक पीसीपीओ (PCPO) और 24 से 26 दिसंबर तक आरआरबी (RRB) स्तर पर प्रक्रिया पूरी की जाएगी। 26 दिसंबर से नोडल आरआरबी की प्रक्रिया शुरू होगी।\n• इंटर रेलवे ट्रांसफर का भी हिसाब: बोर्ड के अनुसार स्वीकृत पदों में दो तरह की रिक्तियां शामिल हैं—पहली संबंधित जोन की अनुमानित रिक्तियों के अनुपात में और दूसरी इंटर रेलवे रिक्वेस्ट ट्रांसफर के लंबित आवेदनों के कारण बनने वाली रिक्तियां। ऐसे कर्मचारियों को नई भर्ती से अभ्यर्थियों के कार्यभार ग्रहण करने के बाद संबंधित जोन से अनिवार्य रूप से कार्यमुक्त करना होगा।',
+  jobLocation: 'भारतीय रेलवे के सभी जोन (उत्तर पश्चिम रेलवे: 1,354 पद)',
+  salary: 'Railway Level-1 Pay Matrix (आधिकारिक विज्ञप्ति अनुसार)',
+  salaryHi: 'लेवल-1 पे मैट्रिक्स (आधिकारिक अधिसूचना जारी होने पर स्पष्ट होगा)',
   ageLimit: {
     min: 18,
     max: 33,
     asOnDate: 'TBA',
-    relaxationNotes: 'Exact age limit and category-wise age relaxation will be notified in the official CEN notification.',
-    relaxationNotesHi: 'न्यूनतम व अधिकतम आयु सीमा एवं आरक्षित वर्ग को छूट की सटीक जानकारी आधिकारिक भर्ती अधिसूचना जारी होने पर घोषित की जाएगी।'
+    relaxationNotes: 'Exact age limit will be notified in the official RRB Level-1 notification.',
+    relaxationNotesHi: 'आयु सीमा व छूट का सटीक विवरण आधिकारिक RRB अधिसूचना में जारी होगा।'
   },
-  applicationFee: [
-    { category: 'आवेदन शुल्क (Application Fee)', amount: 'आधिकारिक अधिसूचना जारी होने पर निर्धारित होगा' }
-  ],
+  applicationFee: [],
   importantDates: [
     { key: 'notificationDate', label: 'रेलवे बोर्ड द्वारा पद मंजूरी सूचना', value: 'दिसंबर 2026 (35,600 पद स्वीकृत)' },
-    { key: 'applyStartDate', label: 'इंडेंटिंग यूनिट अंतिम इंडेंट अवधि', value: '18 से 22 दिसंबर 2026' },
-    { key: 'applyLastDate', label: 'पीसीपीओ (PCPO) स्तर पर प्रक्रिया', value: '23 से 24 दिसंबर 2026' },
-    { key: 'feeLastDate', label: 'आरआरबी (RRB) स्तर पर प्रक्रिया', value: '24 से 26 दिसंबर 2026' },
-    { key: 'admitCardDate', label: 'नोडल आरआरबी प्रक्रिया प्रारम्भ', value: '26 दिसंबर 2026 से' },
-    { key: 'examDate', label: 'आधिकारिक अधिसूचना व आवेदन तिथि', value: 'जल्द जारी होगी (Expected Soon)' }
+    { key: 'indentUnit', label: 'इंडेंटिंग यूनिट अंतिम इंडेंट प्रक्रिया', value: '18 से 22 दिसंबर 2026' },
+    { key: 'indentPcpo', label: 'पीसीपीओ (PCPO) स्तर पर प्रक्रिया', value: '23 से 24 दिसंबर 2026' },
+    { key: 'indentRrb', label: 'आरआरबी (RRB) स्तर पर प्रक्रिया', value: '24 से 26 दिसंबर 2026' },
+    { key: 'nodalRrbStart', label: 'नोडल आरआरबी की प्रक्रिया प्रारंभ', value: '26 दिसंबर 2026 से' },
+    { key: 'officialNoticeStatus', label: 'ऑनलाइन आवेदन व आधिकारिक विज्ञप्ति', value: 'जल्द जारी की जाएगी' }
+  ],
+  overviewRows: [
+    { label: 'विभाग / बोर्ड (Department)', val: 'रेलवे बोर्ड, रेल मंत्रालय, भारत सरकार' },
+    { label: 'भर्ती श्रेणी (Post Level)', val: 'लेवल-1 (ग्रुप-डी) — 15 विभिन्न श्रेणियां' },
+    { label: 'कुल स्वीकृत पद (Total Approved)', val: '35,600 पद (देशभर के सभी रेलवे जोन)' },
+    { label: 'उत्तर पश्चिम रेलवे (NWR) पद', val: '1,354 पद स्वीकृत (RRB अजमेर हेतु अलग आंकड़ा नहीं)' },
+    { label: 'सबसे अधिक पद वाली श्रेणियां', val: 'ट्रैक मेंटेनर (14,000), पॉइंट्समैन (12,000), असिस्टेंट एसएंडटी (3,000)' },
+    { label: 'शैक्षणिक योग्यता (Qualification)', val: '10वीं पास / या ITI समकक्ष' },
+    { label: 'अंतिम इंडेंट प्रक्रिया (Indenting)', val: '18 से 26 दिसंबर 2026 (ऑनलाइन इंडेंट मैनेजमेंट सिस्टम)' },
+    { label: 'नोडल आरआरबी प्रक्रिया प्रारंभ', val: '26 दिसंबर 2026 से' },
+    { label: 'आधिकारिक आवेदन स्थिति', val: 'रेल मंत्रालय से मंजूरी मिली, विस्तृत अधिसूचना जल्द जारी होगी' }
+  ],
+  sectionOrder: [
+    'overview',
+    'latest_news',
+    'dates',
+    'custom_railway_group_d_15_categories_table',
+    'custom_railway_group_d_indent_schedule',
+    'custom_railway_group_d_nwr_transfer_info',
+    'official_notification',
+    'important_links',
+    'faqs'
+  ],
+  deletedSectionKeys: [
+    'application_fee',
+    'post_breakdown',
+    'qualification',
+    'age_limit',
+    'selection_process',
+    'postal_address',
+    'documents',
+    'how_to_apply'
   ],
   officialNotificationExcerpt: {
     authority: 'रेलवे बोर्ड, रेल मंत्रालय, भारत सरकार',
@@ -2796,23 +3376,6 @@ export const RAILWAY_GROUP_D_35600_VACANCY_2026_NEWS: VacancyItem = {
     titleSubtitle: 'ट्रैक मेंटेनर: 14,000 | पॉइंट्समैन: 12,000 | असिस्टेंट एसएंडटी: 3,000 | उत्तर पश्चिम रेलवे (NWR): 1,354 पद',
     body: 'रेलवे बोर्ड ने सभी जोनल रेलवे और उत्पादन इकाइयों को तत्काल अंतिम इंडेंट तैयार कर ऑनलाइन इंडेंट मैनेजमेंट सिस्टम पोर्टल पर दर्ज करने के निर्देश दिए हैं। स्वीकृत 35,600 पदों में संबंधित जोन की अनुमानित रिक्तियों तथा इंटर रेलवे रिक्वेस्ट ट्रांसफर के लंबित आवेदनों से बनने वाली रिक्तियां शामिल हैं। नई भर्ती के अभ्यर्थियों के कार्यभार ग्रहण करने के बाद इंटर रेलवे ट्रांसफर वाले कर्मचारियों को संबंधित जोन से अनिवार्य रूप से कार्यमुक्त करना होगा।'
   },
-  postBreakdown: [
-    { postName: 'General Assistant', postNameHi: 'जनरल असिस्टेंट', postsCount: 300, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
-    { postName: 'Office Assistant', postNameHi: 'ऑफिस असिस्टेंट', postsCount: 100, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
-    { postName: 'Assistant Loco Shed (Diesel)', postNameHi: 'असिस्टेंट लोको शेड (डीजल)', postsCount: 500, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
-    { postName: 'Assistant TL & AC', postNameHi: 'असिस्टेंट टीएल एवं एसी', postsCount: 500, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
-    { postName: 'Assistant Loco Shed (Electrical)', postNameHi: 'असिस्टेंट लोको शेड (इलेक्ट्रिकल)', postsCount: 500, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
-    { postName: 'Assistant Operation (Electrical)', postNameHi: 'असिस्टेंट ऑपरेशन (इलेक्ट्रिकल)', postsCount: 400, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
-    { postName: 'Assistant TRD', postNameHi: 'असिस्टेंट टीआरडी', postsCount: 500, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
-    { postName: 'Assistant Bridge', postNameHi: 'असिस्टेंट ब्रिज', postsCount: 400, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
-    { postName: 'Assistant Track Machine', postNameHi: 'असिस्टेंट ट्रैक मशीन', postsCount: 300, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
-    { postName: 'Assistant P-Way', postNameHi: 'असिस्टेंट पी-वे', postsCount: 500, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
-    { postName: 'Assistant C&W', postNameHi: 'असिस्टेंट सीएंडडब्ल्यू', postsCount: 1300, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
-    { postName: 'Assistant Workshop', postNameHi: 'असिस्टेंट वर्कशॉप', postsCount: 1300, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
-    { postName: 'Assistant S&T', postNameHi: 'असिस्टेंट एसएंडटी', postsCount: 3000, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
-    { postName: 'Pointsman', postNameHi: 'पॉइंट्समैन', postsCount: 12000, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' },
-    { postName: 'Track Maintainer', postNameHi: 'ट्रैक मेंटेनर', postsCount: 14000, qualification: '10th / ITI Equivalent', qualificationHi: '10वीं पास / ITI समकक्ष', payLevel: 'Level-1' }
-  ],
   customSections: [
     {
       id: 'railway_group_d_15_categories_table',
@@ -2822,7 +3385,7 @@ export const RAILWAY_GROUP_D_35600_VACANCY_2026_NEWS: VacancyItem = {
       contentHi: 'रेलवे बोर्ड द्वारा स्वीकृत लेवल-1 (ग्रुप-डी) की सभी 15 श्रेणियों के पदों की संख्या नीचे तालिका में दी गई है:',
       sectionType: 'table',
       tableData: {
-        headers: ['क्र.सं.', 'पद का नाम', 'स्वीकृत पद'],
+        headers: ['क्र.सं.', 'पद का नाम (श्रेणी)', 'स्वीकृत पद'],
         rows: [
           ['1', 'जनरल असिस्टेंट (General Assistant)', '300'],
           ['2', 'ऑफिस असिस्टेंट (Office Assistant)', '100'],
@@ -2844,11 +3407,28 @@ export const RAILWAY_GROUP_D_35600_VACANCY_2026_NEWS: VacancyItem = {
       }
     },
     {
+      id: 'railway_group_d_indent_schedule',
+      title: 'Zonal Railway & Nodal RRB Final Indent Schedule (18–26 December 2026)',
+      titleHi: 'जोनल रेलवे व आरआरबी द्वारा अंतिम मांग (Indent) प्रक्रिया का शेड्यूल',
+      content: 'Official internal indenting timeline issued to all Zonal Railways and Production Units:',
+      contentHi: 'सभी जोनल रेलवे और उत्पादन इकाइयों को ऑनलाइन इंडेंट मैनेजमेंट सिस्टम पोर्टल पर अंतिम इंडेंट दर्ज करने के लिए निम्नलिखित समय-सारिणी दी गई है:',
+      sectionType: 'table',
+      tableData: {
+        headers: ['प्रक्रिया का स्तर', 'निर्धारित तिथियां'],
+        rows: [
+          ['इंडेंटिंग यूनिट (Indenting Unit)', '18 से 22 दिसंबर 2026'],
+          ['पीसीपीओ (PCPO) स्तर', '23 से 24 दिसंबर 2026'],
+          ['आरआरबी (RRB) स्तर', '24 से 26 दिसंबर 2026'],
+          ['नोडल आरआरबी की प्रक्रिया प्रारंभ', '26 दिसंबर 2026 से']
+        ]
+      }
+    },
+    {
       id: 'railway_group_d_nwr_transfer_info',
       title: 'North Western Railway (1,354 Posts) & Inter-Railway Transfer Provision',
       titleHi: 'उत्तर पश्चिम रेलवे के हिस्से में 1,354 पद व इंटर रेलवे ट्रांसफर का हिसाब',
       content: 'Zone-wise allocation notes and pending inter-railway transfer adjustment details:',
-      contentHi: 'जोनवार वितरण सूची के अनुसार उत्तर पश्चिम रेलवे के लिए लेवल-1 के कुल 1,354 पद स्वीकृत किए गए हैं। इसमें विभिन्न विभागों की अलग-अलग श्रेणियों के पद शामिल हैं। हालांकि, आदेश में आरआरबी अजमेर के लिए अलग से कुल पदों का आंकड़ा नहीं दिया गया है—जोनवार स्वीकृत पदों का विवरण दिया गया है।\n\nरिक्तियों में दो प्रकार के पद शामिल हैं:\n1. संबंधित जोन की अनुमानित रिक्तियों के अनुपात में पद।\n2. इंटर रेलवे रिक्वेस्ट ट्रांसफर के लंबित आवेदनों के कारण बनने वाली रिक्तियां। ऐसे कर्मचारियों को नई भर्ती से अभ्यर्थियों के कार्यभार ग्रहण करने के बाद संबंधित जोन से अनिवार्य रूप से कार्यमुक्त करना होगा।',
+      contentHi: 'जोनवार वितरण सूची के अनुसार उत्तर पश्चिम रेलवे के लिए लेवल-1 के कुल 1,354 पद स्वीकृत किए गए हैं। इसमें विभिन्न विभागों की अलग-अलग श्रेणियों के पद शामिल हैं। हालांकि, आदेश में आरआरबी अजमेर के लिए अलग से कुल पदों का आंकड़ा नहीं दिया गया है—केवल जोनवार स्वीकृत पदों का विवरण दिया गया है।\n\nरिक्तियों में दो तरह की रिक्तियां शामिल हैं:\n1. संबंधित जोन की अनुमानित रिक्तियों के अनुपात में पद।\n2. इंटर रेलवे रिक्वेस्ट ट्रांसफर के लंबित आवेदनों के कारण बनने वाली रिक्तियां। ऐसे कर्मचारियों को नई भर्ती से अभ्यर्थियों के कार्यभार ग्रहण करने के बाद संबंधित जोन से अनिवार्य रूप से कार्यमुक्त करना होगा।',
       sectionType: 'alert_box'
     }
   ],
@@ -2864,16 +3444,8 @@ export const RAILWAY_GROUP_D_35600_VACANCY_2026_NEWS: VacancyItem = {
       isHighlighted: true
     }
   ],
-  selectionProcess: [
-    'Final online indent submission by Zonal Railways & Production Units (18 to 26 December 2026)',
-    'Nodal RRB recruitment process initiation from 26 December 2026',
-    'Official notification release followed by CBT, PET, Document Verification & Medical Examination (as per official notification)'
-  ],
-  selectionProcessHi: [
-    'इंडेंटिंग यूनिट, पीसीपीओ व आरआरबी स्तर पर अंतिम इंडेंट प्रक्रिया (18 से 26 दिसंबर 2026)',
-    '26 दिसंबर 2026 से नोडल आरआरबी की प्रक्रिया शुरू',
-    'आधिकारिक भर्ती अधिसूचना जारी होने के बाद तय चरणों (CBT / PET / DV / मेडिकल) के अनुसार चयन'
-  ],
+  selectionProcess: [],
+  selectionProcessHi: [],
   directLinks: [
     { label: 'RRB Ajmer Official Website (आधिकारिक अपडेट के लिए)', actionText: 'RRB Ajmer', url: 'https://www.rrbajmer.gov.in/', isPrimary: true },
     { label: 'Join Official WhatsApp Channel (ताज़ा भर्ती अलर्ट)', actionText: 'Join WhatsApp', url: 'https://whatsapp.com/channel/0029VbEOVh74dTnTUUmjcS0j' },

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ShieldCheck, CheckCircle2, HelpCircle } from 'lucide-react';
 import { PhotoSignResizeTool } from '@/components/PhotoSignResizeTool';
+import { INDEXABLE_ROBOTS } from '@/lib/portalSsr';
 import { DEFAULT_PRODUCTION_ORIGIN as SITE_URL } from '@/utils/seoCanonical';
 
 const CANONICAL_URL = `${SITE_URL}/photo-signature-resize-tool`;
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: CANONICAL_URL,
   },
+  robots: INDEXABLE_ROBOTS,
   openGraph: {
     type: 'website',
     locale: 'hi_IN',
@@ -84,7 +86,7 @@ const TOOL_SCHEMA_JSON_LD = {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: `${SITE_URL}/`,
+          item: SITE_URL,
         },
         {
           '@type': 'ListItem',

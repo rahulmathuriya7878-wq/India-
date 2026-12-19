@@ -627,6 +627,36 @@ export const generateDynamicPostFaqs = (post: Partial<VacancyItem>): DynamicFaqI
     ];
   }
 
+  // 5B. EXAM DATE / SCHEDULE FALLBACK
+  if (post.category === 'exam_date') {
+    return [
+      {
+        q: `When will the ${shortNameEn} exam be conducted?`,
+        qHi: `${shortNameHi} परीक्षा किस तिथि को आयोजित की जाएगी?`,
+        a: `According to the official schedule, ${shortNameEn} will be conducted on ${examDateDisplay}.`,
+        aHi: `आधिकारिक परीक्षा कैलेंडर एवं नोटिस के अनुसार ${shortNameHi} का आयोजन ${examDateDisplay} को किया जाएगा।`,
+      },
+      {
+        q: `When will ${shortNameEn} Admit Card be released?`,
+        qHi: `${shortNameHi} के एडमिट कार्ड कब जारी होंगे?`,
+        a: `Admit cards are scheduled for ${admitCardDateDisplay} on ${portalHost}.`,
+        aHi: `परीक्षा हेतु ई-एडमिट कार्ड ${admitCardDateDisplay} को आधिकारिक वेबसाइट (${portalHost}) पर जारी किए जाएंगे।`,
+      },
+      {
+        q: `Which official portal should candidates check for ${shortNameEn} schedule and city slip?`,
+        qHi: `${shortNameHi} परीक्षा शेड्यूल व एग्जाम सिटी स्लिप किस वेबसाइट पर चेक करें?`,
+        a: `Verify shift timings, exam city slip, and instructions exclusively at ${portalHost}.`,
+        aHi: `अभ्यर्थी परीक्षा शिफ्ट समय, एग्जाम सिटी स्लिप और प्रवेश पत्र संबंधी ताज़ा सूचना केवल आधिकारिक पोर्टल (${portalHost}) से जांचें।`,
+      },
+      {
+        q: `What is the required eligibility and mode of exam for ${shortNameEn}?`,
+        qHi: `${shortNameHi} परीक्षा का माध्यम और निर्धारित योग्यता क्या है?`,
+        a: stripCleanText(post.qualificationDetails || `Check official notification at ${portalHost} for detailed syllabus and exam pattern.`),
+        aHi: stripCleanText(post.qualificationDetailsHi || post.qualificationDetails || `परीक्षा पैटर्न व विस्तृत पात्रता की जानकारी आधिकारिक अधिसूचना (${portalHost}) अनुसार मान्य है।`),
+      },
+    ];
+  }
+
   // 6. STANDARD RECRUITMENT / JOB FALLBACK
   return [
     {

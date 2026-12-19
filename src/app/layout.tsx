@@ -62,18 +62,6 @@ export const metadata: Metadata = {
       'UP, Rajasthan & Central Govt job alerts: UP Police, UPTET, RSMSSB, RPSC, Admit Card, Sarkari Yojana & Sarkari Result.',
     images: [`${SITE_URL}/og-preview.png`],
   },
-  robots: {
-    index: true,
-    follow: true,
-    nocache: false,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
   other: {
     'google-site-verification': [
       'AkqUWtVgC1HPENLj_SBrFv7PcJ9i71wEK34SbAbQiT0',
@@ -84,7 +72,6 @@ export const metadata: Metadata = {
     'revisit-after': '1 days',
     'rating': 'general',
     'distribution': 'global',
-    'bingbot': 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
   },
 };
 
@@ -94,7 +81,7 @@ const BASE_GRAPH_JSON_LD = {
     {
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
-      url: `${SITE_URL}/`,
+      url: SITE_URL,
       name: 'sarkarivacancynews.com - Sarkari Job Alerts & Recruitment Portal',
       description:
         'Latest Uttar Pradesh, Rajasthan & Central Government Job Notifications, Admit Cards, Results, Exam Dates, and Sarkari Yojana.',

@@ -50,7 +50,7 @@ export async function GET() {
   const siteLatestMod = getLatestDateForItems(activeVacancies);
 
   let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`;
-  xml += `  <url>\n    <loc>${escapeXml(`${baseUrl}/`)}</loc>\n    <lastmod>${siteLatestMod}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n    <image:image>\n      <image:loc>${escapeXml(`${baseUrl}/og-preview.png`)}</image:loc>\n    </image:image>\n  </url>\n`;
+  xml += `  <url>\n    <loc>${escapeXml(baseUrl)}</loc>\n    <lastmod>${siteLatestMod}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n    <image:image>\n      <image:loc>${escapeXml(`${baseUrl}/og-preview.png`)}</image:loc>\n    </image:image>\n  </url>\n`;
 
   INDEXABLE_CATEGORIES.forEach((cat) => {
     const catItems = filterVacanciesByCategory(activeVacancies, cat);
@@ -72,9 +72,6 @@ export async function GET() {
   const policyPages: Array<{ slug: string; priority: string }> = [
     { slug: 'about', priority: '0.6' },
     { slug: 'contact', priority: '0.6' },
-    { slug: 'privacy', priority: '0.4' },
-    { slug: 'terms', priority: '0.4' },
-    { slug: 'disclaimer', priority: '0.4' },
   ];
   policyPages.forEach((p) => {
     xml += `  <url>\n    <loc>${escapeXml(`${baseUrl}/?policy=${p.slug}`)}</loc>\n    <lastmod>${FALLBACK_STABLE_DATE}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${p.priority}</priority>\n  </url>\n`;

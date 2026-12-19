@@ -286,7 +286,14 @@ export function middleware(request: NextRequest) {
 
       // Normalize query string on root '/' so only a single canonical parameter survives (eliminates ?utm_*, ?fbclid, ?page, ?ref, ?m=1, etc.)
       if (targetPath === '/') {
-        const resolvedParams = new URLSearchParams(targetSearch);
+        const rawParams = new URLSearchParams(targetSearch);
+        const resolvedParams = new URLSearchParams();
+        for (const [k, v] of rawParams.entries()) {
+          const lk = k.toLowerCase();
+          if (!resolvedParams.has(lk)) {
+            resolvedParams.set(lk, v);
+          }
+        }
         const queryVacancy = resolvedParams.get('vacancy');
         const querySearch = resolvedParams.get('search')?.trim() || '';
         const queryPolicy = resolvedParams.get('policy');

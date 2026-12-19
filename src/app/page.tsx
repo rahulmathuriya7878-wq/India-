@@ -73,7 +73,7 @@ export async function generateMetadata({
   if (searchParam) {
     return {
       title: `खोज परिणाम: ${searchParam} - sarkarivacancynews.com`,
-      alternates: { canonical: `${CANONICAL_ORIGIN}/` },
+      alternates: { canonical: CANONICAL_ORIGIN },
       robots: { index: false, follow: true },
     };
   }
@@ -133,7 +133,7 @@ export async function generateMetadata({
     if (!CATEGORY_TITLES[normCat] || catPosts.length === 0) {
       return {
         title: 'sarkarivacancynews.com - Latest Govt Jobs, UP, Rajasthan & Sarkari Result Portal',
-        alternates: { canonical: `${CANONICAL_ORIGIN}/` },
+        alternates: { canonical: CANONICAL_ORIGIN },
         robots: { index: false, follow: true },
       };
     }
@@ -167,7 +167,7 @@ export async function generateMetadata({
     title: 'sarkarivacancynews.com - Latest Govt Jobs, RPSC, RSMSSB & Sarkari Result Portal',
     description:
       'sarkarivacancynews.com: सभी प्रमुख नवीनतम भर्ती परीक्षा एवं जनकल्याणकारी सरकारी योजनाओं की सत्यापित हिंदी जानकारी।',
-    alternates: { canonical: `${CANONICAL_ORIGIN}/` },
+    alternates: { canonical: CANONICAL_ORIGIN },
     robots: INDEXABLE_ROBOTS,
     openGraph: {
       siteName: 'sarkarivacancynews.com',
@@ -176,7 +176,7 @@ export async function generateMetadata({
       title: 'sarkarivacancynews.com - Latest Govt Jobs, RPSC, RSMSSB & Sarkari Result Portal',
       description:
         'sarkarivacancynews.com: सभी प्रमुख नवीनतम भर्ती परीक्षा एवं जनकल्याणकारी सरकारी योजनाओं की सत्यापित हिंदी जानकारी।',
-      url: `${CANONICAL_ORIGIN}/`,
+      url: CANONICAL_ORIGIN,
       images: [{ url: `${CANONICAL_ORIGIN}/og-preview.png` }],
     },
     twitter: {

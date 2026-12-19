@@ -51,6 +51,138 @@ const ALL_CATEGORY_DEFINITIONS = [
   { key: 'syllabus', title: 'Syllabus', titleHi: 'सिलेबस' },
 ] as const;
 
+const CATEGORY_ARCHIVE_GUIDES: Record<
+  string,
+  {
+    headingHi: string;
+    headingEn: string;
+    introHi: string;
+    introEn: string;
+    pointsHi: string[];
+    pointsEn: string[];
+  }
+> = {
+  answer_key: {
+    headingHi: 'आधिकारिक उत्तर कुंजी (Answer Key) डाउनलोड एवं आपत्ति दर्ज करने की मार्गदर्शिका',
+    headingEn: 'Official Answer Key Download & Online Objection Verification Guide',
+    introHi:
+      'परीक्षा आयोजित होने के बाद संबंधित भर्ती बोर्ड (जैसे RSSB, RPSC, SSC, RRB, UPPRPB) अपनी वेबसाइट पर प्रारंभिक उत्तर कुंजी (Provisional Answer Key) व मास्टर प्रश्न-पत्र जारी करता है। केवल आधिकारिक पोर्टल से डाउनलोड की गई PDF का ही मिलान करें।',
+    introEn:
+      'After an examination concludes, boards (such as RSSB, RPSC, SSC, RRB, UPPRPB) publish the Master Question Paper and Provisional Answer Key PDF on their official portals.',
+    pointsHi: [
+      'मास्टर प्रश्न-पत्र सेट से अपने प्रश्न क्रमांक और विकल्प का सटीक मिलान करें तथा नेगेटिव मार्किंग नियम (जैसे 1/3 या 1/4 अंक) के साथ संभावित स्कोर की गणना करें।',
+      'यदि किसी उत्तर पर त्रुटि प्रतीत होती है, तो निर्धारित आपत्ति विंडो के भीतर ऑनलाइन लॉगिन (राजस्थान परीक्षाओं के लिए SSO ID व केंद्रीय परीक्षाओं के लिए बोर्ड पोर्टल) से आपत्ति दर्ज करें।',
+      'प्रत्येक आपत्ति के साथ NCERT, RBSE अथवा मानक प्रामाणिक पुस्तक का स्पष्ट स्कैन पृष्ठ प्रमाण (PDF) अपलोड करना और निर्धारित शुल्क जमा करना आवश्यक होता है।',
+      'आपत्तियों की विशेषज्ञ समिति द्वारा समीक्षा के बाद अंतिम उत्तर कुंजी (Final Answer Key) के साथ ही मेरिट लिस्ट व परिणाम घोषित किया जाता है।',
+    ],
+    pointsEn: [
+      'Match your question numbers against the official Master Question Paper and apply the prescribed negative marking rule to estimate your raw score.',
+      'Submit online objections only within the official objection window with scanned reference book proof and prescribed per-question fee.',
+      'The final merit list and scorecard are prepared strictly based on the Final Answer Key reviewed by the subject expert committee.',
+    ],
+  },
+  exam_date: {
+    headingHi: 'आधिकारिक परीक्षा तिथि, शिफ्ट टाइमिंग एवं एडमिट कार्ड शेड्यूल की जांच कैसे करें?',
+    headingEn: 'How to Verify Official Exam Dates, Shift Schedules & Admit Card Timelines',
+    introHi:
+      'किसी भी राज्य या केंद्रीय भर्ती परीक्षा की तैयारी में आधिकारिक परीक्षा कैलेंडर, शिफ्ट समय और एग्जाम सिटी इंटिमेशन स्लिप की सटीक जानकारी अत्यंत महत्वपूर्ण होती है।',
+    introEn:
+      'Tracking official exam calendars, shift timings, and exam city intimation slips helps candidates plan travel and final revision accurately.',
+    pointsHi: [
+      'परीक्षा तिथि से 7 से 10 दिन पहले संबंधित आयोग या बोर्ड (RPSC, RSSB, SSC, UPSC, RRB) द्वारा एग्जाम सिटी स्लिप जारी की जाती है।',
+      'ई-एडमिट कार्ड सामान्यतः परीक्षा से 3 से 7 दिन पूर्व डाउनलोड के लिए उपलब्ध होते हैं — एडमिट कार्ड पर परीक्षा केंद्र कोड, रिपोर्टिंग समय और गेट क्लोजिंग टाइम अवश्य जांचें।',
+      'यदि परीक्षा तिथि में कोई प्रशासनिक संशोधन होता है, तो सबसे पहले आयोग के आधिकारिक प्रेस नोट व इस सेक्शन के ताज़ा अपडेट में संशोधित तिथि प्रकाशित की जाती है।',
+    ],
+    pointsEn: [
+      'Exam City Intimation Slips are usually published 7–10 days before the test date, followed by e-Admit Cards 3–7 days prior.',
+      'Always verify reporting time, gate closing deadline, and allowed original Photo ID instructions printed on the admit card.',
+    ],
+  },
+  admit_card: {
+    headingHi: 'ई-एडमिट कार्ड डाउनलोड करने व परीक्षा केंद्र प्रवेश के अनिवार्य नियम',
+    headingEn: 'Mandatory Guidelines for e-Admit Card Download & Exam Centre Entry',
+    introHi:
+      'राजस्थान SSO ID एवं उत्तर प्रदेश व केंद्रीय भर्ती बोर्ड (SSC, IBPS, UPPRPB, UPSC) की परीक्षाओं के लिए प्रवेश पत्र केवल ऑनलाइन माध्यम से जारी किए जाते हैं।',
+    introEn:
+      'Admit cards for Rajasthan SSO, UP, and Central Govt recruitments are released exclusively online on respective official portals.',
+    pointsHi: [
+      'प्रवेश पत्र डाउनलोड करते ही अपना नाम, पिता का नाम, जन्मतिथि, फोटो, हस्ताक्षर व परीक्षा केंद्र का पूरा पता जांच लें।',
+      'परीक्षा केंद्र पर ई-एडमिट कार्ड के स्पष्ट प्रिंटआउट के साथ मूल वैध फोटो पहचान पत्र (आधार कार्ड/पैन कार्ड/वोटर आईडी) और 2 पासपोर्ट फोटो ले जाना अनिवार्य है।',
+      'अधिकांश परीक्षाओं में प्रवेश द्वार परीक्षा प्रारंभ होने से 60 मिनट पहले बंद कर दिए जाते हैं, इसलिए कम से कम 90 मिनट पहले केंद्र पर पहुंचें।',
+    ],
+    pointsEn: [
+      'Verify candidate name, date of birth, photo, signature, and exam venue immediately after downloading the e-Admit Card.',
+      'Carry the printed Admit Card, an original photo ID proof, and 2 recent passport photographs at least 90 minutes before exam start.',
+    ],
+  },
+  result: {
+    headingHi: 'सरकारी परीक्षा परिणाम, कट-ऑफ मार्क्स एवं दस्तावेज सत्यापन (DV) प्रक्रिया',
+    headingEn: 'Merit List PDF, Category Cut-Off & Document Verification Checklist',
+    introHi:
+      'बोर्ड द्वारा परिणाम जारी किए जाने पर योग्य अभ्यर्थियों की रोल नंबर सूची PDF और श्रेणीवार कट-ऑफ अंक आधिकारिक वेबसाइट पर अपलोड किए जाते हैं।',
+    introEn:
+      'Exam results are published as official Roll Number Merit List PDFs alongside category-wise cut-off marks and individual scorecards.',
+    pointsHi: [
+      'PDF मेरिट लिस्ट में Ctrl+F या सर्च विकल्प का उपयोग कर अपना रोल नंबर जांचें और जनरल, OBC, EWS, SC, ST व महिला वर्ग की कट-ऑफ का मिलान करें।',
+      'प्रारंभिक या मुख्य परीक्षा में उत्तीर्ण अभ्यर्थियों को अगले चरण (PET/PST, टाइपिंग टेस्ट, इंटरव्यू या Document Verification) के लिए बुलाया जाता है।',
+      'दस्तावेज सत्यापन के लिए 10वीं-12वीं/डिग्री की मूल अंकतालिका, जाति व मूल निवास प्रमाण पत्र तथा आवेदन फॉर्म की प्रति सुरक्षित तैयार रखें।',
+    ],
+    pointsEn: [
+      'Search your Roll Number inside the Merit List PDF and review horizontal/vertical category cut-off marks.',
+      'Keep original educational certificates, caste/domicile proofs, and application printout ready for Document Verification (DV).',
+    ],
+  },
+  latest_job: {
+    headingHi: 'सरकारी नौकरी ऑनलाइन आवेदन से पूर्व ध्यान रखने योग्य प्रमुख बिंदु',
+    headingEn: 'Essential Pre-Application Checklist for Government Job Notifications',
+    introHi:
+      'उत्तर प्रदेश, राजस्थान एवं केंद्रीय विभागों में आवेदन करते समय पदवार पात्रता, आयु सीमा गणना तिथि और वन टाइम रजिस्ट्रेशन (OTR) की जांच करना आवश्यक है।',
+    introEn:
+      'Before applying for UP, Rajasthan, or Central Govt vacancies, verify post-wise qualification, age cut-off date, and OTR profile accuracy.',
+    pointsHi: [
+      'राजस्थान भर्तियों के लिए SSO ID पर OTR तथा UPSC/SSC/UP भर्तियों के लिए संबंधित आयोग पोर्टल पर सही आधार-सत्यापित प्रोफाइल का उपयोग करें।',
+      'अंतिम तिथि के दिन सर्वर व्यस्त रहने की समस्या से बचने के लिए निर्धारित तिथि से कम से कम 4–5 दिन पहले आवेदन एवं शुल्क भुगतान पूरा करें।',
+      'फोटो (20–50 KB) व हस्ताक्षर (10–20 KB) सही पिक्सेल में बनाने के लिए पोर्टल के निःशुल्क Photo & Signature Resize Tool का उपयोग कर सकते हैं।',
+    ],
+    pointsEn: [
+      'Ensure your One Time Registration (OTR) / portal profile matches your 10th marksheet and Aadhaar details.',
+      'Complete online submission and fee payment well before the final closing date to avoid portal congestion.',
+    ],
+  },
+  scheme: {
+    headingHi: 'सरकारी योजनाओं में आवेदन, जन आधार e-KYC एवं DBT लाभ जांच निर्देश',
+    headingEn: 'Sarkari Yojana Eligibility, e-KYC & DBT Payment Verification Guide',
+    introHi:
+      'कल्याणकारी योजनाओं, छात्रवृत्ति और स्वरोजगार सब्सिडी का सीधा लाभ (DBT) समय पर प्राप्त करने के लिए आवेदक के दस्तावेज व बैंक लिंकिंग अपडेट होना जरूरी है।',
+    introEn:
+      'Timely scholarship and subsidy disbursement depends on Aadhaar-seeded DBT bank accounts and updated family/domicile records.',
+    pointsHi: [
+      'सुनिश्चित करें कि आपका बैंक खाता आधार कार्ड से लिंक (NPCI/DBT Enabled) है और नाम-जन्मतिथि आधार के अनुरूप है।',
+      'राजस्थान की योजनाओं के लिए जन आधार कार्ड में परिवार के सभी सदस्यों का डेटा व केवाईसी तथा यूपी योजनाओं में पारिवारिक/निवास प्रमाण अपडेट रखें।',
+      'आवेदन जमा करने के बाद प्राप्त रसीद संख्या (Application Reference No.) सुरक्षित रखें ताकि आधिकारिक पोर्टल पर स्टेटस ट्रैक किया जा सके।',
+    ],
+    pointsEn: [
+      'Verify that your bank account is Aadhaar-seeded for Direct Benefit Transfer (DBT).',
+      'Keep your Application Reference Number safely to track departmental verification status on the official .gov.in portal.',
+    ],
+  },
+  news: {
+    headingHi: 'सत्यापित भर्ती समाचार एवं तिथि संशोधन की आधिकारिक पुष्टि कैसे करें?',
+    headingEn: 'How Portal Recruitment News & Date Extensions Are Verified',
+    introHi:
+      'भर्ती प्रक्रिया के दौरान अंतिम तिथि विस्तार, पद वृद्धि (Post Increase), परीक्षा स्थगन या छात्रवृत्ति संशोधन से जुड़े ताज़ा अपडेट सीधे विभागीय प्रेस नोट से प्रकाशित किए जाते हैं।',
+    introEn:
+      'All deadline extensions, vacancy amendments, and departmental press notes are cross-checked with official government portals.',
+    pointsHi: [
+      'हर समाचार पोस्ट में संबंधित विभाग की आधिकारिक .gov.in या .nic.in वेबसाइट का सीधा संदर्भ और अधिसूचना विवरण दिया जाता है।',
+      'संशोधित अंतिम तिथि या नया शेड्यूल आने पर संबंधित मुख्य भर्ती पोस्ट एवं कैटेगरी सूची भी तुरंत अपडेट की जाती है।',
+    ],
+    pointsEn: [
+      'Every news brief references the official departmental press note and .gov.in/.nic.in verification link.',
+    ],
+  },
+};
+
 export const CategoryArchiveView: React.FC<CategoryArchiveViewProps> = ({
   categoryKey,
   categoryTitle,
@@ -250,8 +382,20 @@ export const CategoryArchiveView: React.FC<CategoryArchiveViewProps> = ({
                         </a>
                       </h2>
 
-                      {(meta.state !== 'none' || fallbackDate) && (
-                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-semibold text-slate-500 pt-0.5">
+                      {(meta.state !== 'none' || fallbackDate || item.organization) && (
+                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-semibold text-slate-600 pt-0.5">
+                          {item.organization && (
+                            <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-800 font-bold">
+                              {item.organization}
+                            </span>
+                          )}
+                          {item.totalPosts && String(item.totalPosts).trim() !== '' && String(item.totalPosts) !== 'विभिन्न पद' && (
+                            <span className="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-[#15803d] font-bold">
+                              {typeof item.totalPosts === 'number'
+                                ? `${item.totalPosts} ${isHi ? 'पद' : 'Posts'}`
+                                : item.totalPosts}
+                            </span>
+                          )}
                           {meta.state !== 'none' ? (
                             <span className="tabular-nums text-slate-700">
                               {item.category === 'answer_key'
@@ -263,12 +407,42 @@ export const CategoryArchiveView: React.FC<CategoryArchiveViewProps> = ({
                               </span>
                             </span>
                           ) : (
-                            <span className="tabular-nums">
-                              {isHi ? 'अपडेट/तिथि:' : 'Date:'} {fallbackDate}
-                            </span>
+                            fallbackDate && (
+                              <span className="tabular-nums">
+                                {isHi ? 'अपडेट/तिथि:' : 'Date:'} {fallbackDate}
+                              </span>
+                            )
                           )}
                         </div>
                       )}
+
+                      {(item.briefSummaryHi || item.descriptionHi || item.briefSummary || item.description) && (
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3 pt-1">
+                          {isHi
+                            ? item.briefSummaryHi || item.descriptionHi || item.briefSummary || item.description
+                            : item.briefSummary || item.description || item.briefSummaryHi || item.descriptionHi}
+                        </p>
+                      )}
+
+                      <div className="pt-1 flex items-center justify-between gap-2 text-xs">
+                        {item.qualificationDetailsHi && (
+                          <span className="text-slate-500 line-clamp-1">
+                            {isHi ? 'योग्यता/पात्रता: ' : 'Eligibility: '}
+                            <strong className="text-slate-700 font-semibold">{item.qualificationDetailsHi}</strong>
+                          </span>
+                        )}
+                        <a
+                          href={`/${encodeURIComponent(item.id)}`}
+                          onClick={(e) => {
+                            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                            e.preventDefault();
+                            onSelectVacancy(item);
+                          }}
+                          className="text-[#15803d] hover:underline font-bold shrink-0 ml-auto"
+                        >
+                          {isHi ? 'विवरण देखें →' : 'View Details →'}
+                        </a>
+                      </div>
                     </header>
                   </article>
                 );
@@ -342,6 +516,28 @@ export const CategoryArchiveView: React.FC<CategoryArchiveViewProps> = ({
                     </div>
                   ))}
                 </div>
+              </section>
+            );
+          })()}
+
+          {/* Category Editorial Guide to ensure substantial, helpful context on every archive */}
+          {(() => {
+            const guide = CATEGORY_ARCHIVE_GUIDES[categoryKey] || CATEGORY_ARCHIVE_GUIDES.latest_job;
+            if (!guide) return null;
+            const points = isHi ? guide.pointsHi : guide.pointsEn;
+            return (
+              <section className="bg-slate-50 rounded-xl p-5 border border-slate-200 shadow-xs space-y-2.5">
+                <h2 className="text-sm sm:text-base font-extrabold text-slate-900">
+                  {isHi ? guide.headingHi : guide.headingEn}
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  {isHi ? guide.introHi : guide.introEn}
+                </p>
+                <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700">
+                  {points.map((pt, idx) => (
+                    <li key={idx}>{pt}</li>
+                  ))}
+                </ul>
               </section>
             );
           })()}

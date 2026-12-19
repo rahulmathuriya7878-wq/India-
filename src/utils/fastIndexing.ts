@@ -56,7 +56,7 @@ export function getIndexableSiteUrls(origin: string = DEFAULT_PRODUCTION_ORIGIN)
   const activeVacancies = filterActivePostsWithinDays(INITIAL_VACANCIES);
 
   // 1. Homepage
-  urls.push(`${origin}/`);
+  urls.push(origin);
 
   // 2. Non-empty Category Archives only
   for (const cat of IMPORTANT_CATEGORIES) {
