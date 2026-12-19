@@ -9,7 +9,7 @@ export function getFullPostTitle(
   isHiOrLang: boolean | LanguageMode
 ): string {
   const isHi = typeof isHiOrLang === 'boolean' ? isHiOrLang : isHiOrLang === 'hi';
-  return (isHi ? item.titleHi || item.title : item.title || item.titleHi || '').trim();
+  return ((isHi ? item.titleHi || item.title : item.title || item.titleHi) || '').trim();
 }
 
 /**
@@ -22,9 +22,10 @@ export function getCompactPostTitle(
   maxChars = 58
 ): string {
   const isHi = typeof isHiOrLang === 'boolean' ? isHiOrLang : isHiOrLang === 'hi';
-  const explicitShort = (isHi
-    ? item.shortTitleHi || item.shortTitle
-    : item.shortTitle || item.shortTitleHi || ''
+  const explicitShort = (
+    (isHi
+      ? item.shortTitleHi || item.shortTitle
+      : item.shortTitle || item.shortTitleHi) || ''
   ).trim();
 
   if (explicitShort) {
@@ -34,7 +35,7 @@ export function getCompactPostTitle(
   const fullTitle = getFullPostTitle(item, isHi);
   if (!fullTitle) return '';
 
-  const mainPart = fullTitle.split(/[:—|]/)[0].trim() || fullTitle;
+  const mainPart = (fullTitle.split(/[:—|]/)[0] || '').trim() || fullTitle;
   return trimToWordBoundary(mainPart, maxChars);
 }
 
