@@ -144,8 +144,8 @@ export function middleware(request: NextRequest) {
     .split(',')[0]
     .trim()
     .toLowerCase();
-  const rawHost = (forwardedHost || request.headers.get('host') || '').toLowerCase();
-  const hostname = rawHost.split(':')[0];
+  const rawHost = (forwardedHost || request.headers.get('host') || nextUrl.host || '').toLowerCase();
+  const hostname = rawHost.split(':')[0] || '';
   const isLocalHost =
     hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '0.0.0.0';
   const rawPath = nextUrl.pathname || '/';
