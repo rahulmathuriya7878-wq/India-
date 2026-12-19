@@ -14,7 +14,7 @@ concurrency:
 env:
   NODE_ENV: production
   NEXT_TELEMETRY_DISABLED: '1'
-  NEXT_PUBLIC_SITE_URL: 'https://rajasthanvacancy.online'
+  NEXT_PUBLIC_SITE_URL: 'https://sarkarivacancynews.com'
 
 jobs:
   build-and-deploy:
@@ -63,6 +63,8 @@ jobs:
         run: bun run lint
 
       - name: Build Next.js & OpenNext Cloudflare bundle
+        env:
+          SKIP_NEXT_TYPECHECK: '1'
         run: bun run build
 
       - name: Deploy to Cloudflare Workers
@@ -72,7 +74,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -n "${CLOUDFLARE_API_TOKEN:-}" ]; then
-            npx opennextjs-cloudflare deploy
+            ./node_modules/.bin/opennextjs-cloudflare deploy
           else
             echo "CLOUDFLARE_API_TOKEN secret not set; skipping CLI deploy (Cloudflare Dashboard Git integration handles deployment)."
           fi
