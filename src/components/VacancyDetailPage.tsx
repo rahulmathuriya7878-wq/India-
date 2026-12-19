@@ -16,7 +16,11 @@ import {
 import { VacancyItem, LanguageMode } from '../types';
 import { AdSection } from './AdSection';
 import { AdSlotWrapper } from './AdSlotWrapper';
-import { formatDisplayDate, resolveJobDates, compareVacanciesNewestFirst } from '../utils/dateUtils';
+import {
+  formatDisplayDate,
+  resolveJobDates,
+  getRecentPosts,
+} from '../utils/dateUtils';
 import { buildCanonicalUrl, applyCanonicalTag, normalizeBreadcrumbCategoryKey } from '../utils/seoCanonical';
 import { getJobFeaturedImage } from '../utils/thumbnailGenerator';
 import {
@@ -862,27 +866,11 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
     };
   }, [allVacancies, vacancy]);
 
-  // Related & diverse internal posts so every active URL receives internal crawl links
-  const recentPosts = useMemo(() => {
-    const others = allVacancies.filter((v) => v.id !== vacancy.id);
-    if (others.length <= 10) {
-      return [...others].sort(compareVacanciesNewestFirst);
-    }
-
-    const sameCategory = others
-      .filter((v) => v.category === vacancy.category)
-      .sort(compareVacanciesNewestFirst)
-      .slice(0, 4);
-
-    const seenIds = new Set(sameCategory.map((v) => v.id));
-    const remaining = [...others].sort(compareVacanciesNewestFirst).filter((v) => !seenIds.has(v.id));
-    const currentIdx = Math.max(0, allVacancies.findIndex((v) => v.id === vacancy.id));
-    const offset = remaining.length > 0 ? (currentIdx * 3) % remaining.length : 0;
-    const rotated = [...remaining.slice(offset), ...remaining.slice(0, offset)];
-
-    const needed = Math.max(0, 10 - sameCategory.length);
-    return [...sameCategory, ...rotated.slice(0, needed)];
-  }, [allVacancies, vacancy]);
+  // Strictly newest-first, deduplicated top 10 active posts excluding the current article
+  const recentPosts = useMemo(
+    () => getRecentPosts(allVacancies, { excludeId: vacancy.id, limit: 10 }),
+    [allVacancies, vacancy.id]
+  );
 
   // Documents list (tailored specifically to highest eligibility)
   const documentsList = useMemo(() => {
@@ -3545,46 +3533,50 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                 />
               </AdSlotWrapper>
 
-              {/* Recent Posts section at the bottom of the card matching user screenshot */}
+              {/* Recent Posts section — strictly newest-first, active & accurate */}
               {recentPosts.length > 0 && (
                 <div className="mt-8 pt-6 border-t border-slate-200">
-                  <h3 
-                    className="text-2xl sm:text-[26px] font-bold text-slate-900 tracking-tight mb-5"
-                    style={{
-                      fontFamily: "'Inter', 'Roboto', 'Noto Sans Devanagari', -apple-system, sans-serif",
-                      color: '#111827',
-                      fontWeight: 700
-                    }}
-                  >
-                    Recent Posts
-                  </h3>
-                  <div className="space-y-4">
-                    {recentPosts.slice(0, 10).map((rp) => {
+                  <div className="flex items-center justify-between gap-2 mb-4 pb-2 border-b border-slate-200">
+                    <h3
+                      className="text-xl sm:text-[23px] font-bold text-slate-900 tracking-tight m-0"
+                      style={{
+                        fontFamily: "'Inter', 'Roboto', 'Noto Sans Devanagari', -apple-system, sans-serif",
+                        color: '#111827',
+                        fontWeight: 700
+                      }}
+                    >
+                      {isHi ? 'हाल ही की पोस्ट (Recent Posts)' : 'Recent Posts'}
+                    </h3>
+                    <span className="text-xs font-semibold text-slate-500 shrink-0">
+                      {recentPosts.length} {isHi ? 'ताज़ा अपडेट्स' : 'Latest'}
+                    </span>
+                  </div>
+                  <ul className="divide-y divide-slate-100 list-none m-0 p-0">
+                    {recentPosts.map((rp) => {
                       const fullTitle = getFullPostTitle(rp, isHi);
-                      const compactTitle = getCompactPostTitle(rp, isHi);
+                      const compactTitle = getCompactPostTitle(rp, isHi, 80);
                       return (
-                      <div key={rp.id} className="block">
-                        <a
-                          href={`/${encodeURIComponent(rp.id)}`}
-                          title={fullTitle}
-                          onClick={(e) => {
-                            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                            e.preventDefault();
-                            onSelectOtherVacancy(rp);
-                          }}
-                          className="post-title-link text-[16.5px] sm:text-[18px] font-semibold leading-snug cursor-pointer line-clamp-2 transition-colors no-underline"
-                          style={{
-                            fontFamily: "'Mangal', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif",
-                            color: '#0066cc',
-                            textDecoration: 'none',
-                          }}
-                        >
-                          {compactTitle}
-                        </a>
-                      </div>
+                        <li key={rp.id} className="py-3 first:pt-1 last:pb-1">
+                          <a
+                            href={`/${encodeURIComponent(rp.id)}`}
+                            title={fullTitle}
+                            onClick={(e) => {
+                              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                              e.preventDefault();
+                              onSelectOtherVacancy(rp);
+                            }}
+                            className="post-title-link block text-[15.5px] sm:text-[17px] font-semibold leading-snug cursor-pointer line-clamp-2 transition-colors no-underline hover:underline"
+                            style={{
+                              fontFamily: "'Mangal', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif",
+                              color: '#0066cc',
+                            }}
+                          >
+                            {compactTitle}
+                          </a>
+                        </li>
                       );
                     })}
-                  </div>
+                  </ul>
                 </div>
               )}
 

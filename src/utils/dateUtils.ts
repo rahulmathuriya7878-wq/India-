@@ -204,6 +204,51 @@ const parseVacancyTimestamp = (val?: string | null): number => {
 };
 
 /**
+ * Extracts the raw notification date string regardless of whether
+ * `importantDates` is stored as an object or as an array of labeled items.
+ */
+export const getNotificationDateRaw = (importantDates?: any): string => {
+  if (!importantDates) return '';
+  if (Array.isArray(importantDates)) {
+    const match = importantDates.find((item: any) => {
+      const key = String(item?.key || '').toLowerCase();
+      const label = String(item?.label || '').toLowerCase();
+      return (
+        key === 'notificationdate' ||
+        label.includes('notif') ||
+        label.includes('अधिसूचना') ||
+        label.includes('विज्ञप्ति') ||
+        label.includes('मंजूरी')
+      );
+    });
+    return typeof match?.value === 'string' ? match.value.trim() : '';
+  }
+  if (typeof importantDates === 'object') {
+    const raw =
+      importantDates.notificationDate ||
+      importantDates.notificationReleased ||
+      importantDates.releasedDate ||
+      '';
+    return typeof raw === 'string' ? raw.trim() : '';
+  }
+  return '';
+};
+
+/**
+ * Resolves the best raw display date for a post (updatedAt -> createdAt -> notificationDate).
+ */
+export const getPostPublishedDateRaw = (
+  v?: { updatedAt?: string; createdAt?: string; importantDates?: any } | null
+): string => {
+  if (!v) return '';
+  const updated = typeof v.updatedAt === 'string' ? v.updatedAt.trim() : '';
+  if (updated && updated !== 'TBA' && updated !== '0000-00-00') return updated;
+  const created = typeof v.createdAt === 'string' ? v.createdAt.trim() : '';
+  if (created && created !== 'TBA' && created !== '0000-00-00') return created;
+  return getNotificationDateRaw(v.importantDates);
+};
+
+/**
  * Deterministic comparator placing newly added posts (addedAtMs / "अभी-अभी" / newest date)
  * strictly at the very top while preserving array insertion order on ties.
  */
@@ -217,16 +262,39 @@ export const compareVacanciesNewestFirst = (
   const tsA = Math.max(
     parseVacancyTimestamp(a.updatedAt),
     parseVacancyTimestamp(a.createdAt),
-    parseVacancyTimestamp(a.importantDates?.notificationDate)
+    parseVacancyTimestamp(getNotificationDateRaw(a.importantDates))
   );
   const tsB = Math.max(
     parseVacancyTimestamp(b.updatedAt),
     parseVacancyTimestamp(b.createdAt),
-    parseVacancyTimestamp(b.importantDates?.notificationDate)
+    parseVacancyTimestamp(getNotificationDateRaw(b.importantDates))
   );
 
   if (tsB !== tsA) return tsB - tsA;
   return 0;
+};
+
+/**
+ * Returns strictly deduplicated, active, genuinely newest posts sorted newest-first.
+ */
+export const getRecentPosts = <
+  T extends { id: string; addedAtMs?: number; updatedAt?: string; createdAt?: string; importantDates?: any }
+>(
+  items: T[],
+  options: { excludeId?: string; limit?: number } = {}
+): T[] => {
+  const { excludeId, limit = 10 } = options;
+  const seen = new Set<string>();
+  const unique: T[] = [];
+
+  for (const item of items) {
+    const id = typeof item?.id === 'string' ? item.id.trim() : '';
+    if (!id || id === excludeId || seen.has(id)) continue;
+    seen.add(id);
+    unique.push(item);
+  }
+
+  return unique.sort(compareVacanciesNewestFirst).slice(0, Math.max(1, limit));
 };
 
 const pad2 = (n: number): string => String(n).padStart(2, '0');
@@ -437,7 +505,7 @@ const getPostPublishedTimestamp = (v?: ExpirablePostLike | null): number => {
     parseVacancyTimestamp(v.createdAt)
   );
   if (primaryTs > 0) return primaryTs;
-  return parseVacancyTimestamp(v.importantDates?.notificationDate);
+  return parseVacancyTimestamp(getNotificationDateRaw(v.importantDates));
 };
 
 /**

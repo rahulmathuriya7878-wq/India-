@@ -13,7 +13,7 @@ import { AdSection } from './AdSection';
 import { AdSlotWrapper } from './AdSlotWrapper';
 import { LastDateFilterBar } from './LastDateFilterBar';
 import { useOptionalPortal } from '../context/PortalContext';
-import { formatDisplayDate, compareVacanciesNewestFirst } from '../utils/dateUtils';
+import { formatDisplayDate, getRecentPosts } from '../utils/dateUtils';
 import { filterVacanciesByCategory, matchesVacancyCategory } from '../utils/categoryFilter';
 import { generateCategoryArchiveFaqs } from '../utils/faqSchemaBuilder';
 import {
@@ -135,9 +135,10 @@ export const CategoryArchiveView: React.FC<CategoryArchiveViewProps> = ({
     (sec) => sec.key === categoryKey || filterVacanciesByCategory(allVacancies, sec.key).length > 0
   );
 
-  const recentPosts = [...allVacancies]
-    .sort(compareVacanciesNewestFirst)
-    .slice(0, 10);
+  const recentPosts = useMemo(
+    () => getRecentPosts(allVacancies, { limit: 10 }),
+    [allVacancies]
+  );
 
   return (
     <div className="w-full space-y-6">
@@ -391,7 +392,7 @@ export const CategoryArchiveView: React.FC<CategoryArchiveViewProps> = ({
             <ul className="divide-y divide-blue-50">
               {recentPosts.map((post) => {
                 const fullTitle = getFullPostTitle(post, isHi);
-                const compactTitle = getCompactPostTitle(post, isHi);
+                const compactTitle = getCompactPostTitle(post, isHi, 72);
                 return (
                 <li key={post.id} className="py-2.5 first:pt-0 last:pb-0">
                   <a
@@ -401,7 +402,7 @@ export const CategoryArchiveView: React.FC<CategoryArchiveViewProps> = ({
                       e.preventDefault();
                       onSelectVacancy(post);
                     }}
-                    className="text-left text-xs font-bold text-[#0056b3] hover:text-blue-900 hover:underline transition line-clamp-2 cursor-pointer leading-snug group"
+                    className="text-left text-xs font-bold text-[#0056b3] hover:text-blue-900 hover:underline transition line-clamp-2 cursor-pointer leading-snug group block"
                     style={{ color: '#0056b3' }}
                     title={fullTitle}
                   >
@@ -409,9 +410,6 @@ export const CategoryArchiveView: React.FC<CategoryArchiveViewProps> = ({
                       {compactTitle}
                     </span>
                   </a>
-                  <span className="text-[10px] text-blue-700/80 mt-1 block font-medium">
-                    {formatDisplayDate(post.updatedAt || post.importantDates?.notificationDate || post.createdAt)}
-                  </span>
                 </li>
                 );
               })}
