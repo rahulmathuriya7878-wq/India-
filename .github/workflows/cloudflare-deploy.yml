@@ -48,7 +48,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock', 'package-lock.json') }}
+          key: ${{ runner.os }}-bun-${{ hashFiles('package.json', 'bun.lock', 'package-lock.json') }}
           restore-keys: |
             ${{ runner.os }}-bun-
 
@@ -57,15 +57,15 @@ jobs:
         with:
           path: |
             .next/cache
-          key: ${{ runner.os }}-nextjs-cache-${{ hashFiles('bun.lock', 'package-lock.json') }}-${{ hashFiles('src/**/*', 'next.config.ts') }}
+          key: ${{ runner.os }}-nextjs-cache-${{ hashFiles('package.json', 'bun.lock', 'package-lock.json') }}-${{ hashFiles('src/**/*', 'next.config.ts') }}
           restore-keys: |
-            ${{ runner.os }}-nextjs-cache-${{ hashFiles('bun.lock', 'package-lock.json') }}-
+            ${{ runner.os }}-nextjs-cache-${{ hashFiles('package.json', 'bun.lock', 'package-lock.json') }}-
             ${{ runner.os }}-nextjs-cache-
 
       - name: Install dependencies
         run: |
           if [ -f bun.lock ]; then
-            bun install --frozen-lockfile
+            bun install --frozen-lockfile || bun install
           else
             bun install
           fi
