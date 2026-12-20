@@ -482,7 +482,7 @@ export const formatDateDDMMYYYY = (dateVal?: string | null, fallback = 'शी�
   return trimmed;
 };
 
-export const AUTO_DELETE_MAX_AGE_DAYS = 70;
+export const MEDIA_RETENTION_MAX_AGE_DAYS = 60;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export interface ExpirablePostLike {
@@ -494,18 +494,6 @@ export interface ExpirablePostLike {
   createdAt?: string;
   importantDates?: any;
 }
-
-/**
- * Sarkari Yojana (scheme) posts are evergreen government schemes and are permanently exempt from auto-delete.
- */
-export const isYojanaPost = (v?: ExpirablePostLike | null): boolean => {
-  if (!v) return false;
-  return (
-    v.category === 'scheme' ||
-    v.organization === 'Sarkari Yojana' ||
-    (Array.isArray(v.tags) && v.tags.some((t) => typeof t === 'string' && t.toLowerCase() === 'yojana'))
-  );
-};
 
 /**
  * Resolves the effective publish/update timestamp (UTC epoch ms) for a post.
@@ -523,22 +511,48 @@ const getPostPublishedTimestamp = (v?: ExpirablePostLike | null): number => {
   return parseVacancyTimestamp(getNotificationDateRaw(v.importantDates));
 };
 
+export const isImageMediaUrl = (url?: unknown): boolean => {
+  if (typeof url !== 'string') return false;
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  if (/^data:image\//i.test(trimmed)) return true;
+  return /\.(png|jpe?g|webp|gif|svg|avif|bmp|ico)(\?.*|#.*)?$/i.test(trimmed);
+};
+
+export const isPdfMediaUrl = (url?: unknown): boolean => {
+  if (typeof url !== 'string') return false;
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  if (/^data:application\/pdf/i.test(trimmed)) return true;
+  return /\.pdf(\?.*|#.*)?$/i.test(trimmed);
+};
+
+export const isMediaFileUrl = (url?: unknown): boolean =>
+  isImageMediaUrl(url) || isPdfUrlOrAsset(url);
+
+const isPdfUrlOrAsset = (url?: unknown): boolean => {
+  if (isPdfMediaUrl(url)) return true;
+  if (typeof url === 'string' && /^\/assets\/aistudio\//i.test(url.trim())) {
+    return true;
+  }
+  return false;
+};
+
 /**
- * Returns true when a post is strictly older than `maxAgeDays` (default 70 days)
- * and should be automatically deleted from active listings, sitemaps, and feeds.
- * Sarkari Yojana (scheme) posts are exempt from auto-delete and always return false.
+ * Returns true when a post is 60 days old or older and its attached images & PDFs
+ * should be automatically removed. Applies to all post categories.
  */
-export const isPostOlderThanDays = (
+export const isPostMediaExpired = (
   v?: ExpirablePostLike | null,
-  maxAgeDays = AUTO_DELETE_MAX_AGE_DAYS,
+  maxAgeDays = MEDIA_RETENTION_MAX_AGE_DAYS,
   referenceNowMs = Date.now()
 ): boolean => {
-  if (!v || isYojanaPost(v)) return false;
+  if (!v) return false;
   const postTs = getPostPublishedTimestamp(v);
   if (!postTs || postTs === Number.MAX_SAFE_INTEGER) return false;
 
   if (typeof v.addedAtMs === 'number' && Number.isFinite(v.addedAtMs) && v.addedAtMs > 0) {
-    return referenceNowMs - v.addedAtMs > maxAgeDays * DAY_MS;
+    return referenceNowMs - v.addedAtMs >= maxAgeDays * DAY_MS;
   }
 
   const refDate = new Date(referenceNowMs);
@@ -548,17 +562,89 @@ export const isPostOlderThanDays = (
     refDate.getUTCDate()
   );
   const cutoffUtcMidnight = todayUtcMidnight - maxAgeDays * DAY_MS;
-  return postTs < cutoffUtcMidnight;
+  return postTs <= cutoffUtcMidnight;
 };
 
 /**
- * Filters out non-Yojana posts older than `maxAgeDays` (default 70 days).
- * Sarkari Yojana (scheme) posts are always preserved.
+ * Removes attached images (featuredImage, imageUrl, seoSettings.ogImageUrl, image links)
+ * and PDFs (notificationPdfUrl, syllabusPdfUrl, resultPdfUrl, PDF directLinks/news links)
+ * from posts that are 60+ days old.
+ */
+export const stripMediaFromOldPost = <T extends ExpirablePostLike & Record<string, any>>(
+  post: T,
+  maxAgeDays = MEDIA_RETENTION_MAX_AGE_DAYS,
+  referenceNowMs = Date.now()
+): T => {
+  if (!post || !isPostMediaExpired(post, maxAgeDays, referenceNowMs)) {
+    return post;
+  }
+
+  const next: Record<string, any> = { ...post };
+
+  if ('featuredImage' in next) delete next.featuredImage;
+  if ('imageUrl' in next) delete next.imageUrl;
+
+  if (next.seoSettings && typeof next.seoSettings === 'object' && 'ogImageUrl' in next.seoSettings) {
+    const { ogImageUrl: _removedOg, ...restSeo } = next.seoSettings;
+    next.seoSettings = restSeo;
+  }
+
+  if (next.officialLinks && typeof next.officialLinks === 'object') {
+    const nextOfficial: Record<string, any> = { ...next.officialLinks };
+    delete nextOfficial.notificationPdfUrl;
+    delete nextOfficial.syllabusPdfUrl;
+    delete nextOfficial.resultPdfUrl;
+    if (isMediaFileUrl(nextOfficial.applyOnlineUrl)) delete nextOfficial.applyOnlineUrl;
+    if (isMediaFileUrl(nextOfficial.admitCardUrl)) delete nextOfficial.admitCardUrl;
+    if (isMediaFileUrl(nextOfficial.officialWebsiteUrl)) nextOfficial.officialWebsiteUrl = '';
+    next.officialLinks = nextOfficial;
+  }
+
+  if (Array.isArray(next.directLinks)) {
+    next.directLinks = next.directLinks.filter((link: any) => {
+      if (!link || typeof link !== 'object') return false;
+      if (link.isPdf === true) return false;
+      if (isMediaFileUrl(link.url)) return false;
+      if (typeof link.fileName === 'string' && /\.(pdf|png|jpe?g|webp|gif|svg)$/i.test(link.fileName.trim())) {
+        return false;
+      }
+      if (link.type === 'notification' && /pdf/i.test(`${link.label || ''} ${link.actionText || ''}`)) {
+        return false;
+      }
+      return true;
+    });
+  }
+
+  if (Array.isArray(next.latestNews)) {
+    next.latestNews = next.latestNews.map((newsItem: any) => {
+      if (!newsItem || typeof newsItem !== 'object') return newsItem;
+      if (isMediaFileUrl(newsItem.linkUrl)) {
+        const { linkUrl: _removedUrl, linkText: _removedText, ...restNews } = newsItem;
+        return restNews;
+      }
+      return newsItem;
+    });
+  }
+
+  return next as T;
+};
+
+export const stripMediaFromOldPosts = <T extends ExpirablePostLike & Record<string, any>>(
+  items: T[],
+  maxAgeDays = MEDIA_RETENTION_MAX_AGE_DAYS,
+  referenceNowMs = Date.now()
+): T[] => items.map((item) => stripMediaFromOldPost(item, maxAgeDays, referenceNowMs));
+
+/**
+ * Preserves all posts without age-based auto-deletion while removing attached
+ * images and PDFs from posts that are 60+ days old.
  */
 export const filterActivePostsWithinDays = <T extends ExpirablePostLike>(
   items: T[],
-  maxAgeDays = AUTO_DELETE_MAX_AGE_DAYS,
+  _unusedMaxAgeDays = MEDIA_RETENTION_MAX_AGE_DAYS,
   referenceNowMs = Date.now()
 ): T[] => {
-  return items.filter((item) => !isPostOlderThanDays(item, maxAgeDays, referenceNowMs));
+  return items.map(
+    (item) => stripMediaFromOldPost(item as any, MEDIA_RETENTION_MAX_AGE_DAYS, referenceNowMs) as T
+  );
 };

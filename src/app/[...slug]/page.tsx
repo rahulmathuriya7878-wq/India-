@@ -7,7 +7,6 @@ import { DEFAULT_PRODUCTION_ORIGIN as CANONICAL_ORIGIN } from '@/utils/seoCanoni
 import {
   buildPortalSsrSchemas,
   buildVacancyMetadata,
-  fetchFirestoreVacancyBySlug,
   getActiveVacancyBySlug,
   REMOVED_STATIC_VACANCY_IDS,
 } from '@/lib/portalSsr';
@@ -42,7 +41,7 @@ export async function generateMetadata({ params }: SlugPageProps): Promise<Metad
     };
   }
 
-  const matched = getActiveVacancyBySlug(rawSlug) || (await fetchFirestoreVacancyBySlug(rawSlug));
+  const matched = getActiveVacancyBySlug(rawSlug);
   if (matched) {
     return buildVacancyMetadata(matched);
   }
@@ -76,9 +75,9 @@ export default async function VacancySlugPage({ params }: SlugPageProps) {
   }
 
   const activeVacancies = filterActivePostsWithinDays(INITIAL_VACANCIES);
-  const matchedVacancy =
-    activeVacancies.find((v) => v.id.toLowerCase() === rawSlug.toLowerCase()) ||
-    (await fetchFirestoreVacancyBySlug(rawSlug));
+  const matchedVacancy = activeVacancies.find(
+    (v) => v.id.toLowerCase() === rawSlug.toLowerCase()
+  );
 
   if (!matchedVacancy) {
     notFound();

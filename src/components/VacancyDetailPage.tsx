@@ -20,6 +20,8 @@ import {
   formatDisplayDate,
   resolveJobDates,
   getRecentPosts,
+  isPostMediaExpired,
+  stripMediaFromOldPost,
 } from '../utils/dateUtils';
 import { buildCanonicalUrl, applyCanonicalTag, normalizeBreadcrumbCategoryKey } from '../utils/seoCanonical';
 import { getJobFeaturedImage } from '../utils/thumbnailGenerator';
@@ -64,8 +66,10 @@ interface VacancyDetailPageProps {
 }
 
 // Pure normalizer to safely guarantee Arrays for importantDates, applicationFee, directLinks and latestNews
-const normalizePost = (v: VacancyItem): any => {
-  if (!v) return v;
+const normalizePost = (rawVacancy: VacancyItem): any => {
+  if (!rawVacancy) return rawVacancy;
+  const mediaExpired = isPostMediaExpired(rawVacancy);
+  const v = stripMediaFromOldPost(rawVacancy);
 
   const defaultDirectLinks = (v as any).directLinks && Array.isArray((v as any).directLinks) && (v as any).directLinks.length > 0
     ? (v as any).directLinks
@@ -77,14 +81,18 @@ const normalizePost = (v: VacancyItem): any => {
           url: v.officialLinks?.applyOnlineUrl || v.officialLinks?.officialWebsiteUrl || 'https://rajasthan.gov.in',
           isPrimary: true
         },
-        {
-          label: 'Download Notification (PDF)',
-          actionText: 'Download PDF',
-          type: 'notification',
-          url: v.officialLinks?.notificationPdfUrl || v.officialLinks?.officialWebsiteUrl || 'https://rajasthan.gov.in',
-          isPdf: true,
-          fileName: `${(v.shortTitle || v.title || 'Notification').replace(/\s+/g, '_')}.pdf`
-        },
+        ...(!mediaExpired
+          ? [
+              {
+                label: 'Download Notification (PDF)',
+                actionText: 'Download PDF',
+                type: 'notification',
+                url: v.officialLinks?.notificationPdfUrl || v.officialLinks?.officialWebsiteUrl || 'https://rajasthan.gov.in',
+                isPdf: true,
+                fileName: `${(v.shortTitle || v.title || 'Notification').replace(/\s+/g, '_')}.pdf`
+              }
+            ]
+          : []),
         {
           label: 'Official Website',
           actionText: 'Click Here',

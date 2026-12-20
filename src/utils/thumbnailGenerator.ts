@@ -1,4 +1,5 @@
 import { VacancyItem } from '../types';
+import { isPostMediaExpired } from './dateUtils';
 
 interface ThumbnailOptions {
   title: string;
@@ -423,10 +424,12 @@ export function getJobFeaturedImage(
   vacancy: VacancyItem,
   customOptions?: Partial<ThumbnailOptions>
 ): string {
-  // If post already has a custom featured image specified, use it
-  if (vacancy.featuredImage) return vacancy.featuredImage;
-  if (vacancy.imageUrl) return vacancy.imageUrl;
-  if (vacancy.seoSettings?.ogImageUrl) return vacancy.seoSettings.ogImageUrl;
+  // If post already has a custom featured image specified (and is under 60 days old), use it
+  if (!isPostMediaExpired(vacancy)) {
+    if (vacancy.featuredImage) return vacancy.featuredImage;
+    if (vacancy.imageUrl) return vacancy.imageUrl;
+    if (vacancy.seoSettings?.ogImageUrl) return vacancy.seoSettings.ogImageUrl;
+  }
 
   const title = vacancy.titleHi || vacancy.title;
   const organization = vacancy.departmentHi || vacancy.department || vacancy.organization;

@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef } from 'react';
-import { useAuth } from '../context/AuthContext';
 import { getPortalSectionTitle, usePortal, type PolicyViewType } from '../context/PortalContext';
 import { INITIAL_VACANCIES } from '../data/mockVacancies';
 import { filterVacanciesByCategory, normalizePortalCategory } from '../utils/categoryFilter';
@@ -38,7 +37,7 @@ export const PortalHomeClient: React.FC<PortalHomeClientProps> = ({
   initialPolicy = null,
   initialSearch = null,
 }) => {
-  const { isAdmin } = useAuth();
+  const isAdmin = false;
   const {
     lang,
     vacancies,

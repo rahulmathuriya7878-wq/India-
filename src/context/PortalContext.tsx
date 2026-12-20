@@ -2,17 +2,16 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import type { CloudVacancyOverridesMap } from '../services/vacancyCloudSync';
-import { useAuth } from './AuthContext';
 import { buildCanonicalUrl, applyCanonicalTag, getCanonicalOrigin } from '../utils/seoCanonical';
 import { useDynamicBreadcrumbSchema } from '../hooks/useDynamicBreadcrumbSchema';
 import { useDynamicJobSchema } from '../hooks/useDynamicJobSchema';
 import { useDynamicFaqSchema } from '../hooks/useDynamicFaqSchema';
 import { getSocialOgImageUrl } from '../utils/shareUtils';
 import {
-  AUTO_DELETE_MAX_AGE_DAYS,
-  filterActivePostsWithinDays,
-  isPostOlderThanDays,
+  MEDIA_RETENTION_MAX_AGE_DAYS,
+  isPostMediaExpired,
+  stripMediaFromOldPost,
+  stripMediaFromOldPosts,
 } from '../utils/dateUtils';
 import {
   filterVacanciesByCategory,
@@ -88,7 +87,6 @@ const PortalContext = createContext<PortalContextType | null>(null);
 export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const pathname = usePathname();
   const router = useRouter();
-  const { isCloudAdmin } = useAuth();
   const isHomeRoute =
     pathname !== '/photo-signature-resize-tool' &&
     pathname !== '/admin' &&
@@ -96,7 +94,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [lang] = useState<LanguageMode>('hi');
   const [deletedIds, setDeletedIds] = useState<string[]>([]);
   const [vacancies, setVacancies] = useState<VacancyItem[]>(() =>
-    filterActivePostsWithinDays(INITIAL_VACANCIES, AUTO_DELETE_MAX_AGE_DAYS)
+    stripMediaFromOldPosts(INITIAL_VACANCIES, MEDIA_RETENTION_MAX_AGE_DAYS)
   );
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<CategoryType | 'ALL'>('ALL');
@@ -106,7 +104,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [isAlertSubscribed, setIsAlertSubscribed] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [hasMounted, setHasMounted] = useState(false);
-  const [isCloudLoaded, setIsCloudLoaded] = useState(false);
+  const isCloudLoaded = true;
   const [lastDateFilter, setLastDateFilter] = useState<LastDateFilterMode>('all');
   const [lastDateBefore, setLastDateBefore] = useState<string>('');
   const [lastDateSort, setLastDateSort] = useState<LastDateSortMode>('newest');
@@ -134,61 +132,6 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3000);
   }, []);
-
-  const mergeVacanciesWithCloud = useCallback(
-    (
-      baseList: VacancyItem[],
-      overridesMap: Record<string, VacancyItem>,
-      combinedDeletedIds: string[]
-    ): VacancyItem[] => {
-      const deletedSet = new Set([
-        ...combinedDeletedIds,
-        'ugc-net-2026-june',
-        'ugc-net-2026-dec',
-        'bsf-si-ldce-recruitment-2026',
-        'rajasthan-cet-2027-updated-recruitment',
-        'csir-npl-mts-recruitment-2026',
-        'indian-army-tes-57-recruitment-2026',
-        'rajasthan-police-constable-recruitment-2026',
-        'rajasthan-high-court-system-assistant-clerk-2026',
-        'rrc-nr-apprentice-recruitment-2026',
-        'dsssb-sweeper-chowkidar-recruitment-2026',
-        'ibps-so-specialist-officer-recruitment-2026',
-        'ssc-gd-constable-recruitment-2026',
-      ]);
-
-      const mergedMap = new Map<string, VacancyItem>();
-
-      baseList.forEach((item) => {
-        if (!deletedSet.has(item.id)) {
-          mergedMap.set(item.id, item);
-        }
-      });
-
-      INITIAL_VACANCIES.forEach((initItem) => {
-        if (!deletedSet.has(initItem.id) && !mergedMap.has(initItem.id)) {
-          mergedMap.set(initItem.id, initItem);
-        }
-      });
-
-      Object.entries(overridesMap).forEach(([id, cloudItem]) => {
-        if (deletedSet.has(id)) {
-          mergedMap.delete(id);
-          return;
-        }
-        const existing = mergedMap.get(id);
-        mergedMap.set(
-          id,
-          existing
-            ? { ...existing, ...cloudItem, id }
-            : { ...cloudItem, id }
-        );
-      });
-
-      return filterActivePostsWithinDays(Array.from(mergedMap.values()), AUTO_DELETE_MAX_AGE_DAYS);
-    },
-    []
-  );
 
   // Hydrate localStorage caches after mount (prevents Next.js SSR hydration mismatch)
   useEffect(() => {
@@ -230,7 +173,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         }
       }
 
-      let filteredLoaded = filterActivePostsWithinDays(
+      let filteredLoaded = stripMediaFromOldPosts(
         loaded.filter(
           (v) =>
             !initialDeleted.includes(v.id) &&
@@ -247,18 +190,18 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
             v.id !== 'ibps-so-specialist-officer-recruitment-2026' &&
             v.id !== 'ssc-gd-constable-recruitment-2026'
         ),
-        AUTO_DELETE_MAX_AGE_DAYS
+        MEDIA_RETENTION_MAX_AGE_DAYS
       );
 
       INITIAL_VACANCIES.forEach((initItem) => {
-        if (!initialDeleted.includes(initItem.id) && !isPostOlderThanDays(initItem, AUTO_DELETE_MAX_AGE_DAYS)) {
+        if (!initialDeleted.includes(initItem.id)) {
           if (!filteredLoaded.some((v) => v.id === initItem.id)) {
             filteredLoaded = [initItem, ...filteredLoaded];
           }
         }
       });
 
-      const merged = filterActivePostsWithinDays(
+      const merged = stripMediaFromOldPosts(
         filteredLoaded.map((item) => {
           const initMatch = INITIAL_VACANCIES.find((init) => init.id === item.id);
           if (initMatch) {
@@ -276,7 +219,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
           }
           return item;
         }),
-        AUTO_DELETE_MAX_AGE_DAYS
+        MEDIA_RETENTION_MAX_AGE_DAYS
       );
       setVacancies(merged);
     } catch (e) {
@@ -302,23 +245,21 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     return () => window.clearTimeout(timer);
   }, [vacancies, hasMounted]);
 
-  // Automatically purge any post older than 70 days
+  // Automatically strip images/PDFs from posts >= 60 days old (without deleting posts)
   useEffect(() => {
-    const purgeExpiredPosts = () => {
+    const cleanupExpiredMedia = () => {
       const nowMs = Date.now();
       setVacancies((prev) => {
-        const expiredIds = prev
-          .filter((v) => isPostOlderThanDays(v, AUTO_DELETE_MAX_AGE_DAYS, nowMs))
-          .map((v) => v.id);
-        if (expiredIds.length === 0) return prev;
-        return prev.filter((v) => !expiredIds.includes(v.id));
+        const hasExpiredMedia = prev.some((v) => isPostMediaExpired(v, MEDIA_RETENTION_MAX_AGE_DAYS, nowMs));
+        if (!hasExpiredMedia) return prev;
+        return stripMediaFromOldPosts(prev, MEDIA_RETENTION_MAX_AGE_DAYS, nowMs);
       });
     };
 
-    purgeExpiredPosts();
-    const intervalId = window.setInterval(purgeExpiredPosts, 30 * 60 * 1000);
+    cleanupExpiredMedia();
+    const intervalId = window.setInterval(cleanupExpiredMedia, 30 * 60 * 1000);
     const handleVisibility = () => {
-      if (document.visibilityState === 'visible') purgeExpiredPosts();
+      if (document.visibilityState === 'visible') cleanupExpiredMedia();
     };
     document.addEventListener('visibilitychange', handleVisibility);
     return () => {
@@ -326,117 +267,6 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       document.removeEventListener('visibilitychange', handleVisibility);
     };
   }, []);
-
-  // Cloud vacancy sync: one-time bounded getDocs for public readers, live onSnapshot only for authenticated cloud admins
-  useEffect(() => {
-    let isMounted = true;
-    let unsubscribe: (() => void) | null = null;
-    let hasLoadedOnce = false;
-
-    const applyCloudSnapshot = ({ overrides, deletedIds: remoteDeleted }: CloudVacancyOverridesMap) => {
-      if (!isMounted) return;
-      if (remoteDeleted.length > 0) {
-        setDeletedIds((prev) => {
-          const combined = Array.from(new Set([...prev, ...remoteDeleted]));
-          deletedIdsRef.current = combined;
-          return combined.length === prev.length ? prev : combined;
-        });
-      }
-
-      const combinedDeleted = Array.from(new Set([...deletedIdsRef.current, ...remoteDeleted]));
-      const mergedSnapshot = mergeVacanciesWithCloud(vacanciesRef.current, overrides, combinedDeleted);
-      vacanciesRef.current = mergedSnapshot;
-      setVacancies(mergedSnapshot);
-
-      const currentSelected = selectedVacancyRef.current;
-      if (currentSelected) {
-        if (combinedDeleted.includes(currentSelected.id)) {
-          setSelectedVacancy(null);
-        } else if (overrides[currentSelected.id]) {
-          const updatedCurrent = overrides[currentSelected.id];
-          setSelectedVacancy(updatedCurrent);
-          try {
-            localStorage.setItem(`raj_offline_job_${updatedCurrent.id}`, JSON.stringify(updatedCurrent));
-          } catch {}
-        }
-      } else if (isUnresolvedInitialUrlRef.current) {
-        try {
-          const params = new URLSearchParams(window.location.search);
-          const cleanPath = window.location.pathname.replace(/^\/|\/+$/g, '');
-          const vacancyParam =
-            params.get('vacancy') || (cleanPath && cleanPath !== '' && !cleanPath.includes('.') ? cleanPath : null);
-          if (vacancyParam) {
-            const lowerParam = vacancyParam.toLowerCase();
-            const cloudMatch =
-              overrides[vacancyParam] ||
-              Object.values(overrides).find((v) => v.id?.toLowerCase() === lowerParam) ||
-              mergedSnapshot.find((v) => v.id.toLowerCase() === lowerParam);
-            if (cloudMatch && !combinedDeleted.includes(cloudMatch.id)) {
-              isUnresolvedInitialUrlRef.current = false;
-              setSelectedVacancy(cloudMatch);
-              setActivePolicyView(null);
-            }
-          }
-        } catch {}
-      }
-    };
-
-    const startSync = async () => {
-      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-        if (isMounted) setIsCloudLoaded(true);
-        return;
-      }
-      try {
-        const { fetchVacancyOverridesOnce, subscribeVacancyOverrides } = await import('../services/vacancyCloudSync');
-        if (!isMounted) return;
-
-        if (isCloudAdmin) {
-          if (unsubscribe) {
-            unsubscribe();
-            unsubscribe = null;
-          }
-          unsubscribe = subscribeVacancyOverrides(
-            (data) => {
-              applyCloudSnapshot(data);
-              if (isMounted) setIsCloudLoaded(true);
-            },
-            (err) => {
-              console.warn('Firestore real-time vacancy override listener warning:', err);
-              if (isMounted) setIsCloudLoaded(true);
-            }
-          );
-          hasLoadedOnce = true;
-        } else if (!hasLoadedOnce) {
-          const cloudData = await fetchVacancyOverridesOnce();
-          if (!isMounted) return;
-          hasLoadedOnce = true;
-          if (cloudData) {
-            applyCloudSnapshot(cloudData);
-          }
-          setIsCloudLoaded(true);
-        }
-      } catch (err) {
-        console.warn('Failed to initialize Firestore sync:', err);
-        if (isMounted) setIsCloudLoaded(true);
-      }
-    };
-
-    void startSync();
-
-    const handleOnline = () => {
-      if (!isCloudAdmin) {
-        hasLoadedOnce = false;
-      }
-      void startSync();
-    };
-    window.addEventListener('online', handleOnline);
-
-    return () => {
-      isMounted = false;
-      window.removeEventListener('online', handleOnline);
-      if (unsubscribe) unsubscribe();
-    };
-  }, [isCloudAdmin, mergeVacanciesWithCloud]);
 
   const hydrateInitialParams = useCallback(
     (params: {
@@ -831,20 +661,12 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const handleDeleteVacancy = useCallback(
     async (id: string) => {
-      const targetJob = vacancies.find((v) => v.id === id);
       setDeletedIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
       setVacancies((prev) => prev.filter((v) => v.id !== id));
       setSelectedVacancy(null);
-
-      const { markVacancyDeletedInCloud } = await import('../services/vacancyCloudSync');
-      const cloudResult = await markVacancyDeletedInCloud(id, targetJob);
-      if (cloudResult.synced) {
-        showToast(lang === 'hi' ? '🗑️ पोस्ट सभी फोन से सफलतापूर्वक डिलीट कर दी गई!' : '🗑️ Post deleted across all devices!');
-      } else {
-        showToast(lang === 'hi' ? '🗑️ पोस्ट इस डिवाइस से डिलीट कर दी गई!' : '🗑️ Post deleted locally!');
-      }
+      showToast(lang === 'hi' ? '🗑️ पोस्ट इस डिवाइस से डिलीट कर दी गई!' : '🗑️ Post deleted locally!');
     },
-    [vacancies, lang, showToast]
+    [lang, showToast]
   );
 
   const filteredVacancies = useMemo(

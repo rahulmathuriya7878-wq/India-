@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { INITIAL_VACANCIES } from '@/data/mockVacancies';
-import { filterActivePostsWithinDays, toIso8601DateString } from '@/utils/dateUtils';
+import { filterActivePostsWithinDays, isPostMediaExpired, toIso8601DateString } from '@/utils/dateUtils';
 import { filterVacanciesByCategory } from '@/utils/categoryFilter';
 import { DEFAULT_PRODUCTION_ORIGIN } from '@/utils/seoCanonical';
 import { getSocialOgImageUrl } from '@/utils/shareUtils';
@@ -64,9 +64,14 @@ export async function GET() {
   activeVacancies.forEach((v) => {
     const validLastmod = getPostLastMod(v);
     const priority = v.isTrending || v.isHot ? '0.9' : '0.8';
-    const imageUrl = getSocialOgImageUrl(v);
+    const includeImage = !isPostMediaExpired(v);
+    const imageUrl = includeImage ? getSocialOgImageUrl(v) : '';
     const titleText = escapeXml(v.titleHi || v.title);
-    xml += `  <url>\n    <loc>${escapeXml(`${baseUrl}/${encodeURIComponent(v.id)}`)}</loc>\n    <lastmod>${validLastmod}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>${priority}</priority>\n    <image:image>\n      <image:loc>${escapeXml(imageUrl)}</image:loc>\n      <image:title>${titleText}</image:title>\n    </image:image>\n  </url>\n`;
+    xml += `  <url>\n    <loc>${escapeXml(`${baseUrl}/${encodeURIComponent(v.id)}`)}</loc>\n    <lastmod>${validLastmod}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>${priority}</priority>${
+      includeImage
+        ? `\n    <image:image>\n      <image:loc>${escapeXml(imageUrl)}</image:loc>\n      <image:title>${titleText}</image:title>\n    </image:image>`
+        : ''
+    }\n  </url>\n`;
   });
 
   const policyPages: Array<{ slug: string; priority: string }> = [

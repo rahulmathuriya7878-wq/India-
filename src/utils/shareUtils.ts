@@ -1,5 +1,5 @@
 import { VacancyItem } from '../types';
-import { resolveJobDates, formatDateDDMMYYYY } from './dateUtils';
+import { resolveJobDates, formatDateDDMMYYYY, isPostMediaExpired } from './dateUtils';
 import { DEFAULT_PRODUCTION_ORIGIN } from './seoCanonical';
 
 export const SHARE_BASE_URL = DEFAULT_PRODUCTION_ORIGIN;
@@ -16,6 +16,10 @@ export function getVacancyShareUrl(vacancyId?: string): string {
  * Never returns `data:` URIs because WhatsApp, Telegram, Facebook, and X reject them.
  */
 export function getSocialOgImageUrl(vacancy?: VacancyItem | null): string {
+  if (isPostMediaExpired(vacancy)) {
+    return DEFAULT_OG_IMAGE_URL;
+  }
+
   const candidates = [
     vacancy?.seoSettings?.ogImageUrl,
     vacancy?.featuredImage,

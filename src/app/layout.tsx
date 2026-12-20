@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import '@/index.css';
-import { AuthProvider } from '@/context/AuthContext';
 import { PortalProvider } from '@/context/PortalContext';
 import { PortalLayoutChrome } from '@/components/PortalLayoutChrome';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
@@ -146,11 +145,9 @@ export default function RootLayout({
       </head>
       <body>
         <ErrorBoundary>
-          <AuthProvider>
-            <PortalProvider>
-              <PortalLayoutChrome>{children}</PortalLayoutChrome>
-            </PortalProvider>
-          </AuthProvider>
+          <PortalProvider>
+            <PortalLayoutChrome>{children}</PortalLayoutChrome>
+          </PortalProvider>
         </ErrorBoundary>
       </body>
     </html>

@@ -11,8 +11,6 @@ import {
 } from '@/utils/seoCanonical';
 import type { VacancyItem } from '@/types';
 
-import firebaseConfig from '../../firebase-applet-config.json';
-
 export const INDEXABLE_ROBOTS: Metadata['robots'] = {
   index: true,
   follow: true,
@@ -238,62 +236,4 @@ export function getActiveVacancyBySlug(slug: string): VacancyItem | null {
   const activeVacancies = filterActivePostsWithinDays(INITIAL_VACANCIES);
   const lower = slug.toLowerCase();
   return activeVacancies.find((v) => v.id.toLowerCase() === lower) || null;
-}
-
-function decodeFirestoreRestValue(val: any): unknown {
-  if (!val || typeof val !== 'object') return undefined;
-  if ('stringValue' in val) return val.stringValue;
-  if ('integerValue' in val) return Number(val.integerValue);
-  if ('doubleValue' in val) return Number(val.doubleValue);
-  if ('booleanValue' in val) return Boolean(val.booleanValue);
-  if ('nullValue' in val) return null;
-  if ('timestampValue' in val) return val.timestampValue;
-  if ('arrayValue' in val) {
-    const values = Array.isArray(val.arrayValue?.values) ? val.arrayValue.values : [];
-    return values.map((item: any) => decodeFirestoreRestValue(item));
-  }
-  if ('mapValue' in val) {
-    const fields = val.mapValue?.fields || {};
-    const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(fields)) {
-      out[k] = decodeFirestoreRestValue(v);
-    }
-    if (out.__fsRow === true && Array.isArray(out.cells)) {
-      return out.cells;
-    }
-    return out;
-  }
-  return undefined;
-}
-
-export async function fetchFirestoreVacancyBySlug(slug: string): Promise<VacancyItem | null> {
-  const cleanSlug = slug.trim();
-  if (!/^[a-zA-Z0-9_-]{1,128}$/.test(cleanSlug)) return null;
-  if (REMOVED_STATIC_VACANCY_IDS.has(cleanSlug.toLowerCase())) return null;
-
-  const projectId = firebaseConfig.projectId?.trim();
-  const databaseId = firebaseConfig.firestoreDatabaseId?.trim();
-  const apiKey = firebaseConfig.apiKey?.trim();
-  if (!projectId || !databaseId || !apiKey) return null;
-
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 1500);
-  try {
-    const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/${encodeURIComponent(databaseId)}/documents/jobs/${encodeURIComponent(cleanSlug)}?key=${encodeURIComponent(apiKey)}`;
-    const res = await fetch(url, { cache: 'no-store', signal: controller.signal });
-    if (!res.ok) return null;
-    const json = (await res.json()) as { fields?: Record<string, any> };
-    if (!json?.fields) return null;
-    const payload = decodeFirestoreRestValue(json.fields.payload) as VacancyItem | undefined;
-    if (!payload || typeof payload !== 'object') return null;
-    const jobId = (decodeFirestoreRestValue(json.fields.jobId) as string) || cleanSlug;
-    return {
-      ...payload,
-      id: jobId,
-    };
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timeoutId);
-  }
 }
