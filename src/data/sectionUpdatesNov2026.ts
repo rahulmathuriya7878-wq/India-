@@ -3708,7 +3708,210 @@ export const RRB_NTPC_GRADUATE_ADMIT_CARD_2026: VacancyItem = {
   updatedAt: '2026-12-19'
 };
 
+export const RAJASTHAN_BEROJGARI_BHATTA_YOJANA_2026: VacancyItem = {
+  id: 'rajasthan-berojgari-bhatta-yojana-2026',
+  title: 'Rajasthan Berojgari Bhatta 2026-27 (Mukhyamantri Yuva Sambal Yojana): ₹4,000 for Boys & ₹4,500/Month for Girls, Online Apply',
+  titleHi: 'राजस्थान बेरोजगारी भत्ता योजना 2026-27 (मुख्यमंत्री युवा संबल योजना): लड़कों को ₹4,000 और लड़कियों को ₹4,500 प्रति माह, नए आवेदन शुरू',
+  shortTitle: 'Rajasthan Berojgari Bhatta 2026-27',
+  shortTitleHi: 'राजस्थान बेरोजगारी भत्ता 2026-27 (₹4000 / ₹4500)',
+  organization: 'Sarkari Yojana',
+  department: 'Department of Skill, Employment & Entrepreneurship (DSSE), Government of Rajasthan',
+  departmentHi: 'कौशल, नियोजन एवं उद्यमिता विभाग (रोजगार विभाग), राजस्थान सरकार',
+  advtNo: 'DSSE-Raj/Yuva-Sambal/Berojgari-Bhatta/2026-27',
+  category: 'scheme',
+  tags: [
+    'yojana',
+    'rajasthan berojgari bhatta 2026',
+    'mukhyamantri yuva sambal yojana',
+    'berojgari bhatta rajasthan 4000 4500',
+    'eems 2.0 rajasthan',
+    'sso rajasthan berojgari bhatta',
+    'sarkari yojana'
+  ],
+  isTrending: true,
+  isHighDemand: true,
+  isHot: true,
+  isNew: true,
+  clicksCount: 34800,
+  savesCount: 8650,
+  totalPosts: 'लड़कों को ₹4,000/माह | लड़कियों को ₹4,500/माह',
+  postName: 'Rajasthan Berojgari Bhatta (Mukhyamantri Yuva Sambal Yojana 2026-27)',
+  postNameHi: 'राजस्थान बेरोजगारी भत्ता (मुख्यमंत्री युवा संबल योजना 2026-27)',
+  qualification: ['Graduate'],
+  qualificationDetails: 'Permanent resident of Rajasthan who has passed Graduation (Bachelor Degree) from a recognized university in Rajasthan and is currently unemployed (family annual income below ₹2 lakh).',
+  qualificationDetailsHi: 'राजस्थान का मूल निवासी तथा राजस्थान में स्थित मान्यता प्राप्त विश्वविद्यालय से स्नातक (Graduation) उत्तीर्ण बेरोजगार युवा (पारिवारिक वार्षिक आय ₹2 लाख से कम)।',
+  briefSummary: 'Government of Rajasthan is accepting online applications for Mukhyamantri Yuva Sambal Yojana (Rajasthan Berojgari Bhatta) 2026-27 via SSO Portal and EEMS 2.0. Eligible unemployed graduate boys receive ₹4,000/month and girls, transgender & differently-abled applicants receive ₹4,500/month directly via DBT.',
+  briefSummaryHi: 'राजस्थान सरकार के रोजगार विभाग द्वारा संचालित "मुख्यमंत्री युवा संबल योजना (राजस्थान बेरोजगारी भत्ता 2026-27)" के लिए नए ऑनलाइन आवेदन शुरू हो गए हैं। इस योजना के तहत राजस्थान के शिक्षित बेरोजगार स्नातक युवाओं में से लड़कों (पुरुष आवेदक) को ₹4,000 प्रति माह और लड़कियों (महिला, ट्रांसजेंडर व विशेष योग्यजन आवेदक) को ₹4,500 प्रति माह आर्थिक सहायता सीधे बैंक खाते (DBT) में दी जाती है। पात्र अभ्यर्थी अपनी SSO ID (sso.rajasthan.gov.in) या EEMS 2.0 पोर्टल व नजदीकी E-Mitra के माध्यम से ऑनलाइन आवेदन कर सकते हैं।',
+  description: 'Complete details for Rajasthan Berojgari Bhatta 2026-27 (Mukhyamantri Yuva Sambal Yojana): ₹4,000/month for boys, ₹4,500/month for girls, eligibility rules, age limit, 4-hour internship & skill training requirement, required documents, and SSO/EEMS 2.0 online apply steps.',
+  descriptionHi: 'राजस्थान बेरोजगारी भत्ता (मुख्यमंत्री युवा संबल योजना 2026-27) के अंतर्गत राज्य के बेरोजगार स्नातक युवाओं को रोजगार तलाशने के दौरान आर्थिक संबल प्रदान किया जाता है:\n\n• लड़के (पुरुष वर्ग): ₹4,000/- प्रति माह।\n• लड़कियां (महिला, ट्रांसजेंडर एवं विशेष योग्यजन): ₹4,500/- प्रति माह।\n• सहायता अवधि: अधिकतम 2 वर्ष (24 माह) या रोजगार लगने तक (जो भी पहले हो)।\n• अनिवार्य इंटर्नशिप व कौशल प्रशिक्षण: योजना के नियमानुसार भत्ता प्राप्त करने हेतु आवंटित सरकारी विभाग में प्रतिदिन 4 घंटे की इंटर्नशिप एवं कौशल प्रशिक्षण अनिवार्य है।\n• पात्रता: राजस्थान का मूल निवासी, स्नातक (Graduation) पास, पारिवारिक वार्षिक आय ₹2 लाख से कम तथा एक परिवार से अधिकतम 2 पात्र सदस्य।\n• आवेदन माध्यम: राजस्थान SSO पोर्टल (sso.rajasthan.gov.in -> Employment / EEMS 2.0) या नजदीकी E-Mitra केंद्र।',
+  jobLocation: 'Rajasthan (All Districts)',
+  salary: 'Boys: ₹4,000/Month | Girls, Transgender & PwD: ₹4,500/Month (DBT)',
+  salaryHi: 'लड़कों को ₹4,000/- प्रति माह | लड़कियों व विशेष योग्यजन को ₹4,500/- प्रति माह',
+  applicationMode: 'Online (SSO Rajasthan Portal — EEMS 2.0 / E-Mitra)',
+  ageLimit: {
+    min: 21,
+    max: 35,
+    asOnDate: '2026-12-20',
+    relaxationNotes: 'General Male: 21 to 30 years; SC/ST/OBC/EWS/MBC, Female, Transgender & Differently-Abled: 21 to 35 years.',
+    relaxationNotesHi: 'सामान्य (General) पुरुष वर्ग हेतु 21 से 30 वर्ष तथा महिला, आरक्षित वर्ग (SC/ST/OBC/EWS/MBC), ट्रांसजेंडर एवं विशेष योग्यजन हेतु 21 से 35 वर्ष निर्धारित है।'
+  },
+  applicationFee: [
+    { category: 'सभी पात्र बेरोजगार युवा (All Applicants)', amount: '₹0/- (SSO से ऑनलाइन आवेदन निःशुल्क; E-Mitra शुल्क लागू)' }
+  ],
+  importantDates: {
+    notificationDate: '2026-12-20',
+    applyStartDate: '2026-12-20',
+    applyLastDate: 'नए ऑनलाइन आवेदन एवं पंजीकरण सक्रिय (वर्ष भर खुला)',
+    feeLastDate: 'निःशुल्क ऑनलाइन आवेदन (SSO पोर्टल)',
+    admitCardDate: 'कोई परीक्षा नहीं (दस्तावेज सत्यापन एवं जिला स्वीकृति आधारित)',
+    examDate: 'स्वीकृति व इंटर्नशिप उपस्थिति सत्यापन उपरांत प्रतिमाह DBT भुगतान'
+  },
+  latestNews: [
+    {
+      id: 'rajasthan-berojgari-bhatta-dec-2026-apply',
+      date: '2026-12-20',
+      badge: 'NEW APPLY 2026-27',
+      headline: 'राजस्थान बेरोजगारी भत्ता 2026-27: नए ऑनलाइन आवेदन शुरू — लड़कों को ₹4,000 व लड़कियों को ₹4,500/माह',
+      details: 'मुख्यमंत्री युवा संबल योजना के तहत स्नातक पास बेरोजगार युवा SSO पोर्टल (EEMS 2.0) या ई-मित्र के माध्यम से नए आवेदन कर सकते हैं। जन आधार में बैंक खाता व आय अपडेट होना आवश्यक है।',
+      linkUrl: 'https://sso.rajasthan.gov.in/',
+      linkText: 'SSO Portal से आवेदन करें',
+      isHighlighted: true
+    }
+  ],
+  selectionProcess: [
+    'Online Job Seeker Registration & Scheme Application on Rajasthan SSO Portal (EEMS 2.0)',
+    'District Employment Office Document & Eligibility Verification (Domicile, Degree, Income, Jan Aadhaar)',
+    'Approval of Allowance, Skill Training / RSCIT Check & 4-Hour Daily Department Internship Allotment',
+    'Monthly Attendance Upload & Direct Benefit Transfer (₹4,000 / ₹4,500) to Bank Account'
+  ],
+  selectionProcessHi: [
+    'राजस्थान SSO पोर्टल (EEMS 2.0 / Employment) पर Job Seeker पंजीकरण एवं मुख्यमंत्री युवा संबल योजना आवेदन',
+    'जिला रोजगार कार्यालय द्वारा मूल निवास, स्नातक डिग्री, जन आधार व आय प्रमाणपत्र का ऑनलाइन सत्यापन',
+    'पात्रता स्वीकृति के बाद कौशल प्रशिक्षण एवं सरकारी विभाग में प्रतिदिन 4 घंटे की इंटर्नशिप का आवंटन',
+    'मासिक उपस्थिति (Attendance Certificate) अपलोड होने पर ₹4,000 / ₹4,500 प्रतिमाह DBT भुगतान'
+  ],
+  requiredDocumentsHi: [
+    'जन आधार कार्ड (Jan Aadhaar Card — बैंक खाता, मोबाइल नंबर और परिवार की आय अपडेट होना अनिवार्य)',
+    'आधार कार्ड (Aadhaar Card)',
+    'स्नातक (Graduation) की सभी वर्षों की मार्कशीट एवं डिग्री प्रमाणपत्र + 10वीं/12वीं अंकतालिका',
+    'राजस्थान का मूल निवास प्रमाण पत्र (Bonafide Resident Certificate)',
+    'वार्षिक आय प्रमाण पत्र (पारिवारिक आय ₹2 लाख से कम होने का वैध प्रमाण पत्र — Format अनुसार)',
+    'जाति प्रमाण पत्र (SC / ST / OBC / MBC / EWS श्रेणी के लिए, यदि लागू हो)',
+    'RSCIT या अन्य मान्यता प्राप्त कंप्यूटर/तकनीकी योग्यता प्रमाणपत्र (अथवा कौशल प्रशिक्षण विकल्प)',
+    'बैंक खाता पासबुक (जन आधार व आधार से लिंक सक्रिय खाता, प्राथमिकता SBI खाता)',
+    'स्व-घोषणा पत्र (बेरोजगार होने व नियमित छात्र/नौकरी में न होने संबंधी) एवं पासपोर्ट साइज फोटो'
+  ],
+  howToApplyHi: [
+    'चरण 1: सबसे पहले राजस्थान SSO पोर्टल (https://sso.rajasthan.gov.in/) खोलें और अपनी SSO ID व पासवर्ड से लॉगिन करें (यदि SSO ID नहीं है तो जन आधार/आधार से Registration करें)।',
+    'चरण 2: डैशबोर्ड में "Employment" या "EEMS 2.0" ऐप आइकन पर क्लिक करें।',
+    'चरण 3: पहले "Job Seeker" के रूप में अपनी प्रोफाइल पूरी करें और शैक्षणिक योग्यता (Graduation), जन आधार व संपर्क विवरण जोड़ें।',
+    'चरण 4: इसके बाद "Mukhyamantri Yuva Sambal Yojana (Unemployment Allowance)" आवेदन विकल्प पर क्लिक करें।',
+    'चरण 5: आय प्रमाण पत्र, मूल निवास, स्नातक डिग्री, बैंक विवरण व स्व-घोषणा पत्र अपलोड करके फॉर्म सबमिट करें और प्रिंट रसीद सुरक्षित रखें।',
+    'चरण 6: जिला रोजगार कार्यालय से फॉर्म स्वीकृत (Approve) होने के बाद आवंटित विभाग में इंटर्नशिप ज्वाइन कर हर माह उपस्थिति अपलोड करें ताकि भत्ता नियमित खाते में आए।'
+  ],
+  customSections: [
+    {
+      id: 'berojgari-bhatta-rate-table',
+      title: 'Rajasthan Berojgari Bhatta 2026-27 Monthly Allowance & Age Limit',
+      titleHi: 'राजस्थान बेरोजगारी भत्ता 2026-27: भत्ता राशि एवं आयु सीमा का विवरण',
+      content: 'Category-wise monthly financial allowance and upper age limit under Mukhyamantri Yuva Sambal Yojana:',
+      contentHi: 'मुख्यमंत्री युवा संबल योजना के अंतर्गत लाभार्थियों की श्रेणी अनुसार देय मासिक भत्ता राशि एवं अधिकतम आयु सीमा इस प्रकार है:',
+      sectionType: 'table',
+      tableData: {
+        headers: ['आवेदक वर्ग (Applicant Category)', 'मासिक भत्ता राशि', 'अधिकतम आयु सीमा', 'अधिकतम लाभ अवधि'],
+        rows: [
+          ['लड़के / पुरुष (सामान्य वर्ग - General Male)', '₹4,000/- प्रति माह', '21 से 30 वर्ष', 'अधिकतम 2 वर्ष (या रोजगार मिलने तक)'],
+          ['लड़के / पुरुष (SC / ST / OBC / EWS / MBC)', '₹4,000/- प्रति माह', '21 से 35 वर्ष', 'अधिकतम 2 वर्ष (या रोजगार मिलने तक)'],
+          ['लड़कियां / महिलाएं (सभी वर्ग - All Female)', '₹4,500/- प्रति माह', '21 से 35 वर्ष', 'अधिकतम 2 वर्ष (या रोजगार मिलने तक)'],
+          ['विशेष योग्यजन (दिव्यांग) एवं ट्रांसजेंडर', '₹4,500/- प्रति माह', '21 से 35 वर्ष', 'अधिकतम 2 वर्ष (या रोजगार मिलने तक)']
+        ]
+      }
+    }
+  ],
+  faqs: [
+    {
+      qHi: 'राजस्थान बेरोजगारी भत्ता 2026-27 में लड़कों और लड़कियों को कितने रुपये प्रति माह मिलते हैं?',
+      aHi: 'मुख्यमंत्री युवा संबल योजना (राजस्थान बेरोजगारी भत्ता) के तहत पात्र बेरोजगार स्नातक लड़कों (पुरुष वर्ग) को ₹4,000 प्रति माह तथा लड़कियों (महिला वर्ग), ट्रांसजेंडर व विशेष योग्यजन को ₹4,500 प्रति माह सीधे बैंक खाते में दिए जाते हैं।',
+      q: 'How much monthly allowance is given to boys and girls under Rajasthan Berojgari Bhatta?',
+      a: 'Eligible unemployed graduate boys receive ₹4,000 per month while girls, transgender applicants, and differently-abled candidates receive ₹4,500 per month via DBT.'
+    },
+    {
+      qHi: 'राजस्थान बेरोजगारी भत्ता के लिए कौन आवेदन कर सकता है (पात्रता क्या है)?',
+      aHi: 'आवेदक राजस्थान का मूल निवासी होना चाहिए, राजस्थान के किसी मान्यता प्राप्त विश्वविद्यालय से स्नातक (Graduation) पास हो, वर्तमान में किसी नौकरी या नियमित पढ़ाई में न हो, और परिवार की वार्षिक आय ₹2 लाख से कम हो। एक परिवार से अधिकतम 2 सदस्य इसका लाभ ले सकते हैं।',
+      q: 'Who is eligible to apply for Rajasthan Berojgari Bhatta (Mukhyamantri Yuva Sambal Yojana)?',
+      a: 'Permanent residents of Rajasthan holding a Bachelor’s degree from a recognized university in Rajasthan, not currently employed or pursuing a regular course, with family annual income below ₹2 lakh (maximum 2 beneficiaries per family).'
+    },
+    {
+      qHi: 'बेरोजगारी भत्ते के लिए ऑनलाइन आवेदन किस वेबसाइट से करें?',
+      aHi: 'ऑनलाइन आवेदन राजस्थान SSO पोर्टल (https://sso.rajasthan.gov.in/) पर EEMS 2.0 / Employment मॉड्यूल के माध्यम से अथवा नजदीकी E-Mitra केंद्र पर जाकर किया जा सकता है। रोजगार विभाग की आधिकारिक वेबसाइट employment.livelihoods.rajasthan.gov.in है।',
+      q: 'Which is the official portal to apply online for Rajasthan Berojgari Bhatta?',
+      a: 'Applications are submitted online via the Rajasthan SSO Portal (sso.rajasthan.gov.in) under EEMS 2.0 / Employment or through an E-Mitra kiosk. The official department portal is employment.livelihoods.rajasthan.gov.in.'
+    },
+    {
+      qHi: 'क्या बेरोजगारी भत्ता पाने के लिए इंटर्नशिप करना जरूरी है?',
+      aHi: 'हाँ, मुख्यमंत्री युवा संबल योजना के नियमानुसार भत्ता स्वीकृत होने पर लाभार्थी को आवंटित सरकारी विभाग/कार्यालय में प्रतिदिन 4 घंटे की इंटर्नशिप और निर्धारित कौशल प्रशिक्षण (जैसे RSCIT यदि पहले से न हो) करना अनिवार्य है।',
+      q: 'Is internship mandatory under Rajasthan Berojgari Bhatta?',
+      a: 'Yes, under Mukhyamantri Yuva Sambal Yojana rules, beneficiaries must complete a 4-hour daily internship at an allotted government department along with required skill training.'
+    }
+  ],
+  directLinks: [
+    { label: 'Apply Online (Rajasthan SSO Portal — EEMS 2.0)', actionText: 'Click Here (Apply Online)', url: 'https://sso.rajasthan.gov.in/', isPrimary: true },
+    { label: 'Official Employment Department Portal (रोजगार विभाग वेबसाइट व दिशा-निर्देश)', actionText: 'Official Website', url: 'https://employment.livelihoods.rajasthan.gov.in/' },
+    { label: 'Check Application & Bhatta Payment Status (SSO EEMS 2.0 Login)', actionText: 'Check Status', url: 'https://sso.rajasthan.gov.in/' },
+    { label: 'Photo & Signature Resize Tool (आवेदन हेतु फोटो/साइन रीसाइज़ करें)', actionText: 'Resize Tool', url: '/photo-signature-resize-tool' },
+    { label: 'Join Official WhatsApp Channel (योजना व भर्ती अपडेट)', actionText: 'Join WhatsApp', url: 'https://whatsapp.com/channel/0029VbEOVh74dTnTUUmjcS0j' },
+    { label: 'Join Telegram Channel', actionText: 'Join Telegram', url: 'https://t.me/sarkarivacancynew' }
+  ],
+  officialLinks: {
+    applyOnlineUrl: 'https://sso.rajasthan.gov.in/',
+    notificationPdfUrl: 'https://employment.livelihoods.rajasthan.gov.in/',
+    officialWebsiteUrl: 'https://employment.livelihoods.rajasthan.gov.in/'
+  },
+  yojanaOverview: {
+    yojanaName: 'राजस्थान बेरोजगारी भत्ता 2026-27 (मुख्यमंत्री युवा संबल योजना)',
+    state: 'राजस्थान (सभी जिले)',
+    department: 'कौशल, नियोजन एवं उद्यमिता विभाग (रोजगार विभाग), राजस्थान सरकार',
+    beneficiaries: 'राजस्थान के स्नातक पास बेरोजगार युवा (लड़के व लड़कियां)',
+    monthlyAssistance: 'लड़के: ₹4,000/माह | लड़कियां व दिव्यांग: ₹4,500/माह',
+    maxAnnualAssistance: '₹48,000/वर्ष (लड़के) | ₹54,000/वर्ष (लड़कियां) — अधिकतम 2 वर्ष तक',
+    applyStartDate: 'नए ऑनलाइन आवेदन सक्रिय (दिसंबर 2026)',
+    applyLastDate: 'वर्ष भर ऑनलाइन पंजीकरण खुला',
+    applyMode: 'ऑनलाइन (SSO पोर्टल EEMS 2.0 / नजदीकी E-Mitra)',
+    paymentMode: 'DBT (जन आधार से लिंक बैंक खाते में प्रतिमाह सीधा भुगतान)',
+    officialWebsite: 'employment.livelihoods.rajasthan.gov.in / sso.rajasthan.gov.in'
+  },
+  yojanaGeneralInfo: {
+    headingHi: 'राजस्थान बेरोजगारी भत्ता 2026-27 (मुख्यमंत्री युवा संबल योजना) क्या है?',
+    descriptionHi: 'राजस्थान सरकार द्वारा राज्य के शिक्षित बेरोजगार स्नातक युवाओं को आर्थिक संबल एवं कार्य-अनुभव प्रदान करने के लिए "मुख्यमंत्री युवा संबल योजना (राजस्थान बेरोजगारी भत्ता)" संचालित की जा रही है। इस योजना के अंतर्गत पात्र बेरोजगार लड़कों को ₹4,000 प्रति माह और लड़कियों, ट्रांसजेंडर व विशेष योग्यजन को ₹4,500 प्रति माह की आर्थिक सहायता अधिकतम 2 वर्ष तक दी जाती है।',
+    objectiveHi: 'स्नातक पास बेरोजगार युवाओं को प्रतियोगी परीक्षाओं की तैयारी व रोजगार तलाशने के दौरान आर्थिक सहायता उपलब्ध कराना तथा इंटर्नशिप के माध्यम से कार्य-कौशल विकसित करना।',
+    benefitsSummaryHi: 'पुरुष आवेदकों को ₹4,000 प्रति माह तथा महिला, ट्रांसजेंडर और विशेष योग्यजन आवेदकों को ₹4,500 प्रति माह सीधे जन आधार लिंक्ड बैंक खाते में प्राप्त होते हैं।',
+    keyPointsHi: [
+      'लड़कों को ₹4,000/- प्रति माह व लड़कियों को ₹4,500/- प्रति माह बेरोजगारी भत्ता मिलता है।',
+      'भत्ता अधिकतम 2 वर्ष (24 माह) या रोजगार लगने तक (जो पहले हो) देय होता है।',
+      'योजना के तहत आवंटित सरकारी विभाग में प्रतिदिन 4 घंटे की इंटर्नशिप और कौशल प्रशिक्षण अनिवार्य है।',
+      'एक परिवार से अधिकतम 2 पात्र बेरोजगार युवा ही इस योजना का लाभ उठा सकते हैं।'
+    ]
+  },
+  yojanaEligibility: {
+    headingHi: 'राजस्थान बेरोजगारी भत्ता 2026-27 हेतु पात्रता नियम एवं शर्तें',
+    criteriaHi: [
+      'मूल निवास: आवेदक राजस्थान राज्य का स्थायी मूल निवासी होना चाहिए।',
+      'शैक्षणिक योग्यता: राजस्थान में स्थित किसी मान्यता प्राप्त विश्वविद्यालय से स्नातक (Graduation) उत्तीर्ण होना अनिवार्य है।',
+      'आयु सीमा: सामान्य पुरुष के लिए 21 से 30 वर्ष तथा महिला, SC/ST/OBC/EWS/MBC, ट्रांसजेंडर व दिव्यांग हेतु 21 से 35 वर्ष।',
+      'रोजगार व अध्ययन स्थिति: आवेदक किसी सरकारी/निजी नौकरी, स्वरोजगार या किसी नियमित पाठ्यक्रम (Regular Course) में अध्ययनरत नहीं होना चाहिए।',
+      'परिवार सीमा: एक जन आधार परिवार से अधिकतम 2 पात्र युवाओं को ही योजना का लाभ देय है।'
+    ],
+    incomeLimitHi: [
+      'आवेदक के परिवार की सभी स्रोतों से कुल वार्षिक आय ₹2,00,000/- (₹2 लाख) से अधिक नहीं होनी चाहिए।'
+    ]
+  },
+  status: 'active',
+  createdAt: '2026-12-20',
+  updatedAt: '2026-12-20'
+};
+
 export const ALL_SECTION_UPDATES_NOV_2026: VacancyItem[] = [
+  RAJASTHAN_BEROJGARI_BHATTA_YOJANA_2026,
   RRB_NTPC_GRADUATE_ADMIT_CARD_2026,
   RAILWAY_GROUP_D_35600_VACANCY_2026_NEWS,
   RAJASTHAN_CET_12TH_ANSWER_KEY_2026,

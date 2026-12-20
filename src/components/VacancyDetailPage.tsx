@@ -3364,7 +3364,17 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                                       : `Start ${shortJobName} form (आवेदन प्रारंभ)`}
                                   </td>
                                   <td className="p-2.5 sm:p-3 font-semibold text-slate-800 w-1/2 bg-white">
-                                    {isYojana ? (
+                                    {isYojana &&
+                                    !(
+                                      Array.isArray(editablePost?.directLinks) &&
+                                      editablePost.directLinks.some(
+                                        (l: any) =>
+                                          typeof l?.url === 'string' &&
+                                          l.url.trim() &&
+                                          l.url.trim() !== '#' &&
+                                          (/apply/i.test(l.label || '') || /apply/i.test(l.actionText || ''))
+                                      )
+                                    ) ? (
                                       <a
                                         href={
                                           editablePost?.officialLinks?.applyOnlineUrl?.trim() ||
@@ -3381,6 +3391,8 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                                             : 'Apply Online Portal (Click Here)'}
                                         </span>
                                       </a>
+                                    ) : isYojana ? (
+                                      applyStartDateDisplay
                                     ) : isAdmitCardPost ? (
                                       `${admitCardDateDisplay} (Exam: ${examDateDisplay})`
                                     ) : isResultPost ? (
