@@ -3479,7 +3479,237 @@ export const RAILWAY_GROUP_D_35600_VACANCY_2026_NEWS: VacancyItem = {
   updatedAt: '2026-12-19'
 };
 
+export const RRB_NTPC_GRADUATE_ADMIT_CARD_2026: VacancyItem = {
+  id: 'rrb-ntpc-graduate-level-admit-card-2026',
+  title: 'RRB NTPC Graduate Level Admit Card 2026 Released: CEN 06/2026 CBT-1 Hall Ticket Direct Login Link',
+  titleHi: 'RRB NTPC ग्रेजुएट लेवल एडमिट कार्ड 2026 जारी (CEN 06/2026): CBT-1 ई-कॉल लेटर डायरेक्ट लॉगिन लिंक से डाउनलोड करें',
+  shortTitle: 'RRB NTPC Graduation Admit Card 2026',
+  shortTitleHi: 'RRB NTPC ग्रेजुएट लेवल एडमिट कार्ड 2026',
+  organization: 'Railway Board',
+  department: 'Railway Recruitment Boards (RRBs), Ministry of Railways, Government of India',
+  departmentHi: 'रेलवे भर्ती बोर्ड (RRB), रेल मंत्रालय, भारत सरकार',
+  advtNo: 'CEN 06/2026 (NTPC Graduate Level)',
+  category: 'admit_card',
+  tags: [
+    'rrb ntpc graduate admit card 2026',
+    'rrb ntpc graduation admit card',
+    'rrb ntpc cen 06/2026 admit card',
+    'rrb.digialm.com admit card',
+    'rrb ntpc cbt 1 e-call letter 2026'
+  ],
+  isTrending: true,
+  isHighDemand: true,
+  isHot: true,
+  isNew: true,
+  clicksCount: 31500,
+  savesCount: 7420,
+  totalPosts: '3,548 पद (Graduate Level)',
+  postName: 'RRB NTPC Graduate Level Posts (CEN 06/2026) — CBT 1 Examination',
+  postNameHi: 'RRB NTPC ग्रेजुएट लेवल पद (CEN 06/2026) — प्रथम चरण कंप्यूटर आधारित परीक्षा (CBT-1)',
+  qualification: ['Graduate'],
+  qualificationDetails: 'Registered candidates who applied for RRB NTPC Graduate Level (CEN 06/2026) examination with a Graduation degree from a recognized university.',
+  qualificationDetailsHi: 'RRB NTPC ग्रेजुएट लेवल (CEN 06/2026) भर्ती परीक्षा के लिए सफलतापूर्वक ऑनलाइन आवेदन करने वाले स्नातक (Graduate) अभ्यर्थी।',
+  briefSummary: 'Railway Recruitment Boards (RRBs) have activated the official RRB NTPC Graduate Level (CEN 06/2026) CBT-1 Admit Card / e-Call Letter login link on rrb.digialm.com. Candidates can log in using their Registration Number and Date of Birth (DDMMYYYY) to download their admit card (released 4 days prior to the exam date) for CBT-1 exams scheduled on 23, 24, 28, 29, 30 & 31 December 2026.',
+  briefSummaryHi: 'रेलवे भर्ती बोर्ड (RRB) द्वारा एनटीपीसी ग्रेजुएट लेवल (CEN 06/2026 — 3,548 पद) के CBT-1 एडमिट कार्ड (e-Call Letter) डाउनलोड करने का आधिकारिक डायरेक्ट लॉगिन लिंक सक्रिय कर दिया गया है। 23, 24, 28, 29, 30 एवं 31 दिसंबर 2026 को आयोजित होने वाली CBT-1 परीक्षा के लिए अभ्यर्थी अपनी परीक्षा तिथि से 4 दिन पहले Registration Number और Date of Birth (DDMMYYYY) दर्ज कर rrb.digialm.com पोर्टल से अपना एडमिट कार्ड डाउनलोड कर सकते हैं।',
+  description: 'Download RRB NTPC Graduation (Graduate Level) CBT 1 Admit Card 2026 for CEN 06/2026 (3,548 Posts) via official rrb.digialm.com login link. Check CBT 1 exam dates (23–31 Dec 2026), 3-shift timings, 100-question exam pattern, required original photo ID, and step-by-step e-call letter download process.',
+  descriptionHi: 'रेलवे भर्ती बोर्ड (RRB) ने CEN 06/2026 के तहत एनटीपीसी ग्रेजुएट लेवल (3,548 पदों) की प्रथम चरण की कंप्यूटर आधारित परीक्षा (CBT-1) का एडमिट कार्ड डाउनलोड लिंक जारी कर दिया है।\n\n• परीक्षा तिथियां: 23, 24, 28, 29, 30 और 31 दिसंबर 2026 (प्रत्येक दिन 3 शिफ्टों में)।\n• एडमिट कार्ड नियम: ई-कॉल लेटर (Admit Card) आपकी निर्धारित परीक्षा तिथि से लगभग 4 दिन पूर्व लॉगिन डैशबोर्ड पर डाउनलोड के लिए उपलब्ध होता है।\n• लॉगिन विवरण: Registration Number (User ID), Date of Birth (DDMMYYYY प्रारूप में पासवर्ड) और स्क्रीन पर दिखने वाला Captcha कोड।\n• CBT-1 परीक्षा पैटर्न: कुल 100 प्रश्न (100 अंक), समय 90 मिनट (PwBD स्क्राइब अभ्यर्थियों हेतु 120 मिनट), प्रत्येक गलत उत्तर पर 1/3 अंक की नेगेटिव मार्किंग।',
+  jobLocation: 'All India RRB Exam Centres (CBT Mode)',
+  salary: 'Railway Pay Level-5 / Level-6 (As per CEN 06/2026 Graduate Level Post)',
+  salaryHi: 'रेलवे पे लेवल-5 / लेवल-6 (CEN 06/2026 ग्रेजुएट लेवल पद अनुसार)',
+  applicationMode: 'Online Admit Card Download (Registration No. + Date of Birth on rrb.digialm.com)',
+  ageLimit: {
+    min: 18,
+    max: 36,
+    asOnDate: '2026-01-01',
+    relaxationNotes: 'Applicable to candidates registered under RRB NTPC Graduate Level CEN 06/2026.',
+    relaxationNotesHi: 'RRB NTPC ग्रेजुएट लेवल (CEN 06/2026) के पंजीकृत अभ्यर्थियों के लिए।'
+  },
+  applicationFee: [
+    { category: 'Admit Card Download Fee', amount: 'निःशुल्क (Registration Number + Date of Birth से लॉगिन करें)' }
+  ],
+  importantDates: [
+    { key: 'notificationDate', label: 'विज्ञापन संख्या एवं कुल पद (CEN 06/2026)', value: '3,548 पद (Graduate Level)' },
+    { key: 'admitCardDate', label: 'ई-एडमिट कार्ड जारी (Admit Card Link Active)', value: '19-12-2026 (परीक्षा से 4 दिन पूर्व उपलब्ध)' },
+    { key: 'examDate', label: 'CBT-1 परीक्षा तिथियां (Exam Dates)', value: '23, 24, 28, 29, 30 और 31 दिसंबर 2026' }
+  ],
+  officialNotificationExcerpt: {
+    authority: 'रेलवे भर्ती बोर्ड (RRB) — CEN 06/2026 (NTPC Graduate Level)',
+    refNo: 'परीक्षा चरण: प्रथम चरण CBT-1 | अवधि: 90 मिनट | कुल प्रश्न: 100',
+    date: 'एडमिट कार्ड लिंक सक्रिय: 19 दिसम्बर, 2026',
+    titleRed: 'RRB NTPC ग्रेजुएट लेवल (CEN 06/2026) ई-कॉल लेटर / एडमिट कार्ड जारी',
+    titleSubtitle: 'परीक्षा तिथियां: 23, 24, 28, 29, 30 व 31 दिसंबर 2026 | लॉगिन: Registration No. + DOB (DDMMYYYY)',
+    body: 'रेलवे भर्ती बोर्ड (RRB) ने CEN 06/2026 एनटीपीसी ग्रेजुएट लेवल की 23 से 31 दिसंबर 2026 के बीच निर्धारित CBT-1 परीक्षा के लिए rrb.digialm.com पोर्टल पर एडमिट कार्ड लॉगिन लिंक सक्रिय कर दिया है। अभ्यर्थी परीक्षा तिथि से 4 दिन पूर्व अपना ई-कॉल लेटर डाउनलोड करके प्रिंट कर लें तथा परीक्षा केंद्र पर एडमिट कार्ड के साथ एक वैध मूल फोटो पहचान पत्र (जैसे आधार कार्ड, पैन कार्ड या मतदाता पहचान पत्र) अनिवार्य रूप से साथ लाएं।'
+  },
+  examPattern: {
+    examMode: 'Computer Based Test (CBT-1) — 90 Minutes (120 Minutes for PwBD with Scribe)',
+    examModeHi: 'कंप्यूटर आधारित परीक्षा (CBT-1) — 90 मिनट (स्क्राइब सहित दिव्यांग अभ्यर्थियों हेतु 120 मिनट)',
+    totalMarks: 100,
+    duration: '90 Minutes (1 Hour 30 Minutes)',
+    durationHi: '90 मिनट (1 घंटा 30 मिनट)',
+    negativeMarking: '1/3rd (0.33) mark deducted for each incorrect answer',
+    negativeMarkingHi: 'प्रत्येक गलत उत्तर पर 1/3 (0.33) अंक की नेगेटिव मार्किंग लागू',
+    qualifyingMarks: 'Minimum qualifying marks & normalization as per RRB CEN 06/2026 rules',
+    qualifyingMarksHi: 'RRB CEN 06/2026 के नियमानुसार श्रेणीवार न्यूनतम अर्हता व नॉर्मलाइजेशन',
+    subjects: [
+      {
+        subject: 'Mathematics',
+        subjectHi: 'गणित (Mathematics)',
+        questions: 30,
+        marks: 30
+      },
+      {
+        subject: 'General Intelligence and Reasoning',
+        subjectHi: 'सामान्य बुद्धिमत्ता एवं तर्कशक्ति (Reasoning)',
+        questions: 30,
+        marks: 30
+      },
+      {
+        subject: 'General Awareness',
+        subjectHi: 'सामान्य जागरूकता (General Awareness)',
+        questions: 40,
+        marks: 40
+      }
+    ],
+    notesHi: [
+      'CBT-1 परीक्षा में कुल 100 बहुविकल्पीय (Objective) प्रश्न 100 अंकों के पूछे जाएंगे।',
+      'प्रत्येक गलत उत्तर के लिए 1/3 अंक काटा जाएगा।',
+      'CBT-1 केवल क्वालिफाइंग/शॉर्टलिस्टिंग प्रकृति की है; इसके आधार पर अगले चरण (CBT-2) के लिए अभ्यर्थी चयनित होंगे।'
+    ]
+  },
+  customSections: [
+    {
+      id: 'rrb_ntpc_grad_2026_shift_timings',
+      title: 'RRB NTPC Graduate Level CBT-1 Shift Timings & Gate Closing Schedule',
+      titleHi: 'RRB NTPC ग्रेजुएट लेवल CBT-1 शिफ्ट टाइमिंग व रिपोर्टिंग शेड्यूल',
+      content: 'The CBT-1 exam will be conducted in three shifts daily. Verify your exact shift, centre address, and reporting time printed on your Admit Card:',
+      contentHi: 'CBT-1 परीक्षा प्रतिदिन तीन शिफ्टों में आयोजित की जाएगी। गेट बंद होने के बाद किसी भी अभ्यर्थी को प्रवेश नहीं दिया जाएगा (अपनी सटीक शिफ्ट व समय अपने एडमिट कार्ड पर अवश्य जांचें):',
+      sectionType: 'table',
+      tableData: {
+        headers: ['शिफ्ट (Shift)', 'रिपोर्टिंग समय (Reporting)', 'गेट बंद होने का समय (Gate Close)', 'परीक्षा समय (Exam Timing)'],
+        rows: [
+          ['पहली शिफ्ट (Shift 1 - सुबह)', '07:30 AM', '08:30 AM', '09:00 AM से 10:30 AM (90 मिनट)'],
+          ['दूसरी शिफ्ट (Shift 2 - दोपहर)', '11:15 AM', '12:15 PM', '12:45 PM से 02:15 PM (90 मिनट)'],
+          ['तीसरी शिफ्ट (Shift 3 - शाम)', '03:00 PM', '04:00 PM', '04:30 PM से 06:00 PM (90 मिनट)']
+        ]
+      }
+    },
+    {
+      id: 'rrb_ntpc_grad_2026_login_instructions',
+      title: 'Admit Card Download Login Rules & Exam Day Instructions',
+      titleHi: 'एडमिट कार्ड लॉगिन नियम व परीक्षा केंद्र आवश्यक निर्देश',
+      content: 'Important guidelines for downloading e-Call Letter from rrb.digialm.com and appearing at the examination centre:',
+      contentHi: 'ऑफिशियल rrb.digialm.com पोर्टल से एडमिट कार्ड डाउनलोड करने और परीक्षा केंद्र में प्रवेश के महत्वपूर्ण नियम:',
+      sectionType: 'table',
+      tableData: {
+        headers: ['मुख्य बिंदु', 'आधिकारिक विवरण'],
+        rows: [
+          ['लॉगिन आईडी व पासवर्ड', 'Registration Number और Date of Birth (DDMMYYYY फॉर्मेट में) + Captcha कोड'],
+          ['एडमिट कार्ड उपलब्धता', 'प्रत्येक अभ्यर्थी का ई-कॉल लेटर उसकी परीक्षा तिथि से 4 दिन पहले डाउनलोड के लिए खुलता है'],
+          ['आवश्यक मूल पहचान पत्र', 'आधार कार्ड / पैन कार्ड / पासपोर्ट / ड्राइविंग लाइसेंस / वोटर आईडी में से कोई एक मूल (Original) फोटो पहचान पत्र'],
+          ['आधार सत्यापन (E-KYC)', 'परीक्षा केंद्र पर बायोमेट्रिक व आधार सत्यापन के लिए आधार अनलॉक रखकर मूल प्रति साथ ले जाना सुरक्षित रहता है']
+        ]
+      }
+    }
+  ],
+  latestNews: [
+    {
+      id: 'rrb-ntpc-grad-admit-out-dec-2026',
+      date: '19 दिसंबर 2026',
+      badge: 'ADMIT CARD OUT',
+      headline: 'RRB NTPC ग्रेजुएट लेवल (CEN 06/2026) एडमिट कार्ड लिंक सक्रिय — rrb.digialm.com से डाउनलोड करें',
+      details: '23, 24, 28, 29, 30 व 31 दिसंबर 2026 की CBT-1 परीक्षा के लिए डायरेक्ट लॉगिन लिंक सक्रिय हो गया है। अभ्यर्थी परीक्षा से 4 दिन पहले Registration Number व जन्मतिथि से अपना ई-कॉल लेटर डाउनलोड कर सकते हैं।',
+      linkUrl: 'https://rrb.digialm.com//EForms/configuredHtml/33244/103578/P0yYAaUiDZQ58NasWI/login.html',
+      linkText: 'Download Admit Card (Direct Link)',
+      isHighlighted: true
+    }
+  ],
+  selectionProcess: [
+    '1st Stage Computer Based Test (CBT-1 — 100 Questions / 90 Minutes)',
+    '2nd Stage Computer Based Test (CBT-2)',
+    'Typing Skill Test / Computer Based Aptitude Test (Post-wise Applicable)',
+    'Document Verification (DV) & Medical Examination'
+  ],
+  selectionProcessHi: [
+    'प्रथम चरण कंप्यूटर आधारित परीक्षा (CBT-1 — 100 प्रश्न / 90 मिनट)',
+    'द्वितीय चरण कंप्यूटर आधारित परीक्षा (CBT-2)',
+    'पद अनुसार टाइपिंग स्किल टेस्ट / कंप्यूटर आधारित एप्टीट्यूड टेस्ट (CBAT)',
+    'दस्तावेज़ सत्यापन (Document Verification) एवं मेडिकल परीक्षण'
+  ],
+  requiredDocumentsHi: [
+    'RRB NTPC ग्रेजुएट लेवल (CEN 06/2026) ई-कॉल लेटर / एडमिट कार्ड का साफ प्रिंटआउट',
+    'एक वैध मूल फोटो पहचान पत्र (आधार कार्ड, वोटर आईडी, पैन कार्ड, पासपोर्ट या ड्राइविंग लाइसेंस — फोटोकॉपी मान्य नहीं)',
+    'आवेदन फॉर्म में अपलोड की गई फोटो से मेल खाती हुई पासपोर्ट साइज रंगीन फोटो',
+    'Scribe घोषणा पत्र व PwBD प्रमाणपत्र (केवल स्क्राइब सुविधा लेने वाले दिव्यांग अभ्यर्थियों हेतु)'
+  ],
+  howToApplyHi: [
+    'चरण 1: नीचे दिए गए "Download RRB NTPC Graduation Admit Card 2026 (Direct Login Link)" बटन पर क्लिक करें।',
+    'चरण 2: rrb.digialm.com का Candidate Login पेज खुलने पर अपना Registration Number दर्ज करें।',
+    'चरण 3: Password के स्थान पर अपनी Date of Birth (DDMMYYYY प्रारूप में) और स्क्रीन पर दिख रहा Captcha कोड भरें।',
+    'चरण 4: Login बटन पर क्लिक करते ही आपका ई-कॉल लेटर / सिटी इंटिमेशन विवरण स्क्रीन पर खुल जाएगा।',
+    'चरण 5: एडमिट कार्ड में अपना नाम, रोल नंबर, परीक्षा तिथि, शिफ्ट समय और केंद्र का पूरा पता जांचकर PDF सेव करें व साफ प्रिंट निकाल लें।'
+  ],
+  directLinks: [
+    {
+      label: 'Download RRB NTPC Graduation Admit Card 2026 (Direct Login Link)',
+      actionText: 'Download Admit Card',
+      url: 'https://rrb.digialm.com//EForms/configuredHtml/33244/103578/P0yYAaUiDZQ58NasWI/login.html',
+      isPrimary: true
+    },
+    {
+      label: 'RRB Official Candidate Portal (rrbapply.gov.in)',
+      actionText: 'Official Portal',
+      url: 'https://www.rrbapply.gov.in/'
+    },
+    {
+      label: 'Join Official WhatsApp Channel',
+      actionText: 'Join WhatsApp',
+      url: 'https://whatsapp.com/channel/0029VbEOVh74dTnTUUmjcS0j'
+    },
+    {
+      label: 'Join Telegram Channel',
+      actionText: 'Join Telegram',
+      url: 'https://t.me/sarkarivacancynew'
+    }
+  ],
+  officialLinks: {
+    admitCardUrl: 'https://rrb.digialm.com//EForms/configuredHtml/33244/103578/P0yYAaUiDZQ58NasWI/login.html',
+    applyOnlineUrl: 'https://rrb.digialm.com//EForms/configuredHtml/33244/103578/P0yYAaUiDZQ58NasWI/login.html',
+    notificationPdfUrl: 'https://www.rrbapply.gov.in/',
+    officialWebsiteUrl: 'https://www.rrbapply.gov.in/'
+  },
+  faqs: [
+    {
+      q: 'How can I download the RRB NTPC Graduate Level Admit Card 2026?',
+      qHi: 'RRB NTPC ग्रेजुएट लेवल एडमिट कार्ड 2026 कैसे डाउनलोड करें?',
+      a: 'Open the official rrb.digialm.com direct login link provided on this page, enter your Registration Number, Date of Birth (DDMMYYYY), and Captcha code, then click Login to download your e-Call Letter.',
+      aHi: 'इस पेज पर दिए गए आधिकारिक rrb.digialm.com डायरेक्ट लॉगिन लिंक को खोलें, अपना Registration Number, जन्मतिथि (DDMMYYYY) और Captcha कोड भरकर Login करें तथा अपना ई-कॉल लेटर डाउनलोड करें।'
+    },
+    {
+      q: 'When will the RRB NTPC Graduate Level CEN 06/2026 CBT-1 exam be held and when does the admit card release?',
+      qHi: 'RRB NTPC ग्रेजुएट लेवल CBT-1 परीक्षा कब होगी और एडमिट कार्ड कब खुलता है?',
+      a: 'The CBT-1 exam is scheduled for 23, 24, 28, 29, 30, and 31 December 2026. The e-Call Letter becomes available for download 4 days prior to each candidate’s allotted exam date.',
+      aHi: 'CBT-1 परीक्षा 23, 24, 28, 29, 30 और 31 दिसंबर 2026 को आयोजित की जाएगी। प्रत्येक अभ्यर्थी का एडमिट कार्ड उसकी निर्धारित परीक्षा तिथि से 4 दिन पहले डाउनलोड के लिए सक्रिय होता है।'
+    },
+    {
+      q: 'What documents are mandatory at the RRB NTPC CBT-1 exam centre?',
+      qHi: 'RRB NTPC CBT-1 परीक्षा केंद्र पर कौन-कौन से दस्तावेज़ ले जाना अनिवार्य है?',
+      a: 'Candidates must carry a printed copy of the e-Call Letter (Admit Card), one valid original photo ID proof (Aadhaar Card, Voter ID, PAN Card, Passport, or Driving License), and passport-size color photographs matching the application.',
+      aHi: 'परीक्षा केंद्र पर एडमिट कार्ड का प्रिंटआउट, एक वैध मूल फोटो पहचान पत्र (आधार कार्ड, वोटर आईडी, पैन कार्ड, पासपोर्ट या ड्राइविंग लाइसेंस) और आवेदन वाली पासपोर्ट साइज रंगीन फोटो ले जाना अनिवार्य है।'
+    },
+    {
+      q: 'Is there negative marking in RRB NTPC Graduate Level CBT-1?',
+      qHi: 'क्या RRB NTPC ग्रेजुएट लेवल CBT-1 परीक्षा में नेगेटिव मार्किंग है?',
+      a: 'Yes, 1/3rd (0.33) mark is deducted for every wrong answer in CBT-1 across 100 questions (90 minutes duration).',
+      aHi: 'हाँ, CBT-1 परीक्षा में कुल 100 प्रश्न (90 मिनट समय) होंगे और प्रत्येक गलत उत्तर पर 1/3 (0.33) अंक की नेगेटिव मार्किंग लागू है।'
+    }
+  ],
+  status: 'admit_card_out',
+  createdAt: '2026-12-19',
+  updatedAt: '2026-12-19'
+};
+
 export const ALL_SECTION_UPDATES_NOV_2026: VacancyItem[] = [
+  RRB_NTPC_GRADUATE_ADMIT_CARD_2026,
   RAILWAY_GROUP_D_35600_VACANCY_2026_NEWS,
   RAJASTHAN_CET_12TH_ANSWER_KEY_2026,
   RRC_ER_ACT_APPRENTICE_2026_NEWS,
