@@ -62,6 +62,7 @@ export const Footer: React.FC<FooterProps> = ({
                 { key: 'admit_card', label: isHi ? 'एडमिट कार्ड (Admit Card)' : 'Admit Card' },
                 { key: 'result', label: isHi ? 'परीक्षा परिणाम (Results)' : 'Results' },
                 { key: 'exam_date', label: isHi ? 'परीक्षा तिथियां (Exam Date)' : 'Exam Dates' },
+                { key: 'admission', label: isHi ? 'एडमिशन (Admission)' : 'Admission' },
                 { key: 'news', label: isHi ? 'लेटेस्ट न्यूज़ (Latest News)' : 'Latest News' },
                 { key: 'scheme', label: isHi ? 'सरकारी योजनाएं (Sarkari Yojana)' : 'Sarkari Yojana' },
               ].map((sec) => (

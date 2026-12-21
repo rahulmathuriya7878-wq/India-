@@ -14,6 +14,7 @@ import {
   Image as ImageIcon,
   Bell,
   Calendar,
+  GraduationCap,
 } from 'lucide-react';
 import { useOptionalPortal } from '../context/PortalContext';
 import { LanguageMode, VacancyItem } from '../types';
@@ -85,6 +86,14 @@ export const Header: React.FC<HeaderProps> = ({
       titleHi: 'एडमिट कार्ड (Admit Card)',
       shortTitle: 'Admit Card',
       icon: Ticket,
+      type: 'category' as const,
+    },
+    {
+      key: 'admission',
+      title: 'Admission',
+      titleHi: 'एडमिशन (Admission)',
+      shortTitle: 'Admission',
+      icon: GraduationCap,
       type: 'category' as const,
     },
     {

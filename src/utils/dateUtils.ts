@@ -77,6 +77,7 @@ export const resolveJobDates = (v?: any): IntegratedJobDates => {
 
   const isScheme = v.category === 'scheme';
   const isNews = v.category === 'news';
+  const isAdmission = v.category === 'admission';
   const raw = v.importantDates;
   let notif = '';
   let applyStart = '';
@@ -98,7 +99,7 @@ export const resolveJobDates = (v?: any): IntegratedJobDates => {
       const lbl = String(item?.label || '').toLowerCase();
       const val = String(item?.value || '');
       const isInternalSchedule = lbl.includes('इंडेंट') || lbl.includes('indent') || lbl.includes('नोडल') || lbl.includes('nodal');
-      if (!notif && (key === 'notificationDate' || lbl.includes('notif') || lbl.includes('अधिसूचना') || lbl.includes('विज्ञप्ति') || lbl.includes('released') || lbl.includes('मंजूरी'))) {
+      if (!notif && (key === 'notificationDate' || lbl.includes('notif') || lbl.includes('अधिसूचना') || lbl.includes('विज्ञप्ति') || lbl.includes('released') || lbl.includes('मंजूरी') || lbl.includes('प्रवेश सूचना') || lbl.includes('सत्र अधिसूचना'))) {
         notif = val;
       } else if (!applyStart && !isInternalSchedule && (key === 'applyStartDate' || (!key && (lbl.includes('begin') || lbl.includes('start') || lbl.includes('शुरू') || lbl.includes('प्रारंभ') || lbl.includes('आवेदन'))))) {
         applyStart = val;
@@ -128,8 +129,9 @@ export const resolveJobDates = (v?: any): IntegratedJobDates => {
     };
   }
 
-  if (isNews) {
+  if (isNews || isAdmission) {
     if (!notif) notif = v.updatedAt || v.createdAt || '';
+    if (isAdmission && !applyStart) applyStart = v.createdAt || '';
     return {
       notificationDate: notif,
       applyStartDate: applyStart,

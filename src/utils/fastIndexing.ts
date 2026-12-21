@@ -13,6 +13,7 @@ export const IMPORTANT_CATEGORIES = [
   'exam_date',
   'news',
   'scheme',
+  'admission',
   'answer_key',
   'syllabus',
 ] as const;

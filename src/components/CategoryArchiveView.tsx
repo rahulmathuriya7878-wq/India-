@@ -48,6 +48,7 @@ const ALL_CATEGORY_DEFINITIONS = [
   { key: 'news', title: 'Latest News', titleHi: 'लेटेस्ट न्यूज़' },
   { key: 'scheme', title: 'Sarkari Yojana', titleHi: 'सरकारी योजनाएं' },
   { key: 'answer_key', title: 'Answer Key', titleHi: 'उत्तर कुंजी' },
+  { key: 'admission', title: 'Admission', titleHi: 'एडमिशन (Admission)' },
   { key: 'syllabus', title: 'Syllabus', titleHi: 'सिलेबस' },
 ] as const;
 
@@ -181,6 +182,23 @@ const CATEGORY_ARCHIVE_GUIDES: Record<
       'Every news brief references the official departmental press note and .gov.in/.nic.in verification link.',
     ],
   },
+  admission: {
+    headingHi: 'विश्वविद्यालय प्रवेश, एंट्रेंस परीक्षा एवं काउंसलिंग आवेदन के मुख्य नियम',
+    headingEn: 'University, Entrance & Diploma Admission Application Checklist',
+    introHi:
+      'IGNOU, CUET, JEE, NEET, पॉलिटेक्निक, ITI, B.Ed एवं राज्य विश्वविद्यालय प्रवेश प्रक्रिया में समय पर ऑनलाइन रजिस्ट्रेशन, दस्तावेज अपलोड और काउंसलिंग चॉइस लॉकिंग बेहद जरूरी होती है।',
+    introEn:
+      'Timely online registration, document verification, and counselling choice locking are essential for University, Diploma, and Entrance Admissions.',
+    pointsHi: [
+      'आवेदन करने से पूर्व संबंधित विश्वविद्यालय या NTA/बोर्ड की पात्रता (न्यूनतम अंक, विषय व आयु सीमा) तथा कोर्स शुल्क की पुष्टि अवश्य करें।',
+      'फॉर्म भरते समय अपनी 10वीं/12वीं की अंकतालिका, आधार कार्ड, जाति/EWS/निवास प्रमाण पत्र (नवीनतम वित्तीय वर्ष का) और पासपोर्ट फोटो-सिग्नेचर तैयार रखें।',
+      'प्रवेश परीक्षा या मेरिट सूची जारी होने के बाद निर्धारित तिथियों के भीतर ऑनलाइन काउंसलिंग व सीट लॉकिंग प्रक्रिया पूरी करें।',
+    ],
+    pointsEn: [
+      'Verify minimum percentage, subject eligibility, and course fee structure from the official admission brochure before applying.',
+      'Keep educational marksheets, Aadhaar, updated category/domicile certificates, and scanned photo/signature ready.',
+    ],
+  },
 };
 
 export const CategoryArchiveView: React.FC<CategoryArchiveViewProps> = ({
@@ -289,6 +307,10 @@ export const CategoryArchiveView: React.FC<CategoryArchiveViewProps> = ({
               ? (isHi
                   ? 'राज्य एवं केंद्रीय भर्ती परीक्षाओं की आधिकारिक उत्तर कुंजी (Answer Key PDF), मास्टर प्रश्न-पत्र, ऑनलाइन आपत्ति तिथियां, शुल्क एवं आधिकारिक पोर्टल लिंक्स।'
                   : 'Official Answer Keys, Master Question Papers, online objection schedules, fees, and direct portal links for State & Central Govt examinations.')
+              : categoryKey === 'admission'
+              ? (isHi
+                  ? 'सभी प्रमुख विश्वविद्यालयों (IGNOU, CUET, राज्य विश्वविद्यालय), पॉलिटेक्निक, B.Ed/D.El.Ed व राष्ट्रीय प्रवेश परीक्षाओं के ऑनलाइन एडमिशन फॉर्म, पात्रता, शुल्क व अंतिम तिथि।'
+                  : 'Latest University, Entrance Exam, Polytechnic, B.Ed & Online Admission forms with eligibility, fee structure, dates, and official apply links.')
               : (isHi
                   ? `${categoryTitleHi} से संबंधित सभी सत्यापित सूचनाएं, पात्रता विवरण, महत्वपूर्ण तिथियां एवं आधिकारिक पोर्टल लिंक्स।`
                   : `All verified notifications, eligibility summaries, important dates, and official portal links under ${categoryTitle}.`)}

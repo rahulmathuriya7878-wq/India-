@@ -105,6 +105,7 @@ export const FastUpdatesGrid: React.FC<FastUpdatesGridProps> = ({
     const latestNews = filterVacanciesByCategory(vacancies, 'news');
     const sarkariYojanas = filterVacanciesByCategory(vacancies, 'scheme');
     const answerKeys = filterVacanciesByCategory(vacancies, 'answer_key');
+    const admissions = filterVacanciesByCategory(vacancies, 'admission');
 
     return {
       row1Sections: [
@@ -117,6 +118,7 @@ export const FastUpdatesGrid: React.FC<FastUpdatesGridProps> = ({
       ],
       row3Sections: [
         { key: 'answer_key', title: 'Answer Key', titleHi: 'Answer Key', categoryType: 'answer_key' as CategoryType, items: answerKeys },
+        { key: 'admission', title: 'Admission', titleHi: 'Admission', categoryType: 'admission' as CategoryType, items: admissions },
       ],
       row4Sections: [
         { key: 'news', title: 'Latest News', titleHi: 'Latest News', categoryType: 'news' as CategoryType, items: latestNews },
@@ -442,7 +444,7 @@ export const FastUpdatesGrid: React.FC<FastUpdatesGridProps> = ({
             {row2Sections.map(renderSectionBox)}
           </div>
 
-          {/* Row 3: Answer Key (just above Latest News) */}
+          {/* Row 3: Answer Key & Admission (2-column grid) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch min-w-0">
             {row3Sections.map(renderSectionBox)}
           </div>

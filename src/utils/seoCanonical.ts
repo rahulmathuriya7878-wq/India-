@@ -142,6 +142,7 @@ export function getBreadcrumbCategoryLabel(categoryKey: string, lang: 'hi' | 'en
     result: { hi: 'परीक्षा परिणाम (Result)', en: 'Results' },
     answer_key: { hi: 'उत्तर कुंजी (Answer Key)', en: 'Answer Key' },
     scheme: { hi: 'सरकारी योजनाएं (Sarkari Yojana)', en: 'Sarkari Yojana' },
+    admission: { hi: 'एडमिशन (Admission)', en: 'Admission' },
     news: { hi: 'लेटेस्ट न्यूज़ (Latest News)', en: 'Latest News' },
     exam_date: { hi: 'परीक्षा तिथियां (Exam Dates)', en: 'Exam Dates' },
     syllabus: { hi: 'पाठ्यक्रम (Syllabus)', en: 'Syllabus' },

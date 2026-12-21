@@ -23,6 +23,7 @@ const SECTION_CATEGORIES: { key: CategoryType; label: string; labelHi: string }[
   { key: 'news', label: 'Latest News', labelHi: 'लेटेस्ट न्यूज़ (Latest News)' },
   { key: 'scheme', label: 'Sarkari Yojana', labelHi: 'सरकारी योजनाएं (Sarkari Yojana)' },
   { key: 'answer_key', label: 'Answer Key', labelHi: 'उत्तर कुंजी (Answer Key)' },
+  { key: 'admission', label: 'Admission', labelHi: 'एडमिशन (Admission)' },
   { key: 'syllabus', label: 'Syllabus', labelHi: 'पाठ्यक्रम (Syllabus)' },
 ];
 

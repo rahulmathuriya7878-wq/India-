@@ -29,6 +29,7 @@ export const CATEGORY_TITLES: Record<string, string> = {
   result: 'रिजल्ट 2026 - सरकारी भर्ती परिणाम एवं कट ऑफ मार्क्स',
   answer_key: 'उत्तर कुंजी (Answer Key) 2026 - आधिकारिक आंसर की',
   scheme: 'सरकारी योजनाएं 2026 - उत्तर प्रदेश, राजस्थान एवं केंद्र सरकारी योजनाएं',
+  admission: 'एडमिशन (Admission) 2026-27 - प्रवेश फॉर्म, एंट्रेंस परीक्षा एवं काउंसलिंग अपडेट',
   news: 'लेटेस्ट न्यूज़ 2026 - सरकारी भर्ती व परीक्षा ताज़ा समाचार',
   exam_date: 'परीक्षा तिथियां (Exam Dates) 2026 - एग्जाम कैलेंडर',
   syllabus: 'पाठ्यक्रम (Syllabus) 2026 - विस्तृत सिलेबस एवं परीक्षा पैटर्न',
@@ -82,11 +83,14 @@ export function buildVacancyMetadata(matched: VacancyItem): Metadata {
   const title = `${postTitle} - sarkarivacancynews.com`;
   const isAdmitPost = matched.category === 'admit_card' || matched.status === 'admit_card_out';
   const isResultPost = matched.category === 'result' || matched.status === 'result_declared';
+  const isAdmissionPost = matched.category === 'admission';
   const fallbackDesc = isAdmitPost
     ? `${postTitle}: एडमिट कार्ड जारी, परीक्षा तिथि, शिफ्ट समय, डाउनलोड करने की प्रक्रिया, केंद्र निर्देश एवं डायरेक्ट लिंक।`
     : isResultPost
       ? `${postTitle}: आधिकारिक मेरिट लिस्ट PDF, कैटेगरी वाइज कट-ऑफ मार्क्स, स्कोरकार्ड व अगली चयन प्रक्रिया की पूरी जानकारी।`
-      : `${postTitle}: कुल पद ${matched.totalPosts || 'विभिन्न पद'}। भर्ती की शैक्षणिक योग्यता, आयु सीमा, आवेदन शुल्क, परीक्षा तिथि एवं फॉर्म भरने की पूरी प्रक्रिया।`;
+      : isAdmissionPost
+        ? `${postTitle}: उपलब्ध पाठ्यक्रम (${matched.totalPosts || 'UG / PG / Diploma'}), शैक्षणिक पात्रता, आवेदन शुल्क, अंतिम तिथि एवं ऑनलाइन प्रवेश आवेदन प्रक्रिया।`
+        : `${postTitle}: कुल पद ${matched.totalPosts || 'विभिन्न पद'}। भर्ती की शैक्षणिक योग्यता, आयु सीमा, आवेदन शुल्क, परीक्षा तिथि एवं फॉर्म भरने की पूरी प्रक्रिया।`;
   const description = matched.briefSummaryHi || fallbackDesc;
   const canonical = `${CANONICAL_ORIGIN}/${encodeURIComponent(matched.id)}`;
   const ogImageUrl = getSocialOgImageUrl(matched);

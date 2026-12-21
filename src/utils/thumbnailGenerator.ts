@@ -55,6 +55,13 @@ const CATEGORY_THEMES: Record<string, {
     badgeText: '#000000',
     labelHi: 'सरकारी योजना (GOVT SCHEME)',
   },
+  admission: {
+    bgGradient: ['#0a192f', '#1e3a5f', '#1d4ed8'],
+    accentColor: '#60a5fa',
+    badgeBg: '#2563eb',
+    badgeText: '#ffffff',
+    labelHi: 'प्रवेश सूचना (ADMISSION OPEN)',
+  },
   news: {
     bgGradient: ['#140b2e', '#1e1b4b', '#312e81'],
     accentColor: '#a78bfa',

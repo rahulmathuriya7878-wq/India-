@@ -20,6 +20,7 @@ export type CategoryType =
   | 'answer_key'
   | 'syllabus'
   | 'scheme'
+  | 'admission'
   | 'upcoming'
   | 'ugc_net'
   | 'exam_date'

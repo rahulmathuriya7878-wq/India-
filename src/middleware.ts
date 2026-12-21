@@ -67,6 +67,8 @@ const CATEGORY_PATH_ALIASES: Record<string, string> = {
   'exam-date': 'exam_date',
   'exam-dates': 'exam_date',
   syllabus: 'syllabus',
+  admission: 'admission',
+  admissions: 'admission',
   upcoming: 'upcoming',
 };
 
@@ -95,6 +97,10 @@ const REMOVED_VACANCY_SLUGS = new Set([
 ]);
 
 const ACTIVE_VACANCY_SLUGS: readonly string[] = [
+  'vmou-kota-admission-2026-27-online-form',
+  'ignou-january-2027-admission-online-form',
+  'rajasthan-berojgari-bhatta-yojana-2026',
+  'rrb-ntpc-graduate-level-admit-card-2026',
   'indian-coast-guard-assistant-commandant-gd-recruitment-2026',
   'cm-kamal-yojana-2026',
   'rbi-grade-a-general-recruitment-2026',

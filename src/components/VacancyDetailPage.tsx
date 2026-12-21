@@ -104,6 +104,7 @@ const normalizePost = (rawVacancy: VacancyItem): any => {
   const isYojanaPost = v.category === 'scheme';
   const isNewsPostNorm = v.category === 'news';
   const isExamDatePostNorm = v.category === 'exam_date';
+  const isAdmissionPostNorm = v.category === 'admission';
   const isResultPostNorm = v.category === 'result' || v.status === 'result_declared';
   const isAnswerKeyPostNorm = v.category === 'answer_key' || v.status === 'answer_key_out';
   const resolvedDates = resolveJobDates(v);
@@ -122,15 +123,32 @@ const normalizePost = (rawVacancy: VacancyItem): any => {
           ? [{ key: 'examDate', label: 'सत्यापन / लाभ वितरण स्थिति (Benefit / Verification Status)', value: resolvedDates.examDate }]
           : [])
       ]
-    : (isResultPostNorm || (isNewsPostNorm && Array.isArray((v as any).importantDates) && (v as any).importantDates.length > 0))
+    : (isResultPostNorm || ((isNewsPostNorm || isAdmissionPostNorm) && Array.isArray((v as any).importantDates) && (v as any).importantDates.length > 0))
     ? (Array.isArray((v as any).importantDates) && (v as any).importantDates.length > 0
-        ? (v as any).importantDates
+        ? (isAdmissionPostNorm
+            ? (v as any).importantDates.filter((d: any) => String(d?.key || '').toLowerCase() !== 'admitcarddate')
+            : (v as any).importantDates)
         : [
             { key: 'notificationDate', label: 'Result Declared Date (परिणाम घोषित तिथि)', value: resolvedDates.notificationDate },
             ...(resolvedDates.examDate && !['शीघ्र', 'यथासमय घोषित'].includes(resolvedDates.examDate.trim())
               ? [{ key: 'examDate', label: 'Next Selection Stage (आगामी चयन चरण)', value: resolvedDates.examDate }]
               : [])
           ])
+    : isAdmissionPostNorm
+    ? [
+        ...(resolvedDates.notificationDate && !['शीघ्र', 'यथासमय घोषित'].includes(resolvedDates.notificationDate.trim())
+          ? [{ key: 'notificationDate', label: 'प्रवेश सूचना तिथि (Admission Notification)', value: resolvedDates.notificationDate }]
+          : []),
+        ...(resolvedDates.applyStartDate && !['शीघ्र', 'यथासमय घोषित'].includes(resolvedDates.applyStartDate.trim())
+          ? [{ key: 'applyStartDate', label: 'ऑनलाइन आवेदन प्रारंभ (Apply Start Date)', value: resolvedDates.applyStartDate }]
+          : []),
+        ...(resolvedDates.applyLastDate && !['शीघ्र', 'यथासमय घोषित'].includes(resolvedDates.applyLastDate.trim())
+          ? [{ key: 'applyLastDate', label: 'ऑनलाइन आवेदन अंतिम तिथि (Last Date)', value: resolvedDates.applyLastDate }]
+          : []),
+        ...(resolvedDates.feeLastDate && !['शीघ्र', 'यथासमय घोषित'].includes(resolvedDates.feeLastDate.trim())
+          ? [{ key: 'feeLastDate', label: 'शुल्क भुगतान अंतिम तिथि (Fee Last Date)', value: resolvedDates.feeLastDate }]
+          : []),
+      ]
     : isAnswerKeyPostNorm
     ? [
         { key: 'notificationDate', label: 'Answer Key Released (आंसर की जारी तिथि)', value: resolvedDates.notificationDate },
@@ -177,7 +195,7 @@ const normalizePost = (rawVacancy: VacancyItem): any => {
 
   const preserveExactDates =
     isResultPostNorm ||
-    (isNewsPostNorm && Array.isArray((v as any).importantDates) && (v as any).importantDates.length > 0);
+    ((isNewsPostNorm || isAdmissionPostNorm) && Array.isArray((v as any).importantDates) && (v as any).importantDates.length > 0);
 
   // If user already had custom rows, preserve any extra rows
   if (!preserveExactDates && Array.isArray((v as any).importantDates)) {
@@ -258,6 +276,8 @@ const normalizePost = (rawVacancy: VacancyItem): any => {
           headline: `${v.shortTitleHi || v.titleHi || v.title} के संबंध में नई सूचना जारी`,
           details: isYojanaPost
             ? `${v.departmentHi || v.organization || 'संबंधित विभाग'} द्वारा योजना के ऑनलाइन आवेदन, पात्रता व लाभ वितरण संबंधी दिशानिर्देश अपडेट किए गए हैं।`
+            : isAdmissionPostNorm
+            ? `${v.departmentHi || v.organization || 'संबंधित विश्वविद्यालय/संस्थान'} द्वारा प्रवेश सत्र के ऑनलाइन आवेदन, पाठ्यक्रम व पात्रता संबंधी दिशानिर्देश जारी किए गए हैं।`
             : `${v.organization || 'विभाग'} द्वारा आधिकारिक पोर्टल पर भर्ती संबंधी आवश्यक दिशा-निर्देश व परीक्षा कैलेंडर की जानकारी अपडेट कर दी गई है।`,
           isHighlighted: true
         },
@@ -265,9 +285,11 @@ const normalizePost = (rawVacancy: VacancyItem): any => {
           id: 'news-2',
           date: 'नवंबर 2026',
           badge: 'महत्वपूर्ण सूचना',
-          headline: isYojanaPost ? 'आवेदन व पात्रता नियम' : 'ऑनलाइन आवेदन व पात्रता नियम',
+          headline: isYojanaPost ? 'आवेदन व पात्रता नियम' : isAdmissionPostNorm ? 'प्रवेश आवेदन व पात्रता नियम' : 'ऑनलाइन आवेदन व पात्रता नियम',
           details: isYojanaPost
             ? 'लाभार्थी आवेदन करने से पूर्व अपना जन आधार कार्ड, आधार से लिंक बैंक खाता तथा आय/निवास प्रमाण पत्र अवश्य अपडेट करवा लें।'
+            : isAdmissionPostNorm
+            ? 'इच्छुक विद्यार्थी आवेदन करने से पूर्व अपनी शैक्षणिक योग्यता, आवश्यक अंकतालिकाएं, फोटो-हस्ताक्षर एवं विश्वविद्यालय पोर्टल निर्देशों की जांच अवश्य कर लें।'
             : 'इच्छुक अभ्यर्थी आवेदन करने से पूर्व अपनी शैक्षणिक योग्यता, आयु सीमा एवं आवश्यक प्रमाणपत्र (जाति/मूल निवास/EWS) की जांच अवश्य कर लें।',
           isHighlighted: false
         }
@@ -586,6 +608,22 @@ const getHowToApplySteps = (v: Partial<VacancyItem>, isHi = true): string[] => {
         ];
   }
 
+  if (v.category === 'admission') {
+    return isHi
+      ? [
+          `चरण 1: सबसे पहले संबंधित विश्वविद्यालय / संस्थान के आधिकारिक प्रवेश पोर्टल (${portalHost}) पर जाएं।`,
+          'चरण 2: होमपेज पर "Online Admission / New Registration" विकल्प चुनकर अपनी लॉगिन आईडी तैयार करें।',
+          'चरण 3: अपनी व्यक्तिगत जानकारी, पाठ्यक्रम (Course), अध्ययन केंद्र एवं शैक्षणिक योग्यता का विवरण सही-सही भरें।',
+          'चरण 4: निर्धारित आकार में पासपोर्ट फोटो, हस्ताक्षर एवं अंकतालिकाएं अपलोड करें, शुल्क भुगतान करें और प्रिंटआउट सुरक्षित रखें।'
+        ]
+      : [
+          `Step 1: Visit the official university / institute admission portal (${portalHost}).`,
+          'Step 2: Click on "Online Admission / New Registration" and create your applicant profile.',
+          'Step 3: Select your course, study centre, and fill in personal and academic qualification details accurately.',
+          'Step 4: Upload scanned photo, signature and marksheets, pay the fee online, and save the confirmation printout.'
+        ];
+  }
+
   const isOffline = ((v.postNameHi || '') + (v.titleHi || '') + (v.descriptionHi || '')).includes('ऑफलाइन') || 
                     (v.selectionProcessHi || []).some(s => s.includes('ऑफलाइन')) ||
                     (v.id && v.id.includes('air-force'));
@@ -849,12 +887,15 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
     const metaDesc = document.querySelector('meta[name="description"]');
     const originalDesc = metaDesc?.getAttribute('content') || '';
     const isSchemePost = editablePost.category === 'scheme';
+    const isAdmissionMeta = editablePost.category === 'admission';
     const isAdmitPostMeta = editablePost.category === 'admit_card' || editablePost.status === 'admit_card_out';
     const isResultPostMeta = editablePost.category === 'result' || editablePost.status === 'result_declared';
     const isAnswerKeyMeta = editablePost.category === 'answer_key' || editablePost.status === 'answer_key_out';
     const isExamDateMeta = editablePost.category === 'exam_date';
     const newDesc = isSchemePost
       ? `${postTitle}: मुख्य लाभ (${editablePost.yojanaOverview?.maxAnnualAssistance || editablePost.salaryHi || editablePost.salary || 'सरकारी सहायता'}), पात्रता शर्तें, आवश्यक दस्तावेज, अंतिम तिथि एवं ऑनलाइन आवेदन प्रक्रिया।`
+      : isAdmissionMeta
+      ? `${postTitle}: उपलब्ध पाठ्यक्रम (${editablePost.totalPosts || 'UG / PG / Diploma'}), शैक्षणिक पात्रता, प्रवेश शुल्क, अंतिम तिथि एवं ऑनलाइन आवेदन प्रक्रिया।`
       : isAdmitPostMeta
       ? `${postTitle}: एडमिट कार्ड जारी, परीक्षा तिथि, शिफ्ट समय, ${isRajasthanRelatedPost(editablePost) ? 'SSO ID से' : 'आधिकारिक पोर्टल से'} डाउनलोड करने की विधि, केंद्र निर्देश एवं डायरेक्ट लिंक।`
       : isResultPostMeta
@@ -969,6 +1010,7 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
   }, [editablePost, isHi]);
 
   const isYojana = editablePost.category === 'scheme';
+  const isAdmissionPost = editablePost.category === 'admission';
   const isFlexCategory = editablePost.category === 'news' || editablePost.category === 'scheme';
   const isAdmitCardPost = editablePost.category === 'admit_card' || editablePost.status === 'admit_card_out';
   const isResultPost = editablePost.category === 'result' || editablePost.status === 'result_declared';
@@ -1019,6 +1061,21 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
       ]
     : isAdmitCardPost
     ? ADMIT_CARD_SECTION_ORDER
+    : isAdmissionPost
+    ? [
+        'overview',
+        'latest_news',
+        'dates',
+        'application_fee',
+        'post_breakdown',
+        'qualification',
+        'selection_process',
+        'documents',
+        'how_to_apply',
+        'official_notification',
+        'important_links',
+        'faqs'
+      ]
     : [
         'overview',
         'latest_news',
@@ -1258,6 +1315,10 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                       ? (isHi
                           ? 'आधिकारिक परीक्षा तिथि, शिफ्ट शेड्यूल, एडमिट कार्ड जारी होने की संभावित तिथि एवं परीक्षा पैटर्न'
                           : 'Official Exam Date, Shift Schedule, Admit Card Release Date & Exam Pattern')
+                      : isAdmissionPost
+                      ? (isHi
+                          ? 'प्रवेश पाठ्यक्रम, पात्रता शर्तें, शुल्क विवरण, आवश्यक दस्तावेज एवं ऑनलाइन एडमिशन प्रक्रिया'
+                          : 'Available Courses, Eligibility Criteria, Fee Structure & Online Admission Guide')
                       : (isHi ? 'विस्तृत विज्ञापन, शैक्षणिक योग्यता, आयु सीमा एवं चयन प्रक्रिया' : 'Detailed Notification, Eligibility & Application Guide')}
                   </p>
 
@@ -1351,7 +1412,9 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                         className="text-xs uppercase font-bold !text-[#34d399] block tracking-wider"
                         style={{ color: '#34d399' }}
                       >
-                        {isHi ? 'कुल पद / सीटें' : 'Total Posts'}
+                        {isAdmissionPost
+                          ? (isHi ? 'प्रवेश पाठ्यक्रम / कोर्स (Courses)' : 'Courses / Programmes')
+                          : (isHi ? 'कुल पद / सीटें' : 'Total Posts')}
                       </span>
                       <span 
                         className="text-2xl sm:text-3xl font-black !text-[#facc15] block mt-0.5 tracking-wide drop-shadow-xs"
@@ -1512,7 +1575,43 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                         </div>
                       ))}
                     </div>
-                  ) : !isFlexCategory && (() => {
+                  ) : isAdmissionPost ? (() => {
+                    const admissionHeroItems = [
+                      { label: 'प्रवेश सूचना', value: notificationDateDisplay, isImportant: false },
+                      { label: 'आवेदन शुरू', value: applyStartDateDisplay, isImportant: false },
+                      { label: 'अंतिम तिथि', value: applyLastDateDisplay, isImportant: true },
+                      { label: 'आवेदन माध्यम', value: 'ऑनलाइन पोर्टल', isImportant: false }
+                    ].filter((d) => {
+                      const val = String(d.value || '').trim();
+                      return Boolean(val) && val !== 'शीघ्र' && val !== 'यथासमय घोषित' && val !== 'परीक्षा से 7 दिन पूर्व';
+                    });
+
+                    if (admissionHeroItems.length === 0) return null;
+
+                    return (
+                      <div className={`grid grid-cols-2 ${admissionHeroItems.length >= 4 ? 'sm:grid-cols-4' : admissionHeroItems.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-2.5 mt-3.5 pt-3.5 border-t border-[#10b981]/50 text-xs`}>
+                        {admissionHeroItems.map((d, idx) => (
+                          <div
+                            key={idx}
+                            className={`rounded-xl p-2.5 text-center border transition-all ${d.isImportant ? 'bg-[#3b1200] border-[#f59e0b] ring-1 ring-amber-400/40 shadow-sm' : 'bg-[#02261e] border-[#10b981]/50'}`}
+                          >
+                            <span
+                              className="text-[11px] uppercase font-bold block"
+                              style={{ color: d.isImportant ? '#fde047' : '#a7f3d0' }}
+                            >
+                              {d.label}
+                            </span>
+                            <span
+                              className="font-extrabold text-xs sm:text-sm mt-0.5 block break-words"
+                              style={{ color: d.isImportant ? '#fde047' : '#ffffff' }}
+                            >
+                              {d.value}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  })() : !isFlexCategory && (() => {
                     const rawDates = [
                       { label: 'नोटिफिकेशन तिथि', value: notificationDateDisplay, isImportant: false },
                       { label: 'आवेदन शुरू', value: applyStartDateDisplay, isImportant: false },
@@ -1580,6 +1679,8 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                         ? (isHi ? 'रिजल्ट व मेरिट लिस्ट का ताज़ा अपडेट सीधे WhatsApp पर पाएं:' : 'Get instant Result updates on WhatsApp:')
                         : isExamDatePost
                         ? (isHi ? 'परीक्षा तिथि व एडमिट कार्ड का ताज़ा अपडेट सीधे WhatsApp पर पाएं:' : 'Get instant Exam Date updates on WhatsApp:')
+                        : isAdmissionPost
+                        ? (isHi ? 'एडमिशन व प्रवेश आवेदन का ताज़ा अपडेट सीधे WhatsApp पर पाएं:' : 'Get instant Admission updates on WhatsApp:')
                         : (isHi ? 'भर्ती का ताज़ा अपडेट सीधे WhatsApp पर पाएं:' : 'Get instant recruitment updates on WhatsApp:')}
                     </span>
                   </div>
@@ -1632,6 +1733,8 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                           ? (editablePost.briefSummaryHi || `${editablePost.departmentHi || editablePost.organization} द्वारा ${shortJobName} (${editablePost.totalPosts || 'विभिन्न पद'}) का आधिकारिक परिणाम जारी कर दिया गया है।`)
                           : isExamDatePost
                           ? (editablePost.briefSummaryHi || `${editablePost.departmentHi || editablePost.organization} द्वारा ${shortJobName} की आधिकारिक परीक्षा तिथि व एग्जाम शेड्यूल जारी कर दिया गया है।`)
+                          : isAdmissionPost
+                          ? (editablePost.briefSummaryHi || `${editablePost.departmentHi || editablePost.organization} द्वारा ${shortJobName} के अंतर्गत ऑनलाइन प्रवेश आवेदन आमंत्रित किए गए हैं।`)
                           : (editablePost.briefSummaryHi || `${editablePost.organization} द्वारा आधिकारिक नोटिफिकेशन जारी कर दिया गया है। इसके अंतर्गत कुल ${editablePost.totalPosts || 'विभिन्न'} पदों पर भर्ती हेतु योग्य अभ्यर्थियों से ऑनलाइन आवेदन आमंत्रित किए गए हैं।`)
                       }
                     />
@@ -1691,6 +1794,18 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                       ? (isHi
                           ? `${editablePost.descriptionHi || `${editablePost.departmentHi || editablePost.organization} द्वारा ${shortJobName} का आयोजन ${examDateDisplay} को किया जाएगा।`} एडमिट कार्ड जारी होने की संभावित तिथि (${admitCardDateDisplay}), परीक्षा पैटर्न, शिफ्ट टाइमिंग, जांचने की प्रक्रिया एवं आधिकारिक लिंक्स नीचे दिए गए हैं।`
                           : `${editablePost.description || `${editablePost.organization} will conduct ${shortJobName} on ${examDateDisplay}.`} Check admit card release timeline (${admitCardDateDisplay}), exam pattern, shift timings, and official links below.`)
+                      : isAdmissionPost
+                      ? (() => {
+                          const hasStart = Boolean(applyStartDateDisplay) && !['शीघ्र', 'यथासमय घोषित'].includes(applyStartDateDisplay.trim());
+                          const hasLast = Boolean(applyLastDateDisplay) && !['शीघ्र', 'यथासमय घोषित'].includes(applyLastDateDisplay.trim());
+                          const portalHost = editablePost.officialLinks?.officialWebsiteUrl?.replace(/^https?:\/\//, '').replace(/\/.*$/, '') || 'आधिकारिक पोर्टल';
+                          if (isHi) {
+                            const startPart = hasStart ? `ऑनलाइन प्रवेश आवेदन ${applyStartDateDisplay} से प्रारंभ हो चुके हैं` : 'ऑनलाइन प्रवेश आवेदन प्रक्रिया सक्रिय है';
+                            const lastPart = hasLast ? ` और इच्छुक विद्यार्थी ${applyLastDateDisplay} तक आधिकारिक पोर्टल (${portalHost}) पर आवेदन कर सकते हैं।` : ` और इच्छुक विद्यार्थी आधिकारिक पोर्टल (${portalHost}) पर ऑनलाइन आवेदन कर सकते हैं।`;
+                            return `${startPart}${lastPart} प्रवेश से संबंधित उपलब्ध पाठ्यक्रम, शैक्षणिक पात्रता, आवेदन शुल्क, आवश्यक दस्तावेज, ऑनलाइन फॉर्म भरने की प्रक्रिया एवं महत्वपूर्ण लिंक्स की पूरी जानकारी नीचे दी गई है।`;
+                          }
+                          return `Online admission applications are open via ${portalHost}${hasLast ? ` until ${applyLastDateDisplay}` : ''}. Check offered programmes, eligibility criteria, admission fees, required documents, and direct apply links below.`;
+                        })()
                       : (isHi 
                           ? `इस भर्ती के लिए आधिकारिक अधिसूचना ${notificationDateDisplay} को जारी की गई थी और ऑनलाइन आवेदन ${applyStartDateDisplay} से प्रारंभ हो चुके हैं। इच्छुक व पात्र अभ्यर्थी निर्धारित अंतिम तिथि ${applyLastDateDisplay} तक आधिकारिक पोर्टल पर जाकर ऑनलाइन आवेदन कर सकते हैं। भर्ती के एडमिट कार्ड ${admitCardDateDisplay} को जारी होंगे तथा परीक्षा ${examDateDisplay} को आयोजित की जाएगी। भर्ती से संबंधित विस्तृत विवरण जैसे शैक्षणिक योग्यता, आयु सीमा, आवेदन शुल्क, चयन प्रक्रिया और महत्वपूर्ण तिथियां नीचे दी गई हैं।`
                           : `Official notification was released on ${notificationDateDisplay} and online applications began on ${applyStartDateDisplay}. The last date to submit the application form is ${applyLastDateDisplay}. Admit cards will be released on ${admitCardDateDisplay} and examination will be conducted on ${examDateDisplay}. Check the detailed overview, eligibility criteria, application fee, and direct links below.`)}
@@ -2057,12 +2172,30 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                         { label: 'निर्धारित योग्यता (Eligibility)', val: editablePost.qualificationDetailsHi || editablePost.qualificationDetails, isEdit: true, keyName: 'qualificationDetailsHi', show: Boolean(editablePost.qualificationDetailsHi || editablePost.qualificationDetails) }
                       ].filter(r => r.show !== false);
 
+                      const admissionOverviewRows = [
+                        { label: 'विश्वविद्यालय / संस्थान', val: editablePost.departmentHi || editablePost.department || editablePost.organization, isEdit: true, keyName: 'departmentHi', show: true },
+                        { label: 'प्रवेश सत्र / शीर्षक', val: editablePost.shortTitleHi || editablePost.shortTitle || shortJobName, isEdit: true, keyName: 'shortTitleHi', show: true },
+                        { label: 'संदर्भ / अधिसूचना संख्या', val: editablePost.advtNo || '', isEdit: true, keyName: 'advtNo', show: !isPlaceholder(editablePost.advtNo, ['विज्ञप्ति अनुसार', 'official notice 2026']) },
+                        { label: 'उपलब्ध पाठ्यक्रम / कोर्स', val: editablePost.totalPosts || 'UG / PG / Diploma', isEdit: true, keyName: 'totalPosts', show: true },
+                        { label: 'प्रवेश सूचना तिथि', val: resolvedDates.notificationDate, isDate: true, dateKey: 'notificationDate', show: !isPlaceholder(resolvedDates.notificationDate, ['शीघ्र', 'यथासमय घोषित']) },
+                        { label: 'ऑनलाइन आवेदन प्रारंभ', val: resolvedDates.applyStartDate, isDate: true, dateKey: 'applyStartDate', show: !isPlaceholder(resolvedDates.applyStartDate, ['शीघ्र', 'यथासमय घोषित']) },
+                        { label: 'ऑनलाइन आवेदन अंतिम तिथि', val: resolvedDates.applyLastDate, isDate: true, dateKey: 'applyLastDate', show: !isPlaceholder(resolvedDates.applyLastDate, ['शीघ्र', 'यथासमय घोषित']) },
+                        { label: 'फीस भुगतान अंतिम तिथि', val: resolvedDates.feeLastDate, isDate: true, dateKey: 'feeLastDate', show: !isPlaceholder(resolvedDates.feeLastDate, ['शीघ्र', 'यथासमय घोषित']) },
+                        { label: 'आवेदन का माध्यम', val: editablePost.applicationMode || 'ऑनलाइन (Online Portal)', isEdit: true, keyName: 'applicationMode', show: true },
+                        { label: 'प्रवेश क्षेत्र / केंद्र', val: editablePost.jobLocation, isEdit: true, keyName: 'jobLocation', show: Boolean(editablePost.jobLocation && editablePost.jobLocation.trim()) },
+                        { label: 'शैक्षणिक पात्रता / योग्यता', val: editablePost.qualificationDetailsHi || editablePost.qualificationDetails || '', isEdit: true, keyName: 'qualificationDetailsHi', show: Boolean(editablePost.qualificationDetailsHi || editablePost.qualificationDetails) },
+                        { label: 'पंजीकरण एवं पाठ्यक्रम शुल्क', val: editablePost.salaryHi || editablePost.salary || '', isEdit: true, keyName: 'salaryHi', show: Boolean(editablePost.salaryHi || editablePost.salary) },
+                        { label: 'आयु सीमा नियम', val: editablePost.ageLimit?.relaxationNotesHi || '', isEdit: false, show: Boolean(editablePost.ageLimit?.relaxationNotesHi) }
+                      ].filter(r => r.show !== false);
+
                       const activeDefaultOverviewRows = isAdmitCardPost
                         ? admitCardOverviewRows
                         : isAnswerKeyPost
                         ? answerKeyOverviewRows
                         : isExamDatePost
                         ? examDateOverviewRows
+                        : isAdmissionPost
+                        ? admissionOverviewRows
                         : defaultOverviewRows;
                       const hasSavedAdmitOverview =
                         Array.isArray(editablePost.overviewRows) &&
@@ -2079,6 +2212,8 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                         ? `${answerKeyBaseTitle} — संक्षिप्त विवरण (Answer Key Overview)`
                         : isExamDatePost
                         ? `${shortJobName} — परीक्षा तिथि एवं शेड्यूल विवरण`
+                        : isAdmissionPost
+                        ? `${shortJobName} — प्रवेश विवरण (Admission Overview)`
                         : `${shortJobName} का संक्षिप्त विवरण`;
 
                       return (
@@ -2736,11 +2871,17 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                                 : !['admitcarddate'].includes(k))
                             );
                           })
+                        : isAdmissionPost
+                        ? rawDatesList.filter((d: any) => {
+                            const val = String(d?.value || '').trim();
+                            const k = String(d?.key || '').toLowerCase();
+                            return Boolean(val) && val !== 'शीघ्र' && val !== 'यथासमय घोषित' && k !== 'admitcarddate';
+                          })
                         : isFlexCategory
                         ? rawDatesList.filter((d: any) => d.value && d.value.trim() !== '' && d.value !== 'शीघ्र' && d.value !== 'यथासमय घोषित')
                         : rawDatesList;
 
-                      if ((isFlexCategory || isResultPost || isAnswerKeyPost || isExamDatePost) && datesList.length === 0) return null;
+                      if ((isFlexCategory || isResultPost || isAnswerKeyPost || isExamDatePost || isAdmissionPost) && datesList.length === 0) return null;
 
                       return (
                         <div key="dates" className="space-y-2">
@@ -2759,6 +2900,8 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                                 ? `${answerKeyBaseTitle} — महत्वपूर्ण तिथियां एवं आपत्ति शेड्यूल`
                                 : isExamDatePost
                                 ? `${shortJobName} — परीक्षा एवं एडमिट कार्ड तिथियां (Exam Schedule)`
+                                : isAdmissionPost
+                                ? `${shortJobName} — प्रवेश महत्वपूर्ण तिथियां (Admission Dates)`
                                 : `${shortJobName} Important Dates`}
                             </h2>
                           </div>
@@ -2967,7 +3110,7 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                     }
 
                     case 'age_limit': {
-                      if (isSectionDeleted('age_limit') || isFlexCategory || isAdmitOrResult || isAnswerKeyPost) return null;
+                      if (isSectionDeleted('age_limit') || isFlexCategory || isAdmitOrResult || isAnswerKeyPost || isAdmissionPost) return null;
 
                       const minAgeVal = editablePost.ageLimit?.min || 18;
                       const maxAgeVal = editablePost.ageLimit?.max || 40;
@@ -3090,6 +3233,8 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                                 ? `${shortJobName} रिजल्ट के बाद आगे की चयन प्रक्रिया`
                                 : isAnswerKeyPost
                                 ? `${answerKeyBaseTitle} — आपत्ति निस्तारण एवं फाइनल आंसर की प्रक्रिया`
+                                : isAdmissionPost
+                                ? `${shortJobName} प्रवेश एवं सत्यापन प्रक्रिया (Admission Process)`
                                 : 'चयन प्रक्रिया और मेरिट की गणना'}
                             </h2>
                           </div>
@@ -3100,6 +3245,8 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                               ? 'इस परीक्षा परिणाम में सफल घोषित अभ्यर्थियों की आगामी चयन प्रक्रिया इस प्रकार रहेगी:'
                               : isAnswerKeyPost
                               ? 'आंसर की जारी होने के बाद ऑनलाइन आपत्ति, विशेषज्ञ समिति समीक्षा और अंतिम परिणाम की प्रक्रिया निम्नानुसार रहेगी:'
+                              : isAdmissionPost
+                              ? 'इस प्रवेश सत्र में ऑनलाइन आवेदन एवं सत्यापन की प्रक्रिया निम्नलिखित चरणों के अनुसार पूरी की जाती है:'
                               : 'इस भर्ती में चयन प्रक्रिया निम्नलिखित चरणों के आधार पर की जाएगी:'}
                           </p>
                           <ol className="list-decimal pl-5 space-y-1.5 text-slate-700" style={{ fontSize: '12pt' }}>
@@ -3361,6 +3508,8 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                                       ? `${answerKeyBaseTitle} — आपत्ति विंडो (Objection Dates)`
                                       : isExamDatePost
                                       ? `${shortJobName} परीक्षा तिथि (Exam Date Schedule)`
+                                      : isAdmissionPost
+                                      ? `${shortJobName} प्रवेश आवेदन प्रारंभ (Admission Apply Start)`
                                       : `Start ${shortJobName} form (आवेदन प्रारंभ)`}
                                   </td>
                                   <td className="p-2.5 sm:p-3 font-semibold text-slate-800 w-1/2 bg-white">
@@ -3619,6 +3768,8 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                       ? 'Exam Date'
                       : normalizedPrimary === 'news'
                       ? 'Latest News'
+                      : normalizedPrimary === 'admission'
+                      ? 'Admission'
                       : normalizedPrimary === 'syllabus'
                       ? 'Syllabus'
                       : 'Latest Job';

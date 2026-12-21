@@ -3910,7 +3910,269 @@ export const RAJASTHAN_BEROJGARI_BHATTA_YOJANA_2026: VacancyItem = {
   updatedAt: '2026-12-20'
 };
 
+export const IGNOU_JANUARY_2027_ADMISSION_VACANCY: VacancyItem = {
+  id: 'ignou-january-2027-admission-online-form',
+  title: 'IGNOU January 2027 Admission & Re-Registration Online Form: UG, PG, Diploma & Certificate Courses Apply',
+  titleHi: 'IGNOU January 2027 Admission ऑनलाइन फॉर्म शुरू: UG, PG, डिप्लोमा व सर्टिफिकेट कोर्स के लिए आवेदन व Re-Registration (अंतिम तिथि 31 जनवरी 2027)',
+  shortTitle: 'IGNOU January 2027 Admission Online Form',
+  shortTitleHi: 'IGNOU जनवरी 2027 एडमिशन व Re-Registration फॉर्म',
+  organization: 'Central Govt',
+  department: 'Indira Gandhi National Open University (IGNOU), New Delhi',
+  departmentHi: 'इंदिरा गांधी राष्ट्रीय मुक्त विश्वविद्यालय (IGNOU), नई दिल्ली',
+  advtNo: 'IGNOU-Admission/January-2027-Session',
+  category: 'admission',
+  tags: [
+    'admission',
+    'ignou admission january 2027',
+    'ignou re registration january 2027',
+    'ignouadmission.samarth.edu.in',
+    'ignou online form 2027'
+  ],
+  isTrending: true,
+  isHighDemand: true,
+  isHot: true,
+  isNew: true,
+  clicksCount: 24900,
+  savesCount: 5120,
+  totalPosts: 'UG / PG / Diploma / Certificate (ODL & Online)',
+  postName: 'IGNOU January 2027 Fresh Admission & Re-Registration',
+  postNameHi: 'IGNOU जनवरी 2027 सत्र फ्रेश एडमिशन एवं री-रजिस्ट्रेशन (BA, B.Com, B.Sc, MA, M.Com, MBA, Diploma)',
+  qualification: ['10th', '12th', 'Graduate'],
+  qualificationDetails: '10+2 pass for Certificate/Diploma/UG courses; Bachelor Degree from a recognized university for PG/PG Diploma programmes.',
+  qualificationDetailsHi: 'सर्टिफिकेट/डिप्लोमा व स्नातक (BA, B.Com, B.Sc, BCA) कोर्स के लिए 12वीं पास; स्नातकोत्तर (MA, M.Com, M.Sc, MBA, MCA) कोर्स के लिए मान्यता प्राप्त विश्वविद्यालय से स्नातक डिग्री आवश्यक।',
+  briefSummary: 'Indira Gandhi National Open University (IGNOU) is accepting online applications for January 2027 Fresh Admission (ODL & Online modes) and Re-Registration till 31 January 2027 at ignouadmission.samarth.edu.in and ignou.samarth.edu.in.',
+  briefSummaryHi: 'इंदिरा गांधी राष्ट्रीय मुक्त विश्वविद्यालय (IGNOU) द्वारा जनवरी 2027 शैक्षणिक सत्र के लिए फ्रेश एडमिशन (Fresh Admission - ODL व Online कोर्स) और Re-Registration के ऑनलाइन आवेदन आमंत्रित किए जा रहे हैं। 12वीं पास व स्नातक अभ्यर्थी BA, B.Com, B.Sc, MA, M.Com, MBA, MCA, डिप्लोमा एवं सर्टिफिकेट पाठ्यक्रमों में 31 जनवरी 2027 तक आधिकारिक Samarth पोर्टल (ignouadmission.samarth.edu.in) के माध्यम से ऑनलाइन प्रवेश फॉर्म भर सकते हैं।',
+  description: 'Complete details of IGNOU January 2027 Fresh Admission and Re-Registration: official Samarth portals, last date (31 Jan 2027), DEB ID requirement, eligibility, fee structure, required documents, and online apply guide.',
+  descriptionHi: 'इंदिरा गांधी राष्ट्रीय मुक्त विश्वविद्यालय (IGNOU) जनवरी 2027 सत्र प्रवेश सूचना:\n\n• उपलब्ध पाठ्यक्रम: स्नातक (BA, B.Com, B.Sc, BCA, BBA), स्नातकोत्तर (MA, M.Com, M.Sc, MBA, MCA), PG डिप्लोमा, डिप्लोमा व सर्टिफिकेट कोर्स (ODL एवं Online दोनों माध्यम)।\n• री-रजिस्ट्रेशन (Re-Registration) अंतिम तिथि: 31 जनवरी 2027 (अन्य तिथियां आधिकारिक पोर्टल अनुसार)।\n• अनिवार्य ABC / DEB ID: UGC नियमों के तहत फ्रेश एडमिशन से पहले ABC ID व DEB ID बनाना आवश्यक है।\n• SC/ST शुल्क छूट: पात्र SC/ST छात्रों को चुनिंदा सामान्य UG/PG कार्यक्रमों में नियमानुसार शुल्क छूट का लाभ।',
+  jobLocation: 'All India (Regional & Study Centres)',
+  salary: 'Course Fee as per IGNOU Prospectus (Registration Fee ₹300 + Programme Fee)',
+  salaryHi: 'पंजीकरण शुल्क ₹300/- + चुने गए कोर्स की निर्धारित वार्षिक/सेमेस्टर फीस (IGNOU प्रोस्पेक्टस अनुसार)',
+  applicationMode: 'Online (IGNOU Samarth Portal — ignouadmission.samarth.edu.in)',
+  ageLimit: {
+    min: 17,
+    max: 99,
+    asOnDate: '2027-01-31',
+    relaxationNotes: 'No upper age limit for IGNOU ODL & Online Admission programmes.',
+    relaxationNotesHi: 'IGNOU के सभी मुक्त व दूरस्थ शिक्षा पाठ्यक्रमों में प्रवेश हेतु कोई अधिकतम आयु सीमा नहीं है।'
+  },
+  applicationFee: [
+    { category: 'पंजीकरण शुल्क (Registration Fee — Fresh Admission)', amount: '₹300/- (Non-refundable) + चयनित कोर्स फीस' },
+    { category: 'भुगतान माध्यम (Payment Mode)', amount: 'ऑनलाइन (Debit Card / Credit Card / Net Banking / UPI)' }
+  ],
+  importantDates: [
+    { key: 'notificationDate', label: 'प्रवेश सत्र अधिसूचना (Session Notification)', value: 'दिसंबर 2026 (January 2027 Session)' },
+    { key: 'applyStartDate', label: 'ऑनलाइन आवेदन प्रारंभ (Apply Start Date)', value: 'दिसंबर 2026 (सक्रिय)' },
+    { key: 'applyLastDate', label: 'Re-Registration / आवेदन अंतिम तिथि (Last Date)', value: '31-01-2027' },
+    { key: 'feeLastDate', label: 'ऑनलाइन फीस जमा की अंतिम तिथि (Fee Last Date)', value: '31-01-2027' }
+  ],
+  latestNews: [
+    {
+      id: 'ignou-jan-2027-admission-open',
+      date: '2026-12-20',
+      badge: 'ADMISSION OPEN',
+      headline: 'IGNOU जनवरी 2027 फ्रेश एडमिशन एवं Re-Registration आवेदन सक्रिय — अंतिम तिथि 31 जनवरी 2027',
+      details: 'इच्छुक छात्र ignouadmission.samarth.edu.in (Fresh Admission) एवं ignou.samarth.edu.in (Re-Registration) पर अपनी DEB ID/ABC ID से ऑनलाइन आवेदन कर सकते हैं।',
+      linkUrl: 'https://ignouadmission.samarth.edu.in/',
+      linkText: 'IGNOU Admission पोर्टल खोलें',
+      isHighlighted: true
+    }
+  ],
+  selectionProcess: [
+    'Generate Mandatory ABC ID (Academic Bank of Credits) & UGC DEB ID',
+    'New Registration & Course Selection on ignouadmission.samarth.edu.in',
+    'Upload Scanned Photograph, Signature & Educational Marksheets',
+    'Online Fee Payment & Regional Centre Document Verification / Admission Confirmation'
+  ],
+  selectionProcessHi: [
+    'UGC नियम अनुसार अपनी ABC ID (DigiLocker) एवं DEB ID जनरेट करना',
+    'ignouadmission.samarth.edu.in पर नया रजिस्ट्रेशन कर कोर्स, रीजनल सेंटर व स्टडी सेंटर चुनना',
+    'पासपोर्ट फोटो, हस्ताक्षर, 10वीं/12वीं/स्नातक अंकतालिका व श्रेणी प्रमाणपत्र अपलोड करना',
+    'ऑनलाइन फीस भुगतान के बाद रीजनल सेंटर से सत्यापन उपरांत एनरोलमेंट नंबर जारी होना'
+  ],
+  requiredDocumentsHi: [
+    'पासपोर्ट साइज स्कैन फोटो (100 KB से कम) एवं हस्ताक्षर (100 KB से कम)',
+    '10वीं, 12वीं एवं स्नातक (PG कोर्स हेतु) की मूल अंकतालिका व प्रमाणपत्र',
+    'ABC ID एवं DEB ID (DigiLocker / DEB पोर्टल द्वारा)',
+    'जाति प्रमाण पत्र (SC / ST / OBC श्रेणी शुल्क छूट / आरक्षण हेतु)',
+    'पहचान पत्र (आधार कार्ड) एवं सक्रिय ईमेल आईडी व मोबाइल नंबर'
+  ],
+  howToApplyHi: [
+    'चरण 1: सबसे पहले IGNOU के आधिकारिक Samarth प्रवेश पोर्टल (ignouadmission.samarth.edu.in) पर जाएं (पुराने छात्र Re-Registration के लिए ignou.samarth.edu.in खोलें)।',
+    'चरण 2: "Click Here for New Registration" पर क्लिक करके अपना Username, ईमेल, मोबाइल नंबर व पासवर्ड बनाएं।',
+    'चरण 3: लॉगिन करने के बाद अपनी DEB ID सत्यापित करें और व्यक्तिगत, शैक्षणिक योग्यता तथा पसंदीदा UG/PG/डिप्लोमा कोर्स चुनें।',
+    'चरण 4: निर्धारित फॉर्मेट में फोटो, हस्ताक्षर और अंकतालिका अपलोड करें तथा पूर्वावलोकन (Preview) जांचें।',
+    'चरण 5: ऑनलाइन फीस भुगतान पूरा करें और कन्फर्मेशन प्रिंटआउट सुरक्षित रख लें।'
+  ],
+  directLinks: [
+    { label: 'Apply Online — IGNOU Fresh Admission (ODL Samarth Portal)', actionText: 'Click Here (Fresh Apply)', url: 'https://ignouadmission.samarth.edu.in/', isPrimary: true },
+    { label: 'IGNOU Re-Registration Portal (ignou.samarth.edu.in)', actionText: 'Re-Registration', url: 'https://ignou.samarth.edu.in/' },
+    { label: 'IGNOU Online Programmes Admission (ignouiop.samarth.edu.in)', actionText: 'Online Courses', url: 'https://ignouiop.samarth.edu.in/' },
+    { label: 'IGNOU Official University Website (ignou.ac.in)', actionText: 'Official Website', url: 'https://www.ignou.ac.in/' },
+    { label: 'Photo & Signature Resize Tool (फोटो व साइन रिसाइज करें)', actionText: 'Resize Tool', url: '/photo-signature-resize-tool' }
+  ],
+  officialLinks: {
+    applyOnlineUrl: 'https://ignouadmission.samarth.edu.in/',
+    notificationPdfUrl: 'https://www.ignou.ac.in/',
+    officialWebsiteUrl: 'https://www.ignou.ac.in/'
+  },
+  faqs: [
+    {
+      qHi: 'IGNOU जनवरी 2027 एडमिशन और री-रजिस्ट्रेशन की अंतिम तिथि क्या है?',
+      aHi: 'IGNOU जनवरी 2027 सत्र के लिए Re-Registration व प्रवेश की अंतिम तिथि 31 जनवरी 2027 निर्धारित है।',
+      q: 'What is the last date for IGNOU January 2027 Admission and Re-Registration?',
+      a: 'The last date for IGNOU January 2027 Re-Registration and admission application is 31 January 2027.'
+    },
+    {
+      qHi: 'IGNOU में फ्रेश एडमिशन के लिए कौन-कौन से पोर्टल हैं?',
+      aHi: 'ODL पाठ्यक्रमों में फ्रेश एडमिशन के लिए ignouadmission.samarth.edu.in, Online पाठ्यक्रमों के लिए ignouiop.samarth.edu.in तथा री-रजिस्ट्रेशन के लिए ignou.samarth.edu.in आधिकारिक पोर्टल हैं।',
+      q: 'Which official portals are used for IGNOU January 2027 Admission?',
+      a: 'Use ignouadmission.samarth.edu.in for ODL fresh admissions, ignouiop.samarth.edu.in for online programmes, and ignou.samarth.edu.in for re-registration.'
+    }
+  ],
+  status: 'active',
+  createdAt: '2026-12-20',
+  updatedAt: '2026-12-20'
+};
+
+export const VMOU_KOTA_ADMISSION_2026_27_VACANCY: VacancyItem = {
+  id: 'vmou-kota-admission-2026-27-online-form',
+  title: 'VMOU Kota Admission 2026-27 (January Session) Online Form: Fresh & Promotee Admission for BA, B.Sc, B.Com, MA, BLIS & Diploma',
+  titleHi: 'VMOU Kota Admission 2026-27 ऑनलाइन फॉर्म शुरू: वर्धमान महावीर खुला विश्वविद्यालय कोटा (BA, B.Sc, B.Com, MA, BLIS, Diploma व Promotee फॉर्म)',
+  shortTitle: 'VMOU Kota Admission 2026-27',
+  shortTitleHi: 'VMOU कोटा एडमिशन 2026-27 (Fresh & Promotee)',
+  organization: 'Education Department',
+  department: 'Vardhman Mahaveer Open University (VMOU), Kota (Rajasthan)',
+  departmentHi: 'वर्धमान महावीर खुला विश्वविद्यालय (VMOU), कोटा (राजस्थान)',
+  advtNo: 'VMOU-Kota/Admission/2026-27',
+  category: 'admission',
+  tags: [
+    'admission',
+    'vmou admission 2026 27',
+    'vmou kota fresh admission',
+    'vmou promotee form 2027',
+    'vmou.ac.in',
+    'online.vmou.ac.in'
+  ],
+  isTrending: true,
+  isHighDemand: true,
+  isHot: true,
+  isNew: true,
+  clicksCount: 27800,
+  savesCount: 6340,
+  totalPosts: 'UG / PG / BLIS / MLIS / Diploma / Certificate',
+  postName: 'VMOU Kota Fresh Admission & Promotee Re-Registration (January Session 2027)',
+  postNameHi: 'VMOU कोटा फ्रेश एडमिशन एवं द्वितीय/तृतीय वर्ष Promotee फॉर्म (BA, B.Sc, B.Com, MA, M.Sc, BLIS, Diploma)',
+  qualification: ['10th', '12th', 'Graduate'],
+  qualificationDetails: '12th Pass (10+2) for UG & Diploma programmes (BA, B.Sc, B.Com); Graduation for PG, BLIS, MBA, MCA & PG Diploma courses.',
+  qualificationDetailsHi: 'स्नातक (BA, B.Sc, B.Com) एवं डिप्लोमा कोर्स के लिए मान्यता प्राप्त बोर्ड से 12वीं पास; स्नातकोत्तर (MA, M.Com, M.Sc, BLIS, MBA, MCA) व PG डिप्लोमा के लिए स्नातक डिग्री उत्तीर्ण।',
+  briefSummary: 'Vardhman Mahaveer Open University (VMOU), Kota is accepting online applications for Fresh Admission (1st Year) and Promotee (2nd/3rd Year) across BA, B.Sc, B.Com, MA, M.Sc, BLIS, MLIS, MBA, Diploma & Certificate programmes at vmou.ac.in and online.vmou.ac.in.',
+  briefSummaryHi: 'वर्धमान महावीर खुला विश्वविद्यालय (VMOU), कोटा द्वारा नए सत्र (Fresh Admission 1st Year) एवं द्वितीय/तृतीय वर्ष (Promotee Form) के लिए ऑनलाइन प्रवेश आवेदन शुरू हो गए हैं। 12वीं पास व स्नातक विद्यार्थी BA, B.Sc, B.Com, MA, M.Com, M.Sc, BLIS, MLIS, डिप्लोमा व सर्टिफिकेट कोर्स के लिए आधिकारिक पोर्टल online.vmou.ac.in या vmou.ac.in अथवा नजदीकी E-Mitra के माध्यम से ऑनलाइन फॉर्म भर सकते हैं। UGC नियम अनुसार प्रवेश से पहले ABC ID एवं DEB ID बनाना अनिवार्य है।',
+  description: 'Complete details for VMOU Kota Admission 2026-27 (Fresh & Promotee): offered courses (BA, B.Sc, B.Com, MA, BLIS, Diploma), ABC ID & DEB ID rules, registration & course fees, required documents, and online.vmou.ac.in direct apply links.',
+  descriptionHi: 'वर्धमान महावीर खुला विश्वविद्यालय (VMOU), कोटा एडमिशन 2026-27 के मुख्य बिंदु:\n\n• फ्रेश एडमिशन (Fresh Admission — प्रथम वर्ष): BA, B.Sc, B.Com, MA, M.Sc, M.Com, BLIS, MLIS, MBA, MCA, PG Diploma, Diploma व Certificate पाठ्यक्रमों के लिए नए आवेदन।\n• प्रमोट्टी फॉर्म (Promotee Admission — द्वितीय/तृतीय वर्ष): पहले से पंजीकृत छात्रों के लिए अगली कक्षा (2nd/3rd Year) में री-रजिस्ट्रेशन।\n• अनिवार्य ABC ID व DEB ID: UGC-DEB दिशानिर्देशों के तहत प्रवेश फॉर्म भरने से पहले DigiLocker से ABC ID और UGC-DEB पोर्टल से DEB ID बनाना अनिवार्य है।\n• स्टडी मटेरियल (SLM) विकल्प: यदि छात्र प्रिंटेड किताबों (SLM) के बजाय डिजिटल पीडीएफ चुनते हैं तो निर्धारित शुल्क में छूट (SLM Discount) का विकल्प मिलता है।\n• आवेदन व भुगतान माध्यम: online.vmou.ac.in / vmou.ac.in पर ऑनलाइन (UPI, Net Banking, Card, E-Mitra)।',
+  jobLocation: 'Rajasthan (Kota, Jaipur, Jodhpur, Ajmer, Udaipur, Bikaner, Bharatpur Regional Centres)',
+  salary: 'Application Processing Fee ₹200 + Programme Fee (as per VMOU Prospectus)',
+  salaryHi: 'ऑनलाइन प्रोसेसिंग शुल्क ₹200/- + चुने गए कोर्स की वार्षिक फीस (VMOU प्रॉस्पेक्टस अनुसार)',
+  applicationMode: 'Online (online.vmou.ac.in / vmou.ac.in / E-Mitra)',
+  ageLimit: {
+    min: 17,
+    max: 99,
+    asOnDate: '2027-01-01',
+    relaxationNotes: 'No upper age restriction for VMOU ODL UG, PG, Diploma & Certificate admissions.',
+    relaxationNotesHi: 'VMOU कोटा के दूरस्थ शिक्षा पाठ्यक्रमों (BA/MA/B.Com/Diploma) में प्रवेश हेतु कोई अधिकतम आयु सीमा नहीं है।'
+  },
+  applicationFee: [
+    { category: 'फॉर्म प्रोसेसिंग / रजिस्ट्रेशन शुल्क', amount: '₹200/- + चयनित कोर्स की निर्धारित वार्षिक फीस' },
+    { category: 'डिजिटल स्टडी मटेरियल (No SLM Book)', amount: 'प्रिंटेड बुक न लेने पर कोर्स फीस में नियमानुसार 15% तक छूट' },
+    { category: 'भुगतान माध्यम (Payment Mode)', amount: 'ऑनलाइन (UPI / Net Banking / Debit-Credit Card / E-Mitra)' }
+  ],
+  importantDates: [
+    { key: 'notificationDate', label: 'प्रवेश सूचना (Admission Notification)', value: 'दिसंबर 2026 (जनवरी 2027 सत्र)' },
+    { key: 'applyStartDate', label: 'ऑनलाइन आवेदन प्रारंभ (Apply Start Date)', value: 'दिसंबर 2026 (आवेदन सक्रिय)' },
+    { key: 'applyLastDate', label: 'ऑनलाइन आवेदन अंतिम तिथि (Last Date)', value: 'विश्वविद्यालय पोर्टल (notices-admission) अनुसार सक्रिय' },
+    { key: 'feeLastDate', label: 'दस्तावेज अपलोड व फीस भुगतान (Fee Payment)', value: 'आवेदन अंतिम तिथि तक' }
+  ],
+  latestNews: [
+    {
+      id: 'vmou-kota-admission-2026-27-open',
+      date: '2026-12-20',
+      badge: 'ADMISSION OPEN',
+      headline: 'VMOU कोटा एडमिशन 2026-27: Fresh व Promotee ऑनलाइन आवेदन पोर्टल (online.vmou.ac.in) सक्रिय',
+      details: 'UG, PG, BLIS, डिप्लोमा एवं सर्टिफिकेट कोर्स के लिए छात्र online.vmou.ac.in पर अपनी ABC ID व DEB ID के साथ फॉर्म भर सकते हैं। स्टेटस व फीस रसीद भी इसी पोर्टल से डाउनलोड की जा सकती है।',
+      linkUrl: 'https://online.vmou.ac.in/OnlineAdmission.aspx',
+      linkText: 'VMOU Admission पोर्टल खोलें',
+      isHighlighted: true
+    }
+  ],
+  selectionProcess: [
+    'Generate Mandatory ABC ID (DigiLocker) & UGC-DEB ID',
+    'Online Registration & Course Selection (Fresh / Promotee) at online.vmou.ac.in',
+    'Upload Scanned Photo, Signature, Marksheets & Category Proof',
+    'Online Fee Payment & Regional Centre Verification (Scholar Number Generation)'
+  ],
+  selectionProcessHi: [
+    'DigiLocker से ABC ID एवं UGC पोर्टल से DEB ID जनरेट करना',
+    'online.vmou.ac.in पर Fresh Admission (प्रथम वर्ष) या Promotee (द्वितीय/तृतीय वर्ष) फॉर्म भरना',
+    'फोटो, हस्ताक्षर, 10वीं/12वीं/स्नातक अंकतालिका व श्रेणी प्रमाणपत्र अपलोड करना',
+    'ऑनलाइन फीस जमा कर फॉर्म प्रिंट निकालना व रीजनल सेंटर सत्यापन के बाद स्कॉलर नंबर प्राप्त करना'
+  ],
+  requiredDocumentsHi: [
+    'ABC ID (Academic Bank of Credits) एवं DEB ID (UGC Distance Education Bureau ID)',
+    'आधार कार्ड (Aadhaar Card — मोबाइल नंबर लिंक होना आवश्यक)',
+    '10वीं एवं 12वीं की अंकतालिका व प्रमाणपत्र (स्नातक/डिप्लोमा प्रवेश हेतु)',
+    'स्नातक (Graduation) की तीनों वर्षों की अंकतालिका व डिग्री (MA/M.Sc/M.Com/BLIS/PG हेतु)',
+    'पासपोर्ट साइज नवीनतम फोटो एवं हस्ताक्षर (स्कैन प्रति)',
+    'जाति प्रमाण पत्र / EWS / विकलांगता प्रमाण पत्र (यदि लागू हो) व राजस्थान मूल निवास',
+    'Promotee फॉर्म के लिए पिछली कक्षा का स्कॉलर नंबर (Scholar Number)'
+  ],
+  howToApplyHi: [
+    'चरण 1: सबसे पहले VMOU कोटा की आधिकारिक वेबसाइट https://www.vmou.ac.in/ या एडमिशन पोर्टल https://online.vmou.ac.in/OnlineAdmission.aspx खोलें।',
+    'चरण 2: अपनी आवश्यकता अनुसार "Fresh Admission" (नया प्रवेश) या "Promotee Form" (2nd/3rd Year) का विकल्प चुनें।',
+    'चरण 3: अपनी ABC ID और DEB ID दर्ज करके सत्यापित करें, फिर अपना रीजनल सेंटर (Kota/Jaipur/Jodhpur/Ajmer/Udaipur/Bikaner/Bharatpur) व स्टडी सेंटर चुनें।',
+    'चरण 4: व्यक्तिगत विवरण, शैक्षणिक योग्यता तथा प्रिंटेड/डिजिटल पुस्तक (SLM) का विकल्प चुनें और दस्तावेज अपलोड करें।',
+    'चरण 5: ऑनलाइन आवेदन शुल्क का भुगतान करें और आवेदन फॉर्म व शुल्क रसीद का प्रिंटआउट सुरक्षित रख लें।'
+  ],
+  directLinks: [
+    { label: 'Apply Online — VMOU Fresh / Online Admission Form', actionText: 'Click Here (Apply Online)', url: 'https://online.vmou.ac.in/OnlineAdmission.aspx', isPrimary: true },
+    { label: 'VMOU Admission Corner & Programme Details', actionText: 'Admission Corner', url: 'https://www.vmou.ac.in/admission-data' },
+    { label: 'VMOU Admission Notices & Last Date Circulars', actionText: 'View Notices', url: 'https://www.vmou.ac.in/notices-admission' },
+    { label: 'Check Admission Status (OnlineAdmission Status)', actionText: 'Check Status', url: 'https://online.vmou.ac.in/OnlineAdmission_Statusway.aspx' },
+    { label: 'Download Application Form Print / Fee Receipt', actionText: 'Print Form / Receipt', url: 'https://online.vmou.ac.in/OnlineAdmissionPrint.aspx' },
+    { label: 'VMOU Official Website (vmou.ac.in)', actionText: 'Official Website', url: 'https://www.vmou.ac.in/' },
+    { label: 'Photo & Signature Resize Tool (फोटो व साइन रिसाइज करें)', actionText: 'Resize Tool', url: '/photo-signature-resize-tool' }
+  ],
+  officialLinks: {
+    applyOnlineUrl: 'https://online.vmou.ac.in/OnlineAdmission.aspx',
+    notificationPdfUrl: 'https://www.vmou.ac.in/notices-admission',
+    officialWebsiteUrl: 'https://www.vmou.ac.in/'
+  },
+  faqs: [
+    {
+      qHi: 'VMOU कोटा एडमिशन 2026-27 में ऑनलाइन आवेदन कैसे करें?',
+      aHi: 'विद्यार्थी आधिकारिक वेबसाइट vmou.ac.in या सीधे online.vmou.ac.in/OnlineAdmission.aspx पर जाकर अपनी ABC ID व DEB ID सत्यापित कर Fresh या Promotee प्रवेश फॉर्म भर सकते हैं।',
+      q: 'How to apply online for VMOU Kota Admission 2026-27?',
+      a: 'Visit vmou.ac.in or online.vmou.ac.in/OnlineAdmission.aspx, verify your ABC ID and DEB ID, select Fresh or Promotee admission, upload required documents, and pay the fee online.'
+    },
+    {
+      qHi: 'क्या VMOU एडमिशन के लिए ABC ID और DEB ID जरूरी है?',
+      aHi: 'हाँ, UGC-DEB के नवीनतम नियमों के अनुसार किसी भी मुक्त व दूरस्थ शिक्षा (ODL) पाठ्यक्रम में प्रवेश के लिए DigiLocker से बनी ABC ID और UGC DEB ID अनिवार्य है।',
+      q: 'Are ABC ID and DEB ID mandatory for VMOU Kota Admission?',
+      a: 'Yes, under UGC-DEB regulations, both ABC ID and DEB ID are mandatory to submit an online admission application at VMOU Kota.'
+    },
+    {
+      qHi: 'VMOU Promotee Form (2nd/3rd Year) कौन भर सकता है?',
+      aHi: 'जिन छात्रों ने VMOU से प्रथम या द्वितीय वर्ष में प्रवेश लिया था, वे बिना परीक्षा परिणाम का इंतजार किए अगली कक्षा (2nd या 3rd Year) में प्रवेश हेतु अपने Scholar Number से Promotee फॉर्म भर सकते हैं।',
+      q: 'Who can fill out the VMOU Promotee Form?',
+      a: 'Existing VMOU students advancing to the 2nd or 3rd year of their UG/PG degree programme can submit the Promotee form using their Scholar Number.'
+    }
+  ],
+  status: 'active',
+  createdAt: '2026-12-20',
+  updatedAt: '2026-12-20'
+};
+
 export const ALL_SECTION_UPDATES_NOV_2026: VacancyItem[] = [
+  VMOU_KOTA_ADMISSION_2026_27_VACANCY,
+  IGNOU_JANUARY_2027_ADMISSION_VACANCY,
   RAJASTHAN_BEROJGARI_BHATTA_YOJANA_2026,
   RRB_NTPC_GRADUATE_ADMIT_CARD_2026,
   RAILWAY_GROUP_D_35600_VACANCY_2026_NEWS,

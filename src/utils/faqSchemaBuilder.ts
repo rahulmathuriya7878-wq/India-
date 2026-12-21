@@ -657,6 +657,30 @@ export const generateDynamicPostFaqs = (post: Partial<VacancyItem>): DynamicFaqI
     ];
   }
 
+  // 5C. ADMISSION FALLBACK
+  if (post.category === 'admission') {
+    return [
+      {
+        q: `What is the last date to apply for ${shortNameEn}?`,
+        qHi: `${shortNameHi} के लिए ऑनलाइन प्रवेश आवेदन की अंतिम तिथि क्या है?`,
+        a: `Online admission forms can be submitted until ${applyLastDateDisplay || 'the official deadline notified by the university'} via ${portalHost}.`,
+        aHi: `ऑनलाइन प्रवेश आवेदन करने की अंतिम तिथि ${applyLastDateDisplay || 'आधिकारिक प्रवेश पोर्टल अनुसार'} निर्धारित है। छात्र समय रहते ऑनलाइन फॉर्म अवश्य सबमिट कर लें।`,
+      },
+      {
+        q: `Which courses and eligibility criteria apply to ${shortNameEn}?`,
+        qHi: `${shortNameHi} के अंतर्गत कौन-से पाठ्यक्रम उपलब्ध हैं और प्रवेश पात्रता क्या है?`,
+        a: `Courses: ${post.totalPosts || 'UG / PG / Diploma / Certificate'}. Eligibility: ${stripCleanText(post.qualificationDetails || 'As per university admission norms')}.`,
+        aHi: `उपलब्ध पाठ्यक्रम: ${post.totalPosts || 'UG / PG / डिप्लोमा / सर्टिफिकेट'}। पात्रता: ${stripCleanText(post.qualificationDetailsHi || post.qualificationDetails || 'संबंधित पाठ्यक्रम हेतु 12वीं / स्नातक उत्तीर्ण होना आवश्यक है।')}`,
+      },
+      {
+        q: `How to apply online for ${shortNameEn}?`,
+        qHi: `${shortNameHi} के लिए ऑनलाइन आवेदन कैसे करें?`,
+        a: `Visit ${portalHost}, complete student registration with ABC ID / DEB ID (if applicable), upload marksheets, photo and signature, and pay the admission fee online.`,
+        aHi: `आधिकारिक प्रवेश पोर्टल (${portalHost}) पर जाकर अपना पंजीकरण करें, पाठ्यक्रम व अध्ययन केंद्र चुनें, आवश्यक दस्तावेज अपलोड करें और ऑनलाइन प्रवेश शुल्क का भुगतान कर रसीद सुरक्षित रखें।`,
+      },
+    ];
+  }
+
   // 6. STANDARD RECRUITMENT / JOB FALLBACK
   return [
     {
@@ -931,6 +955,31 @@ export const generateCategoryArchiveFaqs = (
         qHi: 'उत्तर कुंजी पर आपत्ति दर्ज कराने के लिए शुल्क और साक्ष्य के नियम क्या हैं?',
         a: 'Candidates must attach scanned proof from standard reference books and pay the per-question objection fee prescribed by the conducting board.',
         aHi: 'प्रत्येक आपत्ति वाले प्रश्न के लिए संबंधित परीक्षा बोर्ड द्वारा निर्धारित शुल्क (जैसे RSSB में ₹100/- प्रति प्रश्न) ऑनलाइन जमा करना तथा मानक पुस्तक का प्रामाणिक साक्ष्य अपलोड करना अनिवार्य होता है।',
+      },
+    ];
+  }
+
+  if (normCat === 'admission') {
+    return [
+      {
+        q: 'Which University, Entrance & Admission 2026-27 forms are currently open?',
+        qHi: 'वर्तमान में कौन-कौन से प्रमुख एडमिशन (Admission 2026-27) एवं प्रवेश परीक्षा फॉर्म खुले हैं?',
+        a: `Active admission notifications include ${topNamesEn || 'IGNOU January 2027 Admission, CUET, JEE, Polytechnic, B.Ed, and State University entrance forms'}.`,
+        aHi: topNamesHi
+          ? `वर्तमान में ${topNamesHi} सहित प्रमुख विश्वविद्यालय, डिप्लोमा एवं प्रवेश परीक्षा फॉर्म यहाँ उपलब्ध हैं।`
+          : 'विश्वविद्यालय प्रवेश, डिप्लोमा, B.Ed/D.El.Ed और राष्ट्रीय प्रवेश परीक्षाओं के ऑनलाइन फॉर्म लिंक यहाँ उपलब्ध हैं।',
+      },
+      {
+        q: 'How to apply online for University and Entrance Admissions?',
+        qHi: 'एडमिशन फॉर्म ऑनलाइन कैसे भरें और कौन से दस्तावेज आवश्यक होते हैं?',
+        a: 'Open the admission post to verify eligibility, course fees, and last date, then register on the official portal (such as ignouadmission.samarth.edu.in or nta.ac.in) with marksheets, photo, signature, and category certificate.',
+        aHi: 'संबंधित एडमिशन पोस्ट खोलकर पात्रता, कोर्स शुल्क व अंतिम तिथि जांचें और आधिकारिक वेबसाइट पर 10वीं/12वीं/स्नातक अंकतालिका, फोटो, हस्ताक्षर व जाति/निवास प्रमाण पत्र के साथ ऑनलाइन आवेदन करें।',
+      },
+      {
+        q: 'Where to check admission merit list, counselling schedule, and seat allotment?',
+        qHi: 'एडमिशन मेरिट लिस्ट, काउंसलिंग शेड्यूल और सीट आवंटन की जानकारी कहाँ मिलेगी?',
+        a: 'All counselling rounds, merit lists, and document verification dates are updated directly inside each admission post with verified portal links.',
+        aHi: 'प्रत्येक एडमिशन पोस्ट में आवेदन, प्रवेश परीक्षा, काउंसलिंग शेड्यूल और मेरिट लिस्ट के आधिकारिक लिंक नियमित रूप से अपडेट किए जाते हैं।',
       },
     ];
   }

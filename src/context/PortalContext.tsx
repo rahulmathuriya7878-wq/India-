@@ -34,6 +34,7 @@ export function getPortalSectionTitle(cat: string, lang: LanguageMode = 'hi'): s
     case 'exam_date': return isHi ? 'परीक्षा तिथियां (Exam Dates)' : 'Exam Dates';
     case 'news': return isHi ? 'लेटेस्ट न्यूज़ (Latest News)' : 'Latest News';
     case 'scheme': return isHi ? 'सरकारी योजनाएं (Sarkari Yojana)' : 'Government Yojana';
+    case 'admission': return isHi ? 'एडमिशन (Admission)' : 'Admission';
     case 'answer_key': return isHi ? 'उत्तर कुंजी (Answer Key)' : 'Answer Key';
     case 'syllabus': return isHi ? 'सिलेबस (Syllabus)' : 'Syllabus';
     default: return isHi ? 'भर्ती एवं सूचनाएं' : 'Job Notifications';

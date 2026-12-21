@@ -511,6 +511,8 @@ export function getCategoryShortLabel(category: string, lang: LanguageMode = 'hi
       return isHi ? 'लेटेस्ट न्यूज़' : 'Latest News';
     case 'scheme':
       return isHi ? 'सरकारी योजना' : 'Sarkari Yojana';
+    case 'admission':
+      return isHi ? 'एडमिशन' : 'Admission';
     case 'answer_key':
       return isHi ? 'उत्तर कुंजी' : 'Answer Key';
     case 'syllabus':

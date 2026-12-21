@@ -8,6 +8,7 @@ const VALID_PORTAL_CATEGORIES: ReadonlySet<CategoryType> = new Set([
   'answer_key',
   'syllabus',
   'scheme',
+  'admission',
   'upcoming',
   'ugc_net',
   'exam_date',
@@ -23,6 +24,7 @@ export function normalizePortalCategory(category?: string | null): CategoryType 
   const trimmed = category.trim().toLowerCase();
   if (!trimmed || trimmed === 'all') return 'ALL';
   if (trimmed === 'job' || trimmed === 'ugc_net') return 'latest_job';
+  if (trimmed === 'admissions') return 'admission';
   if (VALID_PORTAL_CATEGORIES.has(trimmed as CategoryType)) {
     return trimmed as CategoryType;
   }
