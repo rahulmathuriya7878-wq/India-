@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { permanentRedirect } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { PortalHomeClient } from '@/components/PortalHomeClient';
 import { INITIAL_VACANCIES } from '@/data/mockVacancies';
 import { filterVacanciesByCategory } from '@/utils/categoryFilter';
@@ -238,15 +238,18 @@ export default async function HomePage({
 
   if (vacancyParam) {
     if (REMOVED_STATIC_VACANCY_IDS.has(vacancyParam.toLowerCase())) {
-      permanentRedirect('/?category=latest_job');
+      notFound();
     }
     const matchedVacancy =
       activeVacancies.find((v) => v.id.toLowerCase() === vacancyParam.toLowerCase()) || null;
-    permanentRedirect(`/${encodeURIComponent(matchedVacancy ? matchedVacancy.id : vacancyParam)}`);
+    if (!matchedVacancy) {
+      notFound();
+    }
+    permanentRedirect(`/${encodeURIComponent(matchedVacancy.id)}`);
   }
 
   if (policyParam && !POLICY_META[policyParam]) {
-    permanentRedirect('/');
+    notFound();
   }
 
   const normalizedCat =
@@ -259,7 +262,7 @@ export default async function HomePage({
     (!CATEGORY_TITLES[normalizedCat] ||
       filterVacanciesByCategory(activeVacancies, normalizedCat).length === 0)
   ) {
-    permanentRedirect('/');
+    notFound();
   }
 
   const { ssrBreadcrumbJson, ssrFaqJson, ssrPageEntityJson } = buildPortalSsrSchemas({

@@ -141,8 +141,82 @@ const ACTIVE_VACANCY_SLUG_MAP = new Map<string, string>([
   ['rajasthan-cet-12th-level-admit-card-2026', 'rajasthan-cet-admit-card-2026'],
 ]);
 
+const ACTIVE_CATEGORIES = new Set([
+  'latest_job',
+  'admit_card',
+  'result',
+  'answer_key',
+  'scheme',
+  'admission',
+  'exam_date',
+  'news',
+]);
+
+const GONE_QUERY_KEYS = new Set([
+  'link',
+  'url',
+  'redirect',
+  'go',
+  'out',
+  'target',
+  'ref_url',
+  'p',
+  'post',
+  'page_id',
+  'attachment_id',
+  'author',
+  'm',
+  'replytocom',
+  's',
+  'feed',
+  'cat',
+  'tag',
+  'paged',
+  'page',
+]);
+
+const HARMLESS_TRACKING_PARAM_RE =
+  /^(?:utm_[a-z0-9_]+|fbclid|gclid|gad_source|gad_campaignid|gbraid|wbraid|srsltid|yclid|mc_cid|mc_eid|igshid|ref|_rsc)$/i;
+
 const STATIC_ASSET_EXTENSION_RE =
   /\.(?:png|jpe?g|gif|webp|avif|svg|ico|css|js|mjs|cjs|map|txt|xml|json|webmanifest|woff2?|ttf|eot|otf|pdf|mp4|webm|wasm)$/i;
+
+function buildGoneResponse(): NextResponse {
+  const html = `<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>410 Gone - पुराना लिंक हटा दिया गया है | sarkarivacancynews.com</title>
+  <style>
+    body{font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:32px 16px;display:flex;align-items:center;justify-content:center;min-height:100vh}
+    .card{max-width:520px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+    h1{font-size:20px;margin:0 0 10px}
+    p{font-size:14px;color:#475569;line-height:1.6;margin:0 0 18px}
+    a{display:inline-block;background:#15803d;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 18px;border-radius:8px}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>410 — यह लिंक स्थायी रूप से हटा दिया गया है</h1>
+    <p>आप जिस पुराने या निष्क्रिय लिंक को खोलने का प्रयास कर रहे हैं, वह अब पोर्टल पर उपलब्ध नहीं है। नवीनतम सरकारी भर्ती, एडमिट कार्ड व रिजल्ट देखने के लिए मुख्य पृष्ठ पर जाएं।</p>
+    <a href="${CANONICAL_ORIGIN}">मुख्य पृष्ठ पर जाएं (Home)</a>
+  </main>
+</body>
+</html>`;
+
+  return new NextResponse(html, {
+    status: 410,
+    statusText: 'Gone',
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'X-Robots-Tag': 'noindex, nofollow',
+      'Cache-Control': 'public, max-age=86400, s-maxage=86400',
+      'X-Content-Type-Options': 'nosniff',
+    },
+  });
+}
 
 export function middleware(request: NextRequest) {
   const { nextUrl } = request;
@@ -180,7 +254,7 @@ export function middleware(request: NextRequest) {
     hostname.endsWith('.pages.dev') ||
     hostname.endsWith('.workers.dev');
 
-  // Skip API routes, Next.js internals, Google verification HTML files, and static/feed files (after checking preview host / www redirect)
+  // Skip API routes, Next.js internals, Google verification HTML files, and static/feed files (after checking preview host)
   if (
     rawPath.startsWith('/api/') ||
     rawPath.startsWith('/_next/') ||
@@ -232,118 +306,151 @@ export function middleware(request: NextRequest) {
     request.headers.has('next-router-segment-prefetch') ||
     nextUrl.searchParams.has('_rsc');
 
-  // Single-hop canonical path & query normalization for GET/HEAD
+  // Single-hop canonical normalization & 410 Gone enforcement for GET/HEAD
   if ((request.method === 'GET' || request.method === 'HEAD') && !isRscPrefetch) {
+    // 1. Immediately return 410 Gone for legacy ?link= and dead query URLs on any route
+    for (const key of nextUrl.searchParams.keys()) {
+      const lowerKey = key.toLowerCase();
+      if (GONE_QUERY_KEYS.has(lowerKey)) {
+        return buildGoneResponse();
+      }
+      if (
+        rawPath === '/' &&
+        lowerKey !== 'vacancy' &&
+        lowerKey !== 'category' &&
+        lowerKey !== 'policy' &&
+        lowerKey !== 'search' &&
+        !HARMLESS_TRACKING_PARAM_RE.test(lowerKey)
+      ) {
+        return buildGoneResponse();
+      }
+    }
+
     const cleanPath = rawPath.replace(/^\/+|\/+$/g, '');
     const lowerPath = cleanPath.toLowerCase();
     const cleanSlugNoExt = lowerPath.replace(/\.(?:html?|php|aspx?)$/i, '');
     const isAdminPath = cleanSlugNoExt === 'admin' || cleanSlugNoExt.startsWith('admin/');
 
+    if (isAdminPath) {
+      return buildGoneResponse();
+    }
+
     let targetPath = rawPath !== '/' && rawPath.endsWith('/') ? `/${cleanPath}` : rawPath;
     let targetSearch = nextUrl.search;
 
-    if (!isAdminPath) {
-      if (
-        cleanSlugNoExt === 'index' ||
-        cleanSlugNoExt === 'home' ||
-        cleanSlugNoExt === 'default'
-      ) {
-        targetPath = '/';
-      } else if (cleanSlugNoExt && KNOWN_POLICY_ALIASES[cleanSlugNoExt]) {
-        targetPath = '/';
-        targetSearch = `?policy=${encodeURIComponent(KNOWN_POLICY_ALIASES[cleanSlugNoExt])}`;
-      } else if (cleanSlugNoExt && CATEGORY_PATH_ALIASES[cleanSlugNoExt]) {
-        const normCat = normalizeCategoryKey(CATEGORY_PATH_ALIASES[cleanSlugNoExt]);
-        targetPath = '/';
-        targetSearch = `?category=${encodeURIComponent(normCat)}`;
-      } else if (cleanSlugNoExt.startsWith('category/')) {
-        const subCat = cleanSlugNoExt.slice('category/'.length).replace(/\/+$/, '');
-        targetPath = '/';
-        if (CATEGORY_PATH_ALIASES[subCat]) {
-          const normCat = normalizeCategoryKey(CATEGORY_PATH_ALIASES[subCat]);
-          targetSearch = `?category=${encodeURIComponent(normCat)}`;
-        } else {
-          targetSearch = '';
-        }
-      } else if (cleanSlugNoExt && TOOL_PATH_ALIASES.has(cleanSlugNoExt)) {
-        targetPath = '/photo-signature-resize-tool';
+    if (
+      cleanSlugNoExt === 'index' ||
+      cleanSlugNoExt === 'home' ||
+      cleanSlugNoExt === 'default'
+    ) {
+      targetPath = '/';
+    } else if (cleanSlugNoExt && KNOWN_POLICY_ALIASES[cleanSlugNoExt]) {
+      targetPath = '/';
+      targetSearch = `?policy=${encodeURIComponent(KNOWN_POLICY_ALIASES[cleanSlugNoExt])}`;
+    } else if (cleanSlugNoExt && CATEGORY_PATH_ALIASES[cleanSlugNoExt]) {
+      const normCat = normalizeCategoryKey(CATEGORY_PATH_ALIASES[cleanSlugNoExt]);
+      if (!ACTIVE_CATEGORIES.has(normCat)) {
+        return buildGoneResponse();
+      }
+      targetPath = '/';
+      targetSearch = `?category=${encodeURIComponent(normCat)}`;
+    } else if (cleanSlugNoExt.startsWith('category/')) {
+      const subCat = cleanSlugNoExt.slice('category/'.length).replace(/\/+$/, '');
+      const mapped = CATEGORY_PATH_ALIASES[subCat];
+      const normCat = mapped ? normalizeCategoryKey(mapped) : '';
+      if (!normCat || !ACTIVE_CATEGORIES.has(normCat)) {
+        return buildGoneResponse();
+      }
+      targetPath = '/';
+      targetSearch = `?category=${encodeURIComponent(normCat)}`;
+    } else if (cleanSlugNoExt && TOOL_PATH_ALIASES.has(cleanSlugNoExt)) {
+      targetPath = '/photo-signature-resize-tool';
+      targetSearch = '';
+    } else if (cleanSlugNoExt) {
+      const hasPrefix = /^(?:vacancy|post|jobs|news|scheme)\//.test(cleanSlugNoExt);
+      const candidateSlug = cleanSlugNoExt.replace(/^(?:vacancy|post|jobs|news|scheme)\//, '');
+      if (REMOVED_VACANCY_SLUGS.has(candidateSlug)) {
+        return buildGoneResponse();
+      }
+      const matchedId = ACTIVE_VACANCY_SLUG_MAP.get(candidateSlug);
+      if (matchedId) {
+        targetPath = `/${encodeURIComponent(matchedId)}`;
         targetSearch = '';
-      } else if (cleanSlugNoExt) {
-        const hasPrefix = /^(?:vacancy|post|jobs|news|scheme)\//.test(cleanSlugNoExt);
-        const candidateSlug = cleanSlugNoExt.replace(/^(?:vacancy|post|jobs|news|scheme)\//, '');
-        if (REMOVED_VACANCY_SLUGS.has(candidateSlug)) {
-          targetPath = '/';
-          targetSearch = '?category=latest_job';
-        } else {
-          const matchedId = ACTIVE_VACANCY_SLUG_MAP.get(candidateSlug);
-          if (matchedId) {
-            targetPath = `/${encodeURIComponent(matchedId)}`;
-            targetSearch = '';
-          } else if (
-            candidateSlug === 'login' ||
-            candidateSlug === 'wp-admin' ||
-            candidateSlug === 'wp-login' ||
-            cleanPath.includes('/') ||
-            /\.(?:html?|php|aspx?)$/i.test(lowerPath)
-          ) {
-            targetPath = '/';
-            targetSearch = '';
-          } else if (hasPrefix) {
-            targetPath = `/${encodeURIComponent(candidateSlug)}`;
-            targetSearch = '';
-          } else {
-            // Valid single-segment slug (e.g. dynamic Firestore post): strip any extraneous query params
-            targetSearch = '';
-          }
+      } else if (
+        candidateSlug === 'login' ||
+        candidateSlug === 'wp-admin' ||
+        candidateSlug === 'wp-login' ||
+        cleanSlugNoExt.startsWith('wp-content/') ||
+        cleanSlugNoExt.startsWith('wp-includes/') ||
+        cleanPath.includes('/') ||
+        /\.(?:html?|php|aspx?)$/i.test(lowerPath) ||
+        hasPrefix
+      ) {
+        return buildGoneResponse();
+      } else {
+        // Strip extraneous tracking query params on single-segment paths
+        targetSearch = '';
+      }
+    }
+
+    // Normalize query string on root '/' so only valid active params survive
+    if (targetPath === '/') {
+      const rawParams = new URLSearchParams(targetSearch);
+      const resolvedParams = new URLSearchParams();
+      for (const [k, v] of rawParams.entries()) {
+        const lk = k.toLowerCase();
+        if (!resolvedParams.has(lk)) {
+          resolvedParams.set(lk, v);
         }
       }
+      const queryVacancy = resolvedParams.get('vacancy');
+      const querySearch = resolvedParams.get('search')?.trim() || '';
+      const queryPolicy = resolvedParams.get('policy');
+      const queryCategory = resolvedParams.get('category');
 
-      // Normalize query string on root '/' so only a single canonical parameter survives (eliminates ?utm_*, ?fbclid, ?page, ?ref, ?m=1, etc.)
-      if (targetPath === '/') {
-        const rawParams = new URLSearchParams(targetSearch);
-        const resolvedParams = new URLSearchParams();
-        for (const [k, v] of rawParams.entries()) {
-          const lk = k.toLowerCase();
-          if (!resolvedParams.has(lk)) {
-            resolvedParams.set(lk, v);
-          }
-        }
-        const queryVacancy = resolvedParams.get('vacancy');
-        const querySearch = resolvedParams.get('search')?.trim() || '';
-        const queryPolicy = resolvedParams.get('policy');
-        const queryCategory = resolvedParams.get('category');
-
-        if (queryVacancy !== null) {
-          const trimmedVacancy = queryVacancy.trim();
-          const lowerVacancy = trimmedVacancy.toLowerCase();
-          if (!trimmedVacancy) {
-            targetSearch = '';
-          } else if (REMOVED_VACANCY_SLUGS.has(lowerVacancy)) {
-            targetSearch = '?category=latest_job';
-          } else {
-            const canonicalVacancy = ACTIVE_VACANCY_SLUG_MAP.get(lowerVacancy) || trimmedVacancy;
-            targetPath = `/${encodeURIComponent(canonicalVacancy)}`;
-            targetSearch = '';
-          }
-        } else if (querySearch) {
-          targetSearch = `?search=${encodeURIComponent(querySearch)}`;
-        } else if (queryPolicy !== null) {
-          const trimmedPolicy = queryPolicy.trim().toLowerCase();
-          const canonicalPolicy = KNOWN_POLICY_ALIASES[trimmedPolicy];
-          targetSearch = canonicalPolicy ? `?policy=${encodeURIComponent(canonicalPolicy)}` : '';
-        } else if (queryCategory !== null) {
-          const trimmedCategory = queryCategory.trim();
-          const lowerCategory = trimmedCategory.toLowerCase();
-          const mappedCat = CATEGORY_PATH_ALIASES[lowerCategory];
-          if (!trimmedCategory || lowerCategory === 'all' || !mappedCat) {
-            targetSearch = '';
-          } else {
-            const normCat = normalizeCategoryKey(mappedCat);
-            targetSearch = `?category=${encodeURIComponent(normCat)}`;
-          }
+      if (queryVacancy !== null) {
+        const trimmedVacancy = queryVacancy.trim();
+        const lowerVacancy = trimmedVacancy.toLowerCase();
+        if (!trimmedVacancy) {
+          targetSearch = '';
+        } else if (REMOVED_VACANCY_SLUGS.has(lowerVacancy)) {
+          return buildGoneResponse();
         } else {
+          const canonicalVacancy = ACTIVE_VACANCY_SLUG_MAP.get(lowerVacancy);
+          if (!canonicalVacancy) {
+            return buildGoneResponse();
+          }
+          targetPath = `/${encodeURIComponent(canonicalVacancy)}`;
           targetSearch = '';
         }
+      } else if (querySearch) {
+        targetSearch = `?search=${encodeURIComponent(querySearch)}`;
+      } else if (queryPolicy !== null) {
+        const trimmedPolicy = queryPolicy.trim().toLowerCase();
+        if (!trimmedPolicy) {
+          targetSearch = '';
+        } else {
+          const canonicalPolicy = KNOWN_POLICY_ALIASES[trimmedPolicy];
+          if (!canonicalPolicy) {
+            return buildGoneResponse();
+          }
+          targetSearch = `?policy=${encodeURIComponent(canonicalPolicy)}`;
+        }
+      } else if (queryCategory !== null) {
+        const trimmedCategory = queryCategory.trim();
+        const lowerCategory = trimmedCategory.toLowerCase();
+        if (!trimmedCategory || lowerCategory === 'all') {
+          targetSearch = '';
+        } else {
+          const mappedCat = CATEGORY_PATH_ALIASES[lowerCategory];
+          const normCat = mappedCat ? normalizeCategoryKey(mappedCat) : '';
+          if (!normCat || !ACTIVE_CATEGORIES.has(normCat)) {
+            return buildGoneResponse();
+          }
+          targetSearch = `?category=${encodeURIComponent(normCat)}`;
+        }
+      } else {
+        targetSearch = '';
       }
     }
 
@@ -367,9 +474,8 @@ export function middleware(request: NextRequest) {
   const queryPolicyLower = (nextUrl.searchParams.get('policy') || '').trim().toLowerCase();
   const isNoindexPolicy = queryPolicyLower === 'sitemap';
   const hasSearchQuery = Boolean((nextUrl.searchParams.get('search') || '').trim());
-  const isAdminRoute = rawPath === '/admin' || rawPath.startsWith('/admin/');
 
-  if (isPreviewMirrorHost || isAdminRoute) {
+  if (isPreviewMirrorHost) {
     response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   } else if (isNoindexPolicy || hasSearchQuery) {
     response.headers.set('X-Robots-Tag', 'noindex, follow');

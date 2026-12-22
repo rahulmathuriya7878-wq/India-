@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: SlugPageProps): Promise<Metad
 export default async function VacancySlugPage({ params }: SlugPageProps) {
   const { slug } = await params;
   if (!Array.isArray(slug) || slug.length !== 1) {
-    permanentRedirect('/');
+    notFound();
   }
 
   let rawSlug = '';
@@ -66,12 +66,8 @@ export default async function VacancySlugPage({ params }: SlugPageProps) {
     rawSlug = (slug[0] || '').trim();
   }
 
-  if (!rawSlug) {
-    permanentRedirect('/');
-  }
-
-  if (REMOVED_STATIC_VACANCY_IDS.has(rawSlug.toLowerCase())) {
-    permanentRedirect('/?category=latest_job');
+  if (!rawSlug || REMOVED_STATIC_VACANCY_IDS.has(rawSlug.toLowerCase())) {
+    notFound();
   }
 
   const activeVacancies = filterActivePostsWithinDays(INITIAL_VACANCIES);
