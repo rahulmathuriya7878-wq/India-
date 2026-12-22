@@ -4170,7 +4170,167 @@ export const VMOU_KOTA_ADMISSION_2026_27_VACANCY: VacancyItem = {
   updatedAt: '2026-12-20'
 };
 
+export const RPSC_RAS_PRELIMS_RESULT_SCORECARD_2026: VacancyItem = {
+  id: 'rpsc-ras-prelims-result-scorecard-2026',
+  title: 'RPSC RAS Prelims Result & Scorecard 2026 Declared: प्रारंभिक परीक्षा का परिणाम और स्कोर कार्ड जारी',
+  titleHi: 'RPSC RAS परीक्षा रिजल्ट व स्कोर कार्ड 2026 जारी: यहाँ से रोल नंबर अनुसार परिणाम व अंक देखें',
+  shortTitle: 'RPSC RAS Prelims Result & Scorecard 2026',
+  shortTitleHi: 'RPSC RAS रिजल्ट व स्कोर कार्ड 2026',
+  organization: 'RPSC',
+  department: 'Rajasthan Public Service Commission (RPSC), Ajmer',
+  departmentHi: 'राजस्थान लोक सेवा आयोग (RPSC), अजमेर',
+  advtNo: 'RPSC/RAS-RTS/Prelims/2026/Result',
+  category: 'result',
+  tags: [
+    'rpsc ras result 2026',
+    'rpsc ras scorecard 2026',
+    'ras prelims result 22 dec 2026',
+    'rpsc.rajasthan.gov.in resultsearch',
+    'sarkari result rajasthan'
+  ],
+  isTrending: true,
+  isHot: true,
+  isNew: true,
+  clicksCount: 28600,
+  savesCount: 6420,
+  totalPosts: 'RAS / RTS संयुक्त प्रतियोगी परीक्षा 2026',
+  postName: 'Rajasthan State & Subordinate Services (RAS/RTS) Combined Competitive Prelims Result & Scorecard 2026',
+  postNameHi: 'राजस्थान राज्य एवं अधीनस्थ सेवाएं (RAS/RTS) संयुक्त प्रतियोगी प्रारंभिक परीक्षा परिणाम व स्कोर कार्ड 2026',
+  qualification: ['Graduate'],
+  qualificationDetails: 'Candidates who appeared in the RPSC RAS Prelims Examination held on 06 December 2026.',
+  qualificationDetailsHi: '06 दिसंबर 2026 को आयोजित RPSC RAS प्रारंभिक परीक्षा में शामिल हुए सभी स्नातक अभ्यर्थी।',
+  briefSummary: 'RPSC RAS Prelims Result and Scorecard 2026 declared on 22 December 2026. Check marks and qualifying status online at rpsc.rajasthan.gov.in.',
+  briefSummaryHi: 'RPSC RAS प्रारंभिक परीक्षा 2026 का रिजल्ट व स्कोर कार्ड 22 दिसंबर को जारी हो गया है। अभ्यर्थी रोल नंबर और जन्मतिथि से आधिकारिक लिंक पर अंक देखें।',
+  description: 'Check RPSC RAS Prelims Result and Scorecard 2026 directly via rpsc.rajasthan.gov.in using your Roll Number and Date of Birth.',
+  descriptionHi: `राजस्थान लोक सेवा आयोग (RPSC), अजमेर द्वारा RAS/RTS संयुक्त प्रतियोगी प्रारंभिक परीक्षा 2026 (परीक्षा आयोजन: 06 दिसंबर 2026) का परीक्षा परिणाम और स्कोर कार्ड दिनांक 22 दिसंबर 2026 को आधिकारिक रूप से जारी कर दिया गया है।\n\nअभ्यर्थी नीचे दिए गए सीधे आधिकारिक रिजल्ट लिंक के माध्यम से अपना रोल नंबर (Roll Number), जन्मतिथि (Date of Birth) और कैप्चा कोड दर्ज करके अपने विषयवार/कुल प्राप्तांक (Scorecard) तथा मुख्य परीक्षा (RAS Mains) के लिए पात्रता स्थिति तुरंत देख सकते हैं।`,
+  jobLocation: 'सम्पूर्ण राजस्थान (Rajasthan State)',
+  salary: 'Pay Matrix Level-10 to Level-14 (राज्य एवं अधीनस्थ सेवाएं)',
+  salaryHi: 'पे मैट्रिक्स लेवल-10 से लेवल-14 (RAS, RPS, RTS एवं अधीनस्थ सेवाएं)',
+  ageLimit: { min: 21, max: 40, asOnDate: '2026-01-01' },
+  applicationFee: [],
+  importantDates: [
+    { key: 'notificationDate', label: 'Result & Scorecard Released (रिजल्ट व स्कोरकार्ड जारी)', value: '2026-12-22' },
+    { key: 'examDate', label: 'Prelims Exam Conducted (प्रारंभिक परीक्षा आयोजन)', value: '06 दिसंबर 2026' },
+    { key: 'admitCardDate', label: 'Prelims Admit Card Released (एडमिट कार्ड जारी)', value: '03 दिसंबर 2026' },
+    { key: 'mainsExamDate', label: 'RAS Mains Examination (मुख्य परीक्षा संभावित)', value: 'आयोग द्वारा यथासमय घोषित' }
+  ],
+  latestNews: [
+    {
+      id: 'rpsc-ras-result-22-dec-2026',
+      date: '22 दिसंबर 2026',
+      badge: 'RESULT & SCORECARD OUT',
+      headline: 'RPSC RAS परीक्षा 2026 का रिजल्ट और स्कोर कार्ड जारी',
+      details: 'राजस्थान लोक सेवा आयोग (RPSC) ने RAS प्रारंभिक परीक्षा 2026 का परिणाम व व्यक्तिगत स्कोरकार्ड आधिकारिक पोर्टल पर सक्रिय कर दिया है।',
+      linkUrl: 'https://rpsc.rajasthan.gov.in/resultsearch?Pie=RAS_2026_PRE_22122026&Frm=TYPE1B',
+      linkText: 'Check Result & Scorecard',
+      isHighlighted: true
+    }
+  ],
+  postBreakdown: [
+    {
+      postName: 'Rajasthan State Services (RAS, RPS, RAcS, etc.)',
+      postNameHi: 'राजस्थान राज्य सेवाएं (RAS, RPS, लेखा सेवा आदि)',
+      postsCount: 'आधिकारिक विज्ञप्ति के अनुसार',
+      qualification: 'Graduate + Prelims Qualified for Mains',
+      qualificationHi: 'स्नातक + RAS प्रारंभिक परीक्षा उत्तीर्ण'
+    },
+    {
+      postName: 'Rajasthan Subordinate Services (RTS, Tehsildar, etc.)',
+      postNameHi: 'राजस्थान अधीनस्थ सेवाएं (तहसीलदार सेवा, वाणिज्यिक कर, सहकारिता आदि)',
+      postsCount: 'आधिकारिक विज्ञप्ति के अनुसार',
+      qualification: 'Graduate + Prelims Qualified for Mains',
+      qualificationHi: 'स्नातक + RAS प्रारंभिक परीक्षा उत्तीर्ण'
+    }
+  ],
+  selectionProcess: [
+    'Preliminary Examination (Held on 06 Dec 2026 — Result & Scorecard Declared on 22 Dec 2026)',
+    'Main Examination (Written Descriptive — 4 Papers, 800 Marks)',
+    'Personality & Viva-Voce Test (Interview — 100 Marks)',
+    'Document Verification & Final Merit Allocation'
+  ],
+  selectionProcessHi: [
+    'प्रारंभिक परीक्षा (06 दिसंबर 2026 को आयोजित — 22 दिसंबर 2026 को परिणाम व स्कोर कार्ड जारी)',
+    'मुख्य परीक्षा (RAS Mains — वर्णनात्मक लिखित परीक्षा, 4 पेपर कुल 800 अंक)',
+    'साक्षात्कार एवं व्यक्तित्व परीक्षण (Interview — 100 अंक)',
+    'दस्तावेज सत्यापन एवं अंतिम वरीयता सूची'
+  ],
+  requiredDocumentsHi: [
+    'RPSC RAS प्रारंभिक परीक्षा का रोल नंबर (Roll Number) व जन्मतिथि (Date of Birth)',
+    'डाउनलोड किया गया RPSC RAS स्कोर कार्ड प्रिंटआउट एवं प्रारंभिक परीक्षा रिजल्ट कॉपी',
+    'स्नातक (Graduation) की डिग्री व सभी अंकतालिकाएं (मुख्य परीक्षा फॉर्म व DV हेतु)',
+    'मूल निवास व श्रेणी/आरक्षण प्रमाण पत्र (OBC-NCL / EWS / SC / ST / MBC — नियमानुसार)'
+  ],
+  howToApplyHi: [
+    'चरण 1: नीचे दिए गए "Check Result & Scorecard" डायरेक्ट आधिकारिक लिंक (rpsc.rajasthan.gov.in) पर क्लिक करें।',
+    'चरण 2: खुलने वाले RPSC Result Search पेज पर अपना Roll Number (रोल नंबर) दर्ज करें।',
+    'चरण 3: अपनी Date of Birth (जन्मतिथि) चुनें और स्क्रीन पर दिखाई दे रहा Captcha Code भरें।',
+    'चरण 4: "Submit" बटन पर क्लिक करें — स्क्रीन पर आपका RPSC RAS 2026 रिजल्ट स्टेटस व स्कोर कार्ड (प्राप्तांक) प्रदर्शित हो जाएगा।',
+    'चरण 5: भविष्य में मुख्य परीक्षा (RAS Mains) के संदर्भ के लिए अपने स्कोरकार्ड का प्रिंटआउट या PDF सुरक्षित सेव कर लें।'
+  ],
+  directLinks: [
+    {
+      label: 'Check RPSC RAS Result & Scorecard 2026 (Direct Official Link)',
+      actionText: 'Check Result & Scorecard',
+      url: 'https://rpsc.rajasthan.gov.in/resultsearch?Pie=RAS_2026_PRE_22122026&Frm=TYPE1B',
+      isPrimary: true
+    },
+    {
+      label: 'RPSC All Exam Results Page (rpsc.rajasthan.gov.in)',
+      actionText: 'RPSC Results',
+      url: 'https://rpsc.rajasthan.gov.in/results'
+    },
+    {
+      label: 'Rajasthan SSO Portal (SSO ID Login)',
+      actionText: 'SSO Portal',
+      url: 'https://sso.rajasthan.gov.in/'
+    },
+    {
+      label: 'RPSC RAS Prelims Exam Schedule & Pattern Page',
+      actionText: 'Exam Details',
+      url: '/rpsc-ras-prelims-exam-date-2026'
+    },
+    {
+      label: 'Join Official WhatsApp Channel',
+      actionText: 'Join WhatsApp',
+      url: 'https://whatsapp.com/channel/0029VbEOVh74dTnTUUmjcS0j'
+    },
+    {
+      label: 'Join Telegram Channel',
+      actionText: 'Join Telegram',
+      url: 'https://t.me/sarkarivacancynew'
+    }
+  ],
+  officialLinks: {
+    resultPdfUrl: 'https://rpsc.rajasthan.gov.in/resultsearch?Pie=RAS_2026_PRE_22122026&Frm=TYPE1B',
+    officialWebsiteUrl: 'https://rpsc.rajasthan.gov.in/'
+  },
+  faqs: [
+    {
+      qHi: 'RPSC RAS परीक्षा 2026 का रिजल्ट और स्कोर कार्ड कैसे चेक करें?',
+      aHi: 'आयोग के आधिकारिक रिजल्ट पोर्टल rpsc.rajasthan.gov.in/resultsearch पर जाएं, अपना रोल नंबर, जन्मतिथि व कैप्चा दर्ज करके सबमिट करें और अपना स्कोरकार्ड डाउनलोड करें।',
+      q: 'How can I check RPSC RAS 2026 Result and Scorecard?',
+      a: 'Open the official RPSC result search page at rpsc.rajasthan.gov.in, enter your Roll Number, Date of Birth, and Captcha code, then click Submit to view and print your scorecard.'
+    },
+    {
+      qHi: 'क्या RPSC RAS प्रारंभिक परीक्षा के अंक अंतिम मेरिट में जुड़ते हैं?',
+      aHi: 'नहीं, RPSC RAS प्रारंभिक परीक्षा (Prelims) केवल मुख्य परीक्षा (Mains) के लिए स्क्रीनिंग टेस्ट होती है। अंतिम चयन RAS Mains (800 अंक) और Interview (100 अंक) के कुल अंकों से होता है।',
+      q: 'Are RPSC RAS Prelims marks counted in the final merit list?',
+      a: 'No, the RAS Preliminary exam is only a screening test for shortlisting candidates to the Mains exam. Final selection is based on Mains (800 marks) and Interview (100 marks).'
+    },
+    {
+      qHi: 'RPSC RAS स्कोर कार्ड में क्या-क्या जानकारी दिखाई देती है?',
+      aHi: 'स्कोर कार्ड में अभ्यर्थी का नाम, रोल नंबर, श्रेणी, प्रारंभिक परीक्षा में प्राप्त कुल अंक और मुख्य परीक्षा के लिए क्वालिफाइंग स्थिति (Qualified / Not Qualified) दर्ज होती है।',
+      q: 'What details appear on the RPSC RAS Scorecard?',
+      a: 'The scorecard shows candidate details, Roll Number, category, marks obtained in the Prelims exam, and qualifying status for RAS Mains.'
+    }
+  ],
+  status: 'result_declared',
+  createdAt: '2026-12-22',
+  updatedAt: '2026-12-22'
+};
+
 export const ALL_SECTION_UPDATES_NOV_2026: VacancyItem[] = [
+  RPSC_RAS_PRELIMS_RESULT_SCORECARD_2026,
   VMOU_KOTA_ADMISSION_2026_27_VACANCY,
   IGNOU_JANUARY_2027_ADMISSION_VACANCY,
   RAJASTHAN_BEROJGARI_BHATTA_YOJANA_2026,

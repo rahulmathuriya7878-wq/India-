@@ -97,6 +97,7 @@ const REMOVED_VACANCY_SLUGS = new Set([
 ]);
 
 const ACTIVE_VACANCY_SLUGS: readonly string[] = [
+  'rpsc-ras-prelims-result-scorecard-2026',
   'vmou-kota-admission-2026-27-online-form',
   'ignou-january-2027-admission-online-form',
   'rajasthan-berojgari-bhatta-yojana-2026',
