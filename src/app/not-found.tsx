@@ -5,10 +5,6 @@ import { ArrowLeft, Briefcase, FileSearch, Home, Ticket } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'पृष्ठ उपलब्ध नहीं है (404) - sarkarivacancynews.com',
   description: 'खोजा गया पृष्ठ उपलब्ध नहीं है। नवीनतम सरकारी भर्ती, एडमिट कार्ड, रिजल्ट व सरकारी योजनाओं की जानकारी देखें।',
-  robots: {
-    index: false,
-    follow: true,
-  },
 };
 
 export default function NotFound() {

@@ -12,12 +12,12 @@ const INDEXABLE_CATEGORIES = [
   'result',
   'answer_key',
   'scheme',
+  'admission',
   'exam_date',
-  'syllabus',
   'news',
 ] as const;
 
-const FALLBACK_STABLE_DATE = '2026-11-28';
+const FALLBACK_STABLE_DATE = '2026-12-20';
 
 function escapeXml(str: string): string {
   return str
@@ -77,6 +77,9 @@ export async function GET() {
   const policyPages: Array<{ slug: string; priority: string }> = [
     { slug: 'about', priority: '0.6' },
     { slug: 'contact', priority: '0.6' },
+    { slug: 'privacy', priority: '0.5' },
+    { slug: 'terms', priority: '0.5' },
+    { slug: 'disclaimer', priority: '0.5' },
   ];
   policyPages.forEach((p) => {
     xml += `  <url>\n    <loc>${escapeXml(`${baseUrl}/?policy=${p.slug}`)}</loc>\n    <lastmod>${FALLBACK_STABLE_DATE}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${p.priority}</priority>\n  </url>\n`;

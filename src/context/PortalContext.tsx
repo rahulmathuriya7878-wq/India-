@@ -2,7 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { buildCanonicalUrl, applyCanonicalTag, getCanonicalOrigin } from '../utils/seoCanonical';
+import { buildCanonicalUrl, applyCanonicalTag, formatMetaDescription, getCanonicalOrigin } from '../utils/seoCanonical';
 import { useDynamicBreadcrumbSchema } from '../hooks/useDynamicBreadcrumbSchema';
 import { useDynamicJobSchema } from '../hooks/useDynamicJobSchema';
 import { useDynamicFaqSchema } from '../hooks/useDynamicFaqSchema';
@@ -366,16 +366,17 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
           window.history.replaceState({ vacancyId: selectedVacancy.id }, '', url.toString());
         }
         const titleText = `${isHi ? selectedVacancy.titleHi || selectedVacancy.title : selectedVacancy.title} - sarkarivacancynews.com`;
-        const descText =
+        const descText = formatMetaDescription(
           selectedVacancy.briefSummaryHi ||
-          selectedVacancy.briefSummary ||
-          selectedVacancy.descriptionHi ||
-          selectedVacancy.title;
+            selectedVacancy.briefSummary ||
+            selectedVacancy.descriptionHi ||
+            selectedVacancy.title
+        );
         const canonicalHref = buildCanonicalUrl({ vacancyId: selectedVacancy.id });
         const robotsEl = document.querySelector('meta[name="robots"]');
         if (robotsEl) {
           robotsEl.removeAttribute('data-ssr-status');
-          robotsEl.setAttribute('content', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');
+          robotsEl.setAttribute('content', 'index, follow');
         }
         document.title = titleText;
         if (metaDescEl) metaDescEl.setAttribute('content', descText);
@@ -407,7 +408,13 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         }
 
         const catTitle = `${getPortalSectionTitle(selectedCategory, lang)} 2026 - sarkarivacancynews.com`;
-        const catDesc = `सभी ${getPortalSectionTitle(selectedCategory, lang)} की नवीनतम सूची, ऑनलाइन आवेदन, महत्वपूर्ण तिथियां व आधिकारिक अधिसूचना पीडीएफ यहां देखें।`;
+        const catDesc = formatMetaDescription(
+          `सभी ${getPortalSectionTitle(selectedCategory, lang)} की नवीनतम सूची, ऑनलाइन आवेदन प्रक्रिया, महत्वपूर्ण तिथियां, पात्रता एवं आधिकारिक अधिसूचना पीडीएफ लिंक यहां देखें।`
+        );
+        const robotsEl = document.querySelector('meta[name="robots"]');
+        if (robotsEl) {
+          robotsEl.setAttribute('content', 'index, follow');
+        }
         document.title = catTitle;
         if (metaDescEl) metaDescEl.setAttribute('content', catDesc);
         applyCanonicalTag(buildCanonicalUrl({ category: selectedCategory }));
@@ -427,6 +434,10 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
           disclaimer: 'Disclaimer (अस्वीकरण) - sarkarivacancynews.com',
           sitemap: 'HTML Sitemap Directory - sarkarivacancynews.com',
         };
+        const robotsEl = document.querySelector('meta[name="robots"]');
+        if (robotsEl) {
+          robotsEl.setAttribute('content', activePolicyView === 'sitemap' ? 'noindex, follow' : 'index, follow');
+        }
         document.title = policyTitles[activePolicyView] || 'sarkarivacancynews.com';
         applyCanonicalTag(buildCanonicalUrl({ policy: activePolicyView }));
       } else {
@@ -456,7 +467,10 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
           });
           return;
         }
+        const homeDesc =
+          'sarkarivacancynews.com: उत्तर प्रदेश, राजस्थान व केंद्र सरकार की नवीनतम भर्तियों, एडमिट कार्ड, रिजल्ट, परीक्षा तिथियों, एडमिशन व सरकारी योजनाओं की सटीक जानकारी।';
         document.title = 'sarkarivacancynews.com - Latest Govt Jobs, RPSC, RSMSSB & Sarkari Result Portal';
+        if (metaDescEl) metaDescEl.setAttribute('content', homeDesc);
         applyCanonicalTag(buildCanonicalUrl({}));
       }
     } catch (e) {

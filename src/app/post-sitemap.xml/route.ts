@@ -5,7 +5,7 @@ import { DEFAULT_PRODUCTION_ORIGIN } from '@/utils/seoCanonical';
 import { getSocialOgImageUrl } from '@/utils/shareUtils';
 import type { VacancyItem } from '@/types';
 
-const FALLBACK_STABLE_DATE = '2026-11-28';
+const FALLBACK_STABLE_DATE = '2026-12-20';
 
 function escapeXml(str: string): string {
   return str

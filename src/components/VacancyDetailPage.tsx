@@ -23,9 +23,9 @@ import {
   isPostMediaExpired,
   stripMediaFromOldPost,
 } from '../utils/dateUtils';
-import { buildCanonicalUrl, applyCanonicalTag, normalizeBreadcrumbCategoryKey } from '../utils/seoCanonical';
-import { getJobFeaturedImage } from '../utils/thumbnailGenerator';
+import { buildCanonicalUrl, applyCanonicalTag, formatMetaDescription, normalizeBreadcrumbCategoryKey } from '../utils/seoCanonical';
 import {
+  getSocialOgImageUrl,
   getWhatsAppShareUrl,
   SHARE_BASE_URL,
   shareVacancyWithHeading,
@@ -892,7 +892,7 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
     const isResultPostMeta = editablePost.category === 'result' || editablePost.status === 'result_declared';
     const isAnswerKeyMeta = editablePost.category === 'answer_key' || editablePost.status === 'answer_key_out';
     const isExamDateMeta = editablePost.category === 'exam_date';
-    const newDesc = isSchemePost
+    const rawDesc = editablePost.briefSummaryHi || (isSchemePost
       ? `${postTitle}: मुख्य लाभ (${editablePost.yojanaOverview?.maxAnnualAssistance || editablePost.salaryHi || editablePost.salary || 'सरकारी सहायता'}), पात्रता शर्तें, आवश्यक दस्तावेज, अंतिम तिथि एवं ऑनलाइन आवेदन प्रक्रिया।`
       : isAdmissionMeta
       ? `${postTitle}: उपलब्ध पाठ्यक्रम (${editablePost.totalPosts || 'UG / PG / Diploma'}), शैक्षणिक पात्रता, प्रवेश शुल्क, अंतिम तिथि एवं ऑनलाइन आवेदन प्रक्रिया।`
@@ -904,7 +904,8 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
       ? `${postTitle}: आधिकारिक उत्तर कुंजी (Answer Key PDF), सभी पेपर व शिफ्ट्स, ऑनलाइन आपत्ति तिथियां, शुल्क एवं डाउनलोड प्रक्रिया।`
       : isExamDateMeta
       ? `${postTitle}: आधिकारिक परीक्षा तिथि, शिफ्ट शेड्यूल, एडमिट कार्ड जारी होने की संभावित तिथि, परीक्षा पैटर्न एवं महत्वपूर्ण निर्देश।`
-      : `${postTitle}: कुल पद ${editablePost.totalPosts || 'विभिन्न पद'}। भर्ती की शैक्षणिक योग्यता, आयु सीमा, आवेदन शुल्क, परीक्षा तिथि एवं फॉर्म भरने की पूरी प्रक्रिया।`;
+      : `${postTitle}: कुल पद ${editablePost.totalPosts || 'विभिन्न पद'}। भर्ती की शैक्षणिक योग्यता, आयु सीमा, आवेदन शुल्क, परीक्षा तिथि एवं फॉर्म भरने की पूरी प्रक्रिया।`);
+    const newDesc = formatMetaDescription(rawDesc);
     if (metaDesc) {
       metaDesc.setAttribute('content', newDesc);
     }
@@ -915,11 +916,10 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', newDesc);
 
-    // Dynamic High-CTR Featured Image Thumbnail for WhatsApp, Telegram & Social Sharing
-    const featuredThumbUrl = getJobFeaturedImage(editablePost);
-    let ogImage = document.querySelector('meta[property="og:image"]');
+    const featuredThumbUrl = getSocialOgImageUrl(editablePost);
+    const ogImage = document.querySelector('meta[property="og:image"]');
     if (ogImage) ogImage.setAttribute('content', featuredThumbUrl);
-    let twImage = document.querySelector('meta[name="twitter:image"]');
+    const twImage = document.querySelector('meta[name="twitter:image"]');
     if (twImage) twImage.setAttribute('content', featuredThumbUrl);
 
     // Meta keywords & viral tags injection for search engines & web crawlers

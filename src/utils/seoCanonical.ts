@@ -81,8 +81,29 @@ export function buildCanonicalUrl(params: CanonicalParams = {}): string {
     }
   }
 
-  // 5. Default Home Portal URL (matches Next.js SSR canonical without trailing slash)
+  // 5. Default Home Portal URL (exact match with Next.js Metadata canonical)
   return origin;
+}
+
+/**
+ * Formats a clean meta description targeting ~120-160 characters at word boundaries
+ * without cutting mid-word or overflowing search snippets.
+ */
+export function formatMetaDescription(
+  raw?: string | null,
+  fallback = 'sarkarivacancynews.com पर उत्तर प्रदेश, राजस्थान व केंद्र सरकार की नवीनतम भर्तियों, एडमिट कार्ड, रिजल्ट व योजनाओं की सटीक जानकारी देखें।'
+): string {
+  const cleaned = (raw || '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/[✍️📌🚨🎯📄⚠️👇•|]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const source = cleaned.length >= 40 ? cleaned : fallback;
+  if (source.length <= 158) return source;
+  const sliced = source.slice(0, 155);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const trimmed = (lastSpace > 100 ? sliced.slice(0, lastSpace) : sliced).replace(/[,:;.\-–—]+$/, '').trim();
+  return `${trimmed}...`;
 }
 
 /**

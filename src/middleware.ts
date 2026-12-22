@@ -156,21 +156,14 @@ export function middleware(request: NextRequest) {
     hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '0.0.0.0';
   const rawPath = nextUrl.pathname || '/';
 
-  // Skip API routes, Next.js internals, Google verification HTML files, and static/feed files
-  if (
-    rawPath.startsWith('/api/') ||
-    rawPath.startsWith('/_next/') ||
-    /^\/google[a-z0-9_-]+\.html$/i.test(rawPath) ||
-    STATIC_ASSET_EXTENSION_RE.test(rawPath)
-  ) {
-    return NextResponse.next();
-  }
-
+  const cfVisitorRaw = (request.headers.get('cf-visitor') || '').toLowerCase();
+  const isCfHttps = cfVisitorRaw.includes('"https"');
   const forwardedProto = (request.headers.get('x-forwarded-proto') || '')
     .split(',')[0]
     .trim()
     .toLowerCase();
-  const isHttpsRequest = forwardedProto === 'https' || nextUrl.protocol === 'https:';
+  const isHttpsRequest =
+    isCfHttps || forwardedProto === 'https' || nextUrl.protocol === 'https:';
 
   let canonicalHost = 'sarkarivacancynews.com';
   try {
@@ -187,6 +180,21 @@ export function middleware(request: NextRequest) {
     hostname.endsWith('.pages.dev') ||
     hostname.endsWith('.workers.dev');
 
+  // Skip API routes, Next.js internals, Google verification HTML files, and static/feed files (after checking preview host / www redirect)
+  if (
+    rawPath.startsWith('/api/') ||
+    rawPath.startsWith('/_next/') ||
+    /^\/google[a-z0-9_-]+\.html$/i.test(rawPath) ||
+    STATIC_ASSET_EXTENSION_RE.test(rawPath)
+  ) {
+    if (isPreviewMirrorHost) {
+      const staticRes = NextResponse.next();
+      staticRes.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      return staticRes;
+    }
+    return NextResponse.next();
+  }
+
   const needsHostCanonicalRedirect =
     !isLocalHost && !isPreviewMirrorHost && hostname === alternateHost && hostname !== canonicalHost;
   const needsProtoUpgrade =
@@ -194,7 +202,7 @@ export function middleware(request: NextRequest) {
     !isPreviewMirrorHost &&
     hostname === canonicalHost &&
     !isHttpsRequest &&
-    forwardedProto === 'http';
+    (forwardedProto === 'http' || nextUrl.protocol === 'http:');
 
   const buildRedirectTarget = (pathname: string, search = ''): URL => {
     const cleanTargetPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');

@@ -7,6 +7,7 @@ import { getSocialOgImageUrl } from '@/utils/shareUtils';
 import {
   buildBreadcrumbSchema,
   DEFAULT_PRODUCTION_ORIGIN as CANONICAL_ORIGIN,
+  formatMetaDescription,
   getBreadcrumbCategoryLabel,
 } from '@/utils/seoCanonical';
 import type { VacancyItem } from '@/types';
@@ -91,7 +92,8 @@ export function buildVacancyMetadata(matched: VacancyItem): Metadata {
       : isAdmissionPost
         ? `${postTitle}: उपलब्ध पाठ्यक्रम (${matched.totalPosts || 'UG / PG / Diploma'}), शैक्षणिक पात्रता, आवेदन शुल्क, अंतिम तिथि एवं ऑनलाइन प्रवेश आवेदन प्रक्रिया।`
         : `${postTitle}: कुल पद ${matched.totalPosts || 'विभिन्न पद'}। भर्ती की शैक्षणिक योग्यता, आयु सीमा, आवेदन शुल्क, परीक्षा तिथि एवं फॉर्म भरने की पूरी प्रक्रिया।`;
-  const description = matched.briefSummaryHi || fallbackDesc;
+  const rawDescription = matched.briefSummaryHi || fallbackDesc;
+  const description = formatMetaDescription(rawDescription, fallbackDesc);
   const canonical = `${CANONICAL_ORIGIN}/${encodeURIComponent(matched.id)}`;
   const ogImageUrl = getSocialOgImageUrl(matched);
 

@@ -1518,7 +1518,7 @@ export const IBPS_PO_MAINS_RESULT_2026: VacancyItem = {
 export const RPSC_RAS_PRELIMS_EXAM_DATE_2026: VacancyItem = {
   id: 'rpsc-ras-prelims-exam-date-2026',
   title: 'RPSC RAS Prelims Exam City & District Location 2026 Out: आरएएस प्री परीक्षा सिटी और जिला लोकेशन जारी',
-  titleHi: 'RPSC RAS प्री भर्ती परीक्षा 2026 : Exam City (District Location) जारी, एडमिट कार्ड 03 दिसंबर को',
+  titleHi: 'RPSC RAS प्री एग्जाम डेट व Exam City 2026 जारी: 06 दिसंबर को होगी परीक्षा, जानें पूरा शेड्यूल व पैटर्न',
   shortTitle: 'RPSC RAS Exam City 2026 (06 Dec)',
   shortTitleHi: 'RPSC RAS एग्जाम सिटी 2026 जारी',
   organization: 'RPSC',

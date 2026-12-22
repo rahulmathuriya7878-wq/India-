@@ -704,12 +704,9 @@ export const UP_POLICE_SI_RECRUITMENT_2026_VACANCY: VacancyItem = {
       isPrimary: true
     },
     {
-      label: 'UP Police SI 2026 Official Notification PDF (आधिकारिक विज्ञप्ति 35 पेज PDF)',
-      actionText: 'Download PDF',
-      url: '/assets/aistudio/UP_Police_SI_2026_Notification_d3f15bba.pdf',
-      fileName: 'UP-Police-SI-2026-Official-Notification-1668-Posts.pdf',
-      fileSize: '11.9 MB',
-      isPdf: true,
+      label: 'UP Police SI 2026 Official Notification PDF (आधिकारिक विज्ञप्ति व नोटिस बोर्ड)',
+      actionText: 'Official Notice PDF',
+      url: 'https://uppbpb.gov.in/',
       isPrimary: true
     },
     {
@@ -735,7 +732,7 @@ export const UP_POLICE_SI_RECRUITMENT_2026_VACANCY: VacancyItem = {
   ],
   officialLinks: {
     applyOnlineUrl: 'https://uppbpb.gov.in/',
-    notificationPdfUrl: '/assets/aistudio/UP_Police_SI_2026_Notification_d3f15bba.pdf',
+    notificationPdfUrl: 'https://uppbpb.gov.in/',
     officialWebsiteUrl: 'https://uppbpb.gov.in/'
   },
   faqs: [

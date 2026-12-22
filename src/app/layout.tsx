@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: 'sarkarivacancynews.com - Latest Govt Jobs, UP, Rajasthan & Sarkari Result Portal',
   description:
-    'sarkarivacancynews.com: Latest UP Govt, Rajasthan & Central Govt job alerts, UP Police, UPTET, RSMSSB, RPSC, Admit Cards, Sarkari Yojana and Sarkari Results.',
+    'sarkarivacancynews.com: Latest UP, Rajasthan & Central Govt Jobs, Admit Cards, Sarkari Results, Exam Dates, Admissions and Sarkari Yojana updates.',
   keywords: [
     'sarkarivacancynews.com',
     'sarkari vacancy news',
@@ -95,15 +95,13 @@ const BASE_GRAPH_JSON_LD = {
       },
     },
     {
-      '@type': 'WebApplication',
-      '@id': `${SITE_URL}/#application`,
-      name: 'sarkarivacancynews.com Portal',
-      applicationCategory: 'EducationalApplication',
-      operatingSystem: 'All',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'INR',
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'sarkarivacancynews.com',
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/og-preview.png`,
       },
     },
   ],

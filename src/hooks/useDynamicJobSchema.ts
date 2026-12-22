@@ -34,90 +34,61 @@ export function useDynamicJobSchema({
         : vacancy.briefSummary || vacancy.description) ||
       `${title} - sarkarivacancynews.com`;
 
+    // Only recruitment job postings should emit JobPosting schema;
+    // admit cards, results, answer keys, exam dates, admissions, news, and schemes use NewsArticle/Article.
+    const isRecruitmentJob =
+      vacancy.category === 'latest_job' ||
+      vacancy.category === 'upcoming' ||
+      (vacancy.category as string) === 'job' ||
+      (vacancy.category as string) === 'ugc_net';
+
+    if (!isRecruitmentJob) {
+      return null;
+    }
+
     const { datePosted, validThrough } = resolveJobSchemaDates(vacancy);
     const orgName =
       vacancy.departmentHi ||
       vacancy.department ||
       vacancy.organization ||
-      'Rajasthan Government Department';
+      'Government Recruitment Board';
     const orgUrl = vacancy.officialLinks?.officialWebsiteUrl || `${baseOrigin}/`;
 
-    if (vacancy.category === 'scheme') {
-      return JSON.stringify(
-        {
-          '@context': 'https://schema.org',
-          '@type': 'Article',
-          '@id': `${canonicalUrl}#article`,
-          headline: title,
-          description,
-          datePublished: datePosted,
-          dateModified: datePosted,
-          author: {
-            '@type': 'Organization',
-            name: 'sarkarivacancynews.com Editorial Team',
-            url: `${baseOrigin}/`,
-          },
-          publisher: {
-            '@type': 'Organization',
-            name: 'sarkarivacancynews.com',
-            url: `${baseOrigin}/`,
-          },
-          mainEntityOfPage: {
-            '@type': 'WebPage',
-            '@id': canonicalUrl,
-          },
-        },
-        null,
-        2
-      );
-    }
-
-    return JSON.stringify(
-      {
-        '@context': 'https://schema.org/',
-        '@type': 'JobPosting',
-        '@id': `${canonicalUrl}#job`,
-        title,
-        description,
-        identifier: {
-          '@type': 'PropertyValue',
-          name: orgName,
-          value: vacancy.id,
-        },
-        datePosted,
-        validThrough,
-        employmentType: 'FULL_TIME',
-        directApply: true,
-        applicantLocationRequirements: {
-          '@type': 'Country',
-          name: 'India',
-        },
-        baseSalary: {
-          '@type': 'MonetaryAmount',
-          currency: 'INR',
-          value: {
-            '@type': 'QuantitativeValue',
-            value: 28500,
-            unitText: 'MONTH',
-          },
-        },
-        hiringOrganization: {
-          '@type': 'Organization',
-          name: orgName,
-          sameAs: orgUrl,
-        },
-        jobLocation: {
-          '@type': 'Place',
-          address: {
-            '@type': 'PostalAddress',
-            addressRegion: vacancy.jobLocation || 'Rajasthan',
-            addressCountry: 'IN',
-          },
+    const schemaPayload: Record<string, unknown> = {
+      '@context': 'https://schema.org/',
+      '@type': 'JobPosting',
+      '@id': `${canonicalUrl}#job`,
+      title,
+      description,
+      identifier: {
+        '@type': 'PropertyValue',
+        name: orgName,
+        value: vacancy.id,
+      },
+      datePosted,
+      validThrough,
+      employmentType: 'FULL_TIME',
+      directApply: Boolean(vacancy.officialLinks?.applyOnlineUrl),
+      applicantLocationRequirements: {
+        '@type': 'Country',
+        name: 'India',
+      },
+      hiringOrganization: {
+        '@type': 'Organization',
+        name: orgName,
+        sameAs: orgUrl,
+      },
+      jobLocation: {
+        '@type': 'Place',
+        address: {
+          '@type': 'PostalAddress',
+          addressRegion: vacancy.jobLocation || 'India',
+          addressCountry: 'IN',
         },
       },
-      null,
-      2
-    );
+    };
+
+    return JSON.stringify(schemaPayload, null, 2);
   }, [vacancy, lang, origin]);
 
   useEffect(() => {

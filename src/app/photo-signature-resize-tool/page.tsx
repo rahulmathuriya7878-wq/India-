@@ -10,7 +10,7 @@ const CANONICAL_URL = `${SITE_URL}/photo-signature-resize-tool`;
 export const metadata: Metadata = {
   title: 'Photo & Signature Resize Tool Online Free (20KB, 50KB) - SSC, UPSC, RPSC, RSSB | sarkarivacancynews.com',
   description:
-    'Free online Photo and Signature Resize Tool for Rajasthan RPSC, RSSB, SSO, REET, SSC, UPSC and Railway forms. Resize passport photo to 20KB–50KB and signature to 10KB–20KB instantly in your browser.',
+    'Free Photo & Signature Resize Tool for Rajasthan SSO, RPSC, RSSB, SSC, UPSC & Railway forms. Resize photo 20KB-50KB & signature 10KB-20KB in browser.',
   keywords: [
     'photo signature resize tool',
     'photo resize 20kb to 50kb',
@@ -86,7 +86,7 @@ const TOOL_SCHEMA_JSON_LD = {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: SITE_URL,
+          item: `${SITE_URL}/`,
         },
         {
           '@type': 'ListItem',

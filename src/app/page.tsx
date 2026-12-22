@@ -6,6 +6,7 @@ import { filterVacanciesByCategory } from '@/utils/categoryFilter';
 import { filterActivePostsWithinDays } from '@/utils/dateUtils';
 import {
   DEFAULT_PRODUCTION_ORIGIN as CANONICAL_ORIGIN,
+  formatMetaDescription,
   getBreadcrumbCategoryLabel,
   normalizeBreadcrumbCategoryKey,
 } from '@/utils/seoCanonical';
@@ -138,7 +139,9 @@ export async function generateMetadata({
       };
     }
     const catTitle = `${CATEGORY_TITLES[normCat] || getBreadcrumbCategoryLabel(normCat, 'hi')} - sarkarivacancynews.com`;
-    const catDesc = `सभी ${getBreadcrumbCategoryLabel(normCat, 'hi')} की नवीनतम सूची, ऑनलाइन आवेदन, महत्वपूर्ण तिथियां व आधिकारिक अधिसूचना पीडीएफ यहां देखें।`;
+    const catDesc = formatMetaDescription(
+      `सभी ${getBreadcrumbCategoryLabel(normCat, 'hi')} की नवीनतम सूची, ऑनलाइन आवेदन प्रक्रिया, महत्वपूर्ण तिथियां, पात्रता एवं आधिकारिक अधिसूचना पीडीएफ लिंक यहां देखें।`
+    );
     const canonical = `${CANONICAL_ORIGIN}/?category=${encodeURIComponent(normCat)}`;
     return {
       title: catTitle,
@@ -163,27 +166,28 @@ export async function generateMetadata({
     };
   }
 
+  const homeTitle = 'sarkarivacancynews.com - Latest Govt Jobs, RPSC, RSMSSB & Sarkari Result Portal';
+  const homeDesc =
+    'sarkarivacancynews.com: उत्तर प्रदेश, राजस्थान व केंद्र सरकार की नवीनतम भर्तियों, एडमिट कार्ड, रिजल्ट, परीक्षा तिथियों, एडमिशन व सरकारी योजनाओं की सटीक जानकारी।';
+
   return {
-    title: 'sarkarivacancynews.com - Latest Govt Jobs, RPSC, RSMSSB & Sarkari Result Portal',
-    description:
-      'sarkarivacancynews.com: सभी प्रमुख नवीनतम भर्ती परीक्षा एवं जनकल्याणकारी सरकारी योजनाओं की सत्यापित हिंदी जानकारी।',
+    title: homeTitle,
+    description: homeDesc,
     alternates: { canonical: CANONICAL_ORIGIN },
     robots: INDEXABLE_ROBOTS,
     openGraph: {
       siteName: 'sarkarivacancynews.com',
       locale: 'hi_IN',
       type: 'website',
-      title: 'sarkarivacancynews.com - Latest Govt Jobs, RPSC, RSMSSB & Sarkari Result Portal',
-      description:
-        'sarkarivacancynews.com: सभी प्रमुख नवीनतम भर्ती परीक्षा एवं जनकल्याणकारी सरकारी योजनाओं की सत्यापित हिंदी जानकारी।',
+      title: homeTitle,
+      description: homeDesc,
       url: CANONICAL_ORIGIN,
       images: [{ url: `${CANONICAL_ORIGIN}/og-preview.png` }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'sarkarivacancynews.com - Latest Govt Jobs, RPSC, RSMSSB & Sarkari Result Portal',
-      description:
-        'sarkarivacancynews.com: सभी प्रमुख नवीनतम भर्ती परीक्षा एवं जनकल्याणकारी सरकारी योजनाओं की सत्यापित हिंदी जानकारी।',
+      title: homeTitle,
+      description: homeDesc,
       images: [`${CANONICAL_ORIGIN}/og-preview.png`],
     },
   };
