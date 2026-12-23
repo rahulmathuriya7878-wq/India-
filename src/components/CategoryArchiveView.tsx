@@ -437,34 +437,6 @@ export const CategoryArchiveView: React.FC<CategoryArchiveViewProps> = ({
                           )}
                         </div>
                       )}
-
-                      {(item.briefSummaryHi || item.descriptionHi || item.briefSummary || item.description) && (
-                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3 pt-1">
-                          {isHi
-                            ? item.briefSummaryHi || item.descriptionHi || item.briefSummary || item.description
-                            : item.briefSummary || item.description || item.briefSummaryHi || item.descriptionHi}
-                        </p>
-                      )}
-
-                      <div className="pt-1 flex items-center justify-between gap-2 text-xs">
-                        {item.qualificationDetailsHi && (
-                          <span className="text-slate-500 line-clamp-1">
-                            {isHi ? 'योग्यता/पात्रता: ' : 'Eligibility: '}
-                            <strong className="text-slate-700 font-semibold">{item.qualificationDetailsHi}</strong>
-                          </span>
-                        )}
-                        <a
-                          href={`/${encodeURIComponent(item.id)}`}
-                          onClick={(e) => {
-                            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                            e.preventDefault();
-                            onSelectVacancy(item);
-                          }}
-                          className="text-[#15803d] hover:underline font-bold shrink-0 ml-auto"
-                        >
-                          {isHi ? 'विवरण देखें →' : 'View Details →'}
-                        </a>
-                      </div>
                     </header>
                   </article>
                 );
