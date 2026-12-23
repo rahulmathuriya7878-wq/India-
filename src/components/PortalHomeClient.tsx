@@ -1,19 +1,21 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef } from 'react';
+import dynamic from 'next/dynamic';
 import { getPortalSectionTitle, usePortal, type PolicyViewType } from '../context/PortalContext';
 import { INITIAL_VACANCIES } from '../data/mockVacancies';
 import { filterVacanciesByCategory, normalizePortalCategory } from '../utils/categoryFilter';
 import { FastUpdatesGrid } from './FastUpdatesGrid';
 import { HomeEditorialGuide } from './HomeEditorialGuide';
-import { PrivacyPolicy } from './PrivacyPolicy';
-import { TermsAndConditions } from './TermsAndConditions';
-import { ContactUs } from './ContactUs';
-import { AboutUs } from './AboutUs';
-import { Disclaimer } from './Disclaimer';
-import { VacancyDetailPage } from './VacancyDetailPage';
-import { CategoryArchiveView } from './CategoryArchiveView';
-import { SitemapPage } from './SitemapPage';
+
+const PrivacyPolicy = dynamic(() => import('./PrivacyPolicy').then((m) => m.PrivacyPolicy));
+const TermsAndConditions = dynamic(() => import('./TermsAndConditions').then((m) => m.TermsAndConditions));
+const ContactUs = dynamic(() => import('./ContactUs').then((m) => m.ContactUs));
+const AboutUs = dynamic(() => import('./AboutUs').then((m) => m.AboutUs));
+const Disclaimer = dynamic(() => import('./Disclaimer').then((m) => m.Disclaimer));
+const VacancyDetailPage = dynamic(() => import('./VacancyDetailPage').then((m) => m.VacancyDetailPage));
+const CategoryArchiveView = dynamic(() => import('./CategoryArchiveView').then((m) => m.CategoryArchiveView));
+const SitemapPage = dynamic(() => import('./SitemapPage').then((m) => m.SitemapPage));
 
 interface PortalHomeClientProps {
   initialVacancyId?: string | null;

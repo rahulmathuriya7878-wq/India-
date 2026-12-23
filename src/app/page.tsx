@@ -7,6 +7,7 @@ import { filterActivePostsWithinDays } from '@/utils/dateUtils';
 import {
   DEFAULT_PRODUCTION_ORIGIN as CANONICAL_ORIGIN,
   formatMetaDescription,
+  formatSeoTitle,
   getBreadcrumbCategoryLabel,
   normalizeBreadcrumbCategoryKey,
 } from '@/utils/seoCanonical';
@@ -73,7 +74,7 @@ export async function generateMetadata({
 
   if (searchParam) {
     return {
-      title: `खोज परिणाम: ${searchParam} - sarkarivacancynews.com`,
+      title: formatSeoTitle(`खोज: ${searchParam}`),
       alternates: { canonical: CANONICAL_ORIGIN },
       robots: { index: false, follow: true },
     };
@@ -138,7 +139,10 @@ export async function generateMetadata({
         robots: { index: false, follow: true },
       };
     }
-    const catTitle = `${CATEGORY_TITLES[normCat] || getBreadcrumbCategoryLabel(normCat, 'hi')} - sarkarivacancynews.com`;
+    const catTitle = formatSeoTitle(
+      CATEGORY_TITLES[normCat] || getBreadcrumbCategoryLabel(normCat, 'hi'),
+      ''
+    );
     const catDesc = formatMetaDescription(
       `सभी ${getBreadcrumbCategoryLabel(normCat, 'hi')} की नवीनतम सूची, ऑनलाइन आवेदन प्रक्रिया, महत्वपूर्ण तिथियां, पात्रता एवं आधिकारिक अधिसूचना पीडीएफ लिंक यहां देखें।`
     );
@@ -166,9 +170,10 @@ export async function generateMetadata({
     };
   }
 
-  const homeTitle = 'sarkarivacancynews.com - Latest Govt Jobs, RPSC, RSMSSB & Sarkari Result Portal';
-  const homeDesc =
-    'sarkarivacancynews.com: उत्तर प्रदेश, राजस्थान व केंद्र सरकार की नवीनतम भर्तियों, एडमिट कार्ड, रिजल्ट, परीक्षा तिथियों, एडमिशन व सरकारी योजनाओं की सटीक जानकारी।';
+  const homeTitle = 'Sarkari Vacancy News: Govt Jobs, Result & Admit Card 2026';
+  const homeDesc = formatMetaDescription(
+    'उत्तर प्रदेश, राजस्थान व केंद्र सरकार की नवीनतम भर्तियों, एडमिट कार्ड, रिजल्ट, परीक्षा तिथियों, एडमिशन व सरकारी योजनाओं की सटीक जानकारी देखें।'
+  );
 
   return {
     title: homeTitle,

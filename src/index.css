@@ -19,7 +19,7 @@
   }
 
   body {
-    font-family: 'Inter', 'Roboto', 'Noto Sans Devanagari', 'Mangal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: var(--font-plus-jakarta), var(--font-noto-devanagari), 'Mangal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     -webkit-font-smoothing: antialiased;
     font-size: 15px;
     line-height: 1.6;
@@ -29,7 +29,7 @@
 
   /* Main Page & Post H1 Title - Balanced 22px to 26px Bold */
   h1, .post-title {
-    font-family: 'Inter', 'Roboto', 'Noto Sans Devanagari', -apple-system, sans-serif;
+    font-family: var(--font-plus-jakarta), var(--font-noto-devanagari), -apple-system, sans-serif;
     font-size: clamp(21px, 3vw, 25px);
     font-weight: 800;
     line-height: 1.35;
@@ -39,7 +39,7 @@
 
   /* Section Headings H2 / H3 - Balanced 18px to 21px Bold */
   h2, .headlight, .headline {
-    font-family: 'Inter', 'Roboto', 'Noto Sans Devanagari', -apple-system, sans-serif;
+    font-family: var(--font-plus-jakarta), var(--font-noto-devanagari), -apple-system, sans-serif;
     font-size: clamp(18px, 2.5vw, 21px);
     font-weight: 700;
     line-height: 1.4;
@@ -47,7 +47,7 @@
   }
 
   h3 {
-    font-family: 'Inter', 'Roboto', 'Noto Sans Devanagari', -apple-system, sans-serif;
+    font-family: var(--font-plus-jakarta), var(--font-noto-devanagari), -apple-system, sans-serif;
     font-size: clamp(16px, 2vw, 18px);
     font-weight: 600;
     line-height: 1.4;
@@ -55,7 +55,7 @@
   }
 
   h4, h5, h6 {
-    font-family: 'Inter', 'Roboto', 'Noto Sans Devanagari', -apple-system, sans-serif;
+    font-family: var(--font-plus-jakarta), var(--font-noto-devanagari), -apple-system, sans-serif;
     font-size: 15px;
     font-weight: 700;
     color: #1e293b;

@@ -1,9 +1,32 @@
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
+import { JetBrains_Mono, Noto_Sans_Devanagari, Plus_Jakarta_Sans } from 'next/font/google';
 import '@/index.css';
 import { PortalProvider } from '@/context/PortalContext';
 import { PortalLayoutChrome } from '@/components/PortalLayoutChrome';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { DEFAULT_PRODUCTION_ORIGIN as SITE_URL } from '@/utils/seoCanonical';
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '600', '700'],
+  display: 'swap',
+  variable: '--font-plus-jakarta',
+});
+
+const notoSansDevanagari = Noto_Sans_Devanagari({
+  subsets: ['devanagari'],
+  weight: ['400', '600', '700'],
+  display: 'swap',
+  variable: '--font-noto-devanagari',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '600'],
+  display: 'swap',
+  variable: '--font-jetbrains-mono',
+});
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -13,9 +36,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'sarkarivacancynews.com - Latest Govt Jobs, UP, Rajasthan & Sarkari Result Portal',
+  title: 'Sarkari Vacancy News: Govt Jobs, Result & Admit Card 2026',
   description:
-    'sarkarivacancynews.com: Latest UP, Rajasthan & Central Govt Jobs, Admit Cards, Sarkari Results, Exam Dates, Admissions and Sarkari Yojana updates.',
+    'Latest UP, Rajasthan & Central Govt Jobs 2026, Admit Cards, Sarkari Results, Exam Dates, Admissions & Yojana updates at sarkarivacancynews.com.',
   keywords: [
     'sarkarivacancynews.com',
     'sarkari vacancy news',
@@ -113,24 +136,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="hi">
+    <html
+      lang="hi"
+      className={`${plusJakartaSans.variable} ${notoSansDevanagari.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
-        />
         <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
-        <script
-          async
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-KWS3CD98"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());`,
-          }}
-        />
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3685358978707773"
@@ -141,12 +153,20 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(BASE_GRAPH_JSON_LD).replace(/</g, '\\u003c') }}
         />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <ErrorBoundary>
           <PortalProvider>
             <PortalLayoutChrome>{children}</PortalLayoutChrome>
           </PortalProvider>
         </ErrorBoundary>
+        <Script
+          id="gtm-loader"
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-KWS3CD98"
+        />
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());`}
+        </Script>
       </body>
     </html>
   );

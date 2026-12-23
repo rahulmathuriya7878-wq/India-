@@ -8,7 +8,7 @@ import { DEFAULT_PRODUCTION_ORIGIN as SITE_URL } from '@/utils/seoCanonical';
 const CANONICAL_URL = `${SITE_URL}/photo-signature-resize-tool`;
 
 export const metadata: Metadata = {
-  title: 'Photo & Signature Resize Tool Online Free (20KB, 50KB) - SSC, UPSC, RPSC, RSSB | sarkarivacancynews.com',
+  title: 'Photo & Signature Resize Tool (20KB-50KB) | Sarkari Vacancy',
   description:
     'Free Photo & Signature Resize Tool for Rajasthan SSO, RPSC, RSSB, SSC, UPSC & Railway forms. Resize photo 20KB-50KB & signature 10KB-20KB in browser.',
   keywords: [
@@ -86,7 +86,7 @@ const TOOL_SCHEMA_JSON_LD = {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: `${SITE_URL}/`,
+          item: SITE_URL,
         },
         {
           '@type': 'ListItem',

@@ -23,7 +23,7 @@ import {
   isPostMediaExpired,
   stripMediaFromOldPost,
 } from '../utils/dateUtils';
-import { buildCanonicalUrl, applyCanonicalTag, formatMetaDescription, normalizeBreadcrumbCategoryKey } from '../utils/seoCanonical';
+import { buildCanonicalUrl, applyCanonicalTag, formatMetaDescription, formatSeoTitle, normalizeBreadcrumbCategoryKey } from '../utils/seoCanonical';
 import {
   getSocialOgImageUrl,
   getWhatsAppShareUrl,
@@ -880,7 +880,9 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
 
     // Dynamic Title & SEO
     const originalTitle = document.title;
-    const cleanTitle = `${postTitle} - sarkarivacancynews.com`;
+    const seoBaseTitle =
+      editablePost.shortTitleHi || editablePost.shortTitle || postTitle;
+    const cleanTitle = formatSeoTitle(seoBaseTitle);
     document.title = cleanTitle;
 
     // Dynamic Meta Description & OpenGraph Tags

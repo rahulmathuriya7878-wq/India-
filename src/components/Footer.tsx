@@ -189,7 +189,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Bottom Copyright Row */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-600">
-          <div>
+          <div suppressHydrationWarning>
             © {new Date().getFullYear()} sarkarivacancynews.com —{' '}
             {isHi ? 'सर्वाधिकार सुरक्षित।' : 'All Rights Reserved.'}
           </div>

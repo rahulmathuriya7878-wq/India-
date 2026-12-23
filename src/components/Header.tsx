@@ -132,7 +132,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
           {/* Marquee Ticker with latest added posts */}
           <div className="overflow-hidden whitespace-nowrap flex-1 relative group">
-            <div className="animate-marquee inline-flex items-center gap-6" style={{ animationDuration: '200s', animation: 'marquee 200s linear infinite' }}>
+            <div className="animate-marquee inline-flex items-center gap-6">
               {tickerItems.length > 0 ? (
                 <>
                   <div className="inline-flex items-center gap-6">

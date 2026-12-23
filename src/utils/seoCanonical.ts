@@ -107,6 +107,35 @@ export function formatMetaDescription(
 }
 
 /**
+ * Formats a concise, keyword-first SERP <title> targeting <= 62 characters
+ * so Google does not truncate titles while keeping full Hindi headlines in <h1>.
+ */
+export function formatSeoTitle(
+  raw?: string | null,
+  brandSuffix = 'Sarkari Vacancy News',
+  maxLength = 62
+): string {
+  const cleaned = (raw || '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/[✍️📌🚨🎯📄⚠️👇•]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const fallback = 'Sarkari Vacancy News: Govt Jobs, Result & Admit Card 2026';
+  if (!cleaned) return fallback;
+
+  const fullWithBrand = brandSuffix ? `${cleaned} | ${brandSuffix}` : cleaned;
+  if (fullWithBrand.length <= maxLength) return fullWithBrand;
+  if (cleaned.length <= maxLength) return cleaned;
+
+  const sliced = cleaned.slice(0, maxLength - 3);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const cut = (lastSpace >= 28 ? sliced.slice(0, lastSpace) : sliced)
+    .replace(/[,:;.\-–—|]+$/, '')
+    .trim();
+  return `${cut}...`;
+}
+
+/**
  * Applies the canonical link tag and OpenGraph URL tag to the document <head>.
  * Removes any stray duplicate canonical tags.
  */

@@ -35,9 +35,11 @@ export interface AdSectionProps {
  * - Safely waits for container width > 0 before pushing to adsbygoogle
  * - Relies on the official AdSense <script> rendered in <head> (layout.tsx)
  */
+const DEFAULT_ADSENSE_CLIENT = 'ca-pub-3685358978707773';
+
 export const AdSection: React.FC<AdSectionProps> = ({
   slot = '3785509362',
-  client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || 'ca-pub-3685358978707773',
+  client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || DEFAULT_ADSENSE_CLIENT,
   format = 'auto',
   className = '',
   label = '',
@@ -46,6 +48,9 @@ export const AdSection: React.FC<AdSectionProps> = ({
   style,
   embedded = false,
 }) => {
+  const resolvedClient = /^ca-pub-\d+$/.test(String(client || '').trim())
+    ? String(client).trim()
+    : DEFAULT_ADSENSE_CLIENT;
   const containerRef = useRef<HTMLDivElement>(null);
   const adRef = useRef<HTMLModElement>(null);
   const isPushed = useRef<boolean>(false);
@@ -115,7 +120,7 @@ export const AdSection: React.FC<AdSectionProps> = ({
         observer.disconnect();
       }
     };
-  }, [client, slot]);
+  }, [resolvedClient, slot]);
 
   const resolvedMinHeight = typeof minHeight === 'number' ? `${minHeight}px` : minHeight;
   const resolvedSlot = /^\d+$/.test(String(slot).trim()) ? String(slot).trim() : '3785509362';
@@ -136,10 +141,11 @@ export const AdSection: React.FC<AdSectionProps> = ({
         </div>
       )}
 
-      <div className="block w-full">
+      <div className="block w-full" suppressHydrationWarning>
         <ins
           ref={adRef}
           className="adsbygoogle"
+          suppressHydrationWarning
           style={
             embedded
               ? {
@@ -153,7 +159,7 @@ export const AdSection: React.FC<AdSectionProps> = ({
                   minHeight: resolvedMinHeight,
                 }
           }
-          data-ad-client={client}
+          data-ad-client={resolvedClient}
           data-ad-slot={resolvedSlot}
           data-ad-format={format}
           data-full-width-responsive={responsive ? 'true' : 'false'}

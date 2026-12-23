@@ -8,6 +8,7 @@ import {
   buildBreadcrumbSchema,
   DEFAULT_PRODUCTION_ORIGIN as CANONICAL_ORIGIN,
   formatMetaDescription,
+  formatSeoTitle,
   getBreadcrumbCategoryLabel,
 } from '@/utils/seoCanonical';
 import type { VacancyItem } from '@/types';
@@ -25,40 +26,40 @@ export const INDEXABLE_ROBOTS: Metadata['robots'] = {
 };
 
 export const CATEGORY_TITLES: Record<string, string> = {
-  latest_job: 'लेटेस्ट जॉब्स 2026 - उत्तर प्रदेश, राजस्थान व केंद्र सरकारी नौकरियां',
-  admit_card: 'एडमिट कार्ड 2026 - प्रवेश पत्र डाउनलोड करें',
-  result: 'रिजल्ट 2026 - सरकारी भर्ती परिणाम एवं कट ऑफ मार्क्स',
-  answer_key: 'उत्तर कुंजी (Answer Key) 2026 - आधिकारिक आंसर की',
-  scheme: 'सरकारी योजनाएं 2026 - उत्तर प्रदेश, राजस्थान एवं केंद्र सरकारी योजनाएं',
-  admission: 'एडमिशन (Admission) 2026-27 - प्रवेश फॉर्म, एंट्रेंस परीक्षा एवं काउंसलिंग अपडेट',
-  news: 'लेटेस्ट न्यूज़ 2026 - सरकारी भर्ती व परीक्षा ताज़ा समाचार',
-  exam_date: 'परीक्षा तिथियां (Exam Dates) 2026 - एग्जाम कैलेंडर',
-  syllabus: 'पाठ्यक्रम (Syllabus) 2026 - विस्तृत सिलेबस एवं परीक्षा पैटर्न',
+  latest_job: 'Latest Govt Jobs 2026 | लेटेस्ट सरकारी नौकरियां',
+  admit_card: 'Admit Card 2026 | प्रवेश पत्र डाउनलोड',
+  result: 'Sarkari Result 2026 | परीक्षा परिणाम व कट ऑफ',
+  answer_key: 'Answer Key 2026 | आधिकारिक उत्तर कुंजी',
+  scheme: 'Sarkari Yojana 2026 | सरकारी योजनाएं',
+  admission: 'Admission 2026-27 | ऑनलाइन प्रवेश फॉर्म',
+  news: 'Latest News 2026 | भर्ती व परीक्षा समाचार',
+  exam_date: 'Exam Dates 2026 | परीक्षा कैलेंडर',
+  syllabus: 'Syllabus 2026 | सिलेबस व परीक्षा पैटर्न',
 };
 
 export const POLICY_META: Record<string, { title: string; desc: string; noindex?: boolean }> = {
   about: {
-    title: 'About Us (हमारे बारे में) - sarkarivacancynews.com',
+    title: 'About Us | Sarkari Vacancy News',
     desc: 'sarkarivacancynews.com के बारे में जानें: उत्तर प्रदेश, राजस्थान एवं केंद्र सरकार की सभी भर्तियों, एडमिट कार्ड, रिजल्ट व सरकारी योजनाओं की सटीक जानकारी।',
   },
   contact: {
-    title: 'Contact Us (संपर्क करें) - sarkarivacancynews.com',
+    title: 'Contact Us | Sarkari Vacancy News',
     desc: 'sarkarivacancynews.com टीम से संपर्क करें: किसी भर्ती अपडेट, त्रुटि सुधार या सुझाव के लिए आधिकारिक ईमेल व सहायता माध्यम।',
   },
   privacy: {
-    title: 'Privacy Policy (गोपनीयता नीति) - sarkarivacancynews.com',
+    title: 'Privacy Policy | Sarkari Vacancy News',
     desc: 'sarkarivacancynews.com गोपनीयता नीति: उपयोगकर्ता की गोपनीयता, ब्राउज़र स्टोरेज, कुकीज़ तथा Google AdSense विज्ञापन मानकों की पूरी जानकारी।',
   },
   terms: {
-    title: 'Terms & Conditions (नियम एवं शर्तें) - sarkarivacancynews.com',
+    title: 'Terms & Conditions | Sarkari Vacancy News',
     desc: 'sarkarivacancynews.com पोर्टल के उपयोग की नियम एवं शर्तें। आधिकारिक वेबसाइट सत्यापन व सामग्री उपयोग दिशा-निर्देश।',
   },
   disclaimer: {
-    title: 'Disclaimer (अस्वीकरण) - sarkarivacancynews.com',
+    title: 'Disclaimer | Sarkari Vacancy News',
     desc: 'sarkarivacancynews.com अस्वीकरण: यह एक स्वतंत्र सूचनात्मक रोजगार समाचार पोर्टल है, किसी सरकारी संस्था से संबद्ध नहीं है।',
   },
   sitemap: {
-    title: 'HTML Sitemap Directory - sarkarivacancynews.com',
+    title: 'HTML Sitemap | Sarkari Vacancy News',
     desc: 'sarkarivacancynews.com पोर्टल के सभी सक्रिय पेज, श्रेणियां एवं पोस्ट्स की सूची।',
     noindex: true,
   },
@@ -81,7 +82,8 @@ export const REMOVED_STATIC_VACANCY_IDS = new Set([
 
 export function buildVacancyMetadata(matched: VacancyItem): Metadata {
   const postTitle = matched.titleHi || matched.title;
-  const title = `${postTitle} - sarkarivacancynews.com`;
+  const seoHeadline = matched.shortTitleHi || matched.shortTitle || postTitle;
+  const title = formatSeoTitle(seoHeadline);
   const isAdmitPost = matched.category === 'admit_card' || matched.status === 'admit_card_out';
   const isResultPost = matched.category === 'result' || matched.status === 'result_declared';
   const isAdmissionPost = matched.category === 'admission';

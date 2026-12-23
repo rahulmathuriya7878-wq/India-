@@ -2,7 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { buildCanonicalUrl, applyCanonicalTag, formatMetaDescription, getCanonicalOrigin } from '../utils/seoCanonical';
+import { buildCanonicalUrl, applyCanonicalTag, formatMetaDescription, formatSeoTitle, getCanonicalOrigin } from '../utils/seoCanonical';
 import { useDynamicBreadcrumbSchema } from '../hooks/useDynamicBreadcrumbSchema';
 import { useDynamicJobSchema } from '../hooks/useDynamicJobSchema';
 import { useDynamicFaqSchema } from '../hooks/useDynamicFaqSchema';
@@ -94,9 +94,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     !pathname?.startsWith('/admin/');
   const [lang] = useState<LanguageMode>('hi');
   const [deletedIds, setDeletedIds] = useState<string[]>([]);
-  const [vacancies, setVacancies] = useState<VacancyItem[]>(() =>
-    stripMediaFromOldPosts(INITIAL_VACANCIES, MEDIA_RETENTION_MAX_AGE_DAYS)
-  );
+  const [vacancies, setVacancies] = useState<VacancyItem[]>(INITIAL_VACANCIES);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<CategoryType | 'ALL'>('ALL');
   const [selectedVacancy, setSelectedVacancy] = useState<VacancyItem | null>(null);
@@ -365,7 +363,10 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
           url.search = '';
           window.history.replaceState({ vacancyId: selectedVacancy.id }, '', url.toString());
         }
-        const titleText = `${isHi ? selectedVacancy.titleHi || selectedVacancy.title : selectedVacancy.title} - sarkarivacancynews.com`;
+        const seoBaseTitle = isHi
+          ? selectedVacancy.shortTitleHi || selectedVacancy.shortTitle || selectedVacancy.titleHi || selectedVacancy.title
+          : selectedVacancy.shortTitle || selectedVacancy.title;
+        const titleText = formatSeoTitle(seoBaseTitle);
         const descText = formatMetaDescription(
           selectedVacancy.briefSummaryHi ||
             selectedVacancy.briefSummary ||
@@ -407,7 +408,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
           window.history.replaceState({ category: selectedCategory }, '', url.toString());
         }
 
-        const catTitle = `${getPortalSectionTitle(selectedCategory, lang)} 2026 - sarkarivacancynews.com`;
+        const catTitle = formatSeoTitle(`${getPortalSectionTitle(selectedCategory, lang)} 2026`);
         const catDesc = formatMetaDescription(
           `सभी ${getPortalSectionTitle(selectedCategory, lang)} की नवीनतम सूची, ऑनलाइन आवेदन प्रक्रिया, महत्वपूर्ण तिथियां, पात्रता एवं आधिकारिक अधिसूचना पीडीएफ लिंक यहां देखें।`
         );
@@ -427,12 +428,12 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
           window.history.replaceState({ policy: activePolicyView }, '', url.toString());
         }
         const policyTitles: Record<PolicyViewType, string> = {
-          about: 'About Us (हमारे बारे में) - sarkarivacancynews.com',
-          contact: 'Contact Us (संपर्क करें) - sarkarivacancynews.com',
-          privacy: 'Privacy Policy (गोपनीयता नीति) - sarkarivacancynews.com',
-          terms: 'Terms & Conditions (नियम एवं शर्तें) - sarkarivacancynews.com',
-          disclaimer: 'Disclaimer (अस्वीकरण) - sarkarivacancynews.com',
-          sitemap: 'HTML Sitemap Directory - sarkarivacancynews.com',
+          about: 'About Us | Sarkari Vacancy News',
+          contact: 'Contact Us | Sarkari Vacancy News',
+          privacy: 'Privacy Policy | Sarkari Vacancy News',
+          terms: 'Terms & Conditions | Sarkari Vacancy News',
+          disclaimer: 'Disclaimer | Sarkari Vacancy News',
+          sitemap: 'HTML Sitemap | Sarkari Vacancy News',
         };
         const robotsEl = document.querySelector('meta[name="robots"]');
         if (robotsEl) {
@@ -467,9 +468,10 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
           });
           return;
         }
-        const homeDesc =
-          'sarkarivacancynews.com: उत्तर प्रदेश, राजस्थान व केंद्र सरकार की नवीनतम भर्तियों, एडमिट कार्ड, रिजल्ट, परीक्षा तिथियों, एडमिशन व सरकारी योजनाओं की सटीक जानकारी।';
-        document.title = 'sarkarivacancynews.com - Latest Govt Jobs, RPSC, RSMSSB & Sarkari Result Portal';
+        const homeDesc = formatMetaDescription(
+          'उत्तर प्रदेश, राजस्थान व केंद्र सरकार की नवीनतम भर्तियों, एडमिट कार्ड, रिजल्ट, परीक्षा तिथियों, एडमिशन व सरकारी योजनाओं की सटीक जानकारी देखें।'
+        );
+        document.title = 'Sarkari Vacancy News: Govt Jobs, Result & Admit Card 2026';
         if (metaDescEl) metaDescEl.setAttribute('content', homeDesc);
         applyCanonicalTag(buildCanonicalUrl({}));
       }
