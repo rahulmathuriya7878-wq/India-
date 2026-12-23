@@ -406,7 +406,7 @@ export const FastUpdatesGrid: React.FC<FastUpdatesGridProps> = ({
               >
                 <AdSection
                   slot="3785509362"
-                  client="ca-pub-3685358978707773"
+                  client="ca-pub-3176571184961509"
                   minHeight={100}
                   embedded
                 />
@@ -431,7 +431,7 @@ export const FastUpdatesGrid: React.FC<FastUpdatesGridProps> = ({
               >
                 <AdSection 
                   slot="3785509362" 
-                  client="ca-pub-3685358978707773" 
+                  client="ca-pub-3176571184961509" 
                   minHeight={100}
                   embedded
                 />

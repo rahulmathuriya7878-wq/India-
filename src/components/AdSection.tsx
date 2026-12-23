@@ -35,7 +35,7 @@ export interface AdSectionProps {
  * - Safely waits for container width > 0 before pushing to adsbygoogle
  * - Relies on the official AdSense <script> rendered in <head> (layout.tsx)
  */
-const DEFAULT_ADSENSE_CLIENT = 'ca-pub-3685358978707773';
+const DEFAULT_ADSENSE_CLIENT = 'ca-pub-3176571184961509';
 
 export const AdSection: React.FC<AdSectionProps> = ({
   slot = '3785509362',

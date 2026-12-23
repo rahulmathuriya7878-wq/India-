@@ -90,7 +90,7 @@ export const metadata: Metadata = {
       'lTKi1f0ZNHKY5XMyfOKA0U6GyrqfzVUXkfy_BVvC6I4',
       'bAKCo-Lc77-L8y34N_6hBGgCnBeCRLdCr8Ev1R6Wspc',
     ],
-    'google-adsense-account': 'ca-pub-3685358978707773',
+    'google-adsense-account': 'ca-pub-3176571184961509',
     'revisit-after': '1 days',
     'rating': 'general',
     'distribution': 'global',
@@ -150,7 +150,7 @@ export default function RootLayout({
         <script
           async
           suppressHydrationWarning
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3685358978707773"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3176571184961509"
           crossOrigin="anonymous"
         />
       </head>
