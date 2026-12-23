@@ -1820,7 +1820,7 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                 >
                   <AdSection 
                     slot="3785509362"
-                    client="ca-pub-3176571184961509"
+                    client="ca-pub-3685358978707773"
                     minHeight={90}
                     embedded
                   />
@@ -3867,7 +3867,7 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
               >
                 <AdSection 
                   slot="3785509362"
-                  client="ca-pub-3176571184961509"
+                  client="ca-pub-3685358978707773"
                   minHeight={90}
                   embedded
                 />

@@ -37,7 +37,7 @@ export interface AdSectionProps {
  */
 export const AdSection: React.FC<AdSectionProps> = ({
   slot = '3785509362',
-  client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || 'ca-pub-3176571184961509',
+  client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || 'ca-pub-3685358978707773',
   format = 'auto',
   className = '',
   label = '',
