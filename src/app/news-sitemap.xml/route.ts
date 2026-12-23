@@ -9,6 +9,8 @@ import { filterVacanciesByCategory } from '@/utils/categoryFilter';
 import { DEFAULT_PRODUCTION_ORIGIN } from '@/utils/seoCanonical';
 import type { VacancyItem } from '@/types';
 
+export const dynamic = 'force-dynamic';
+
 const FALLBACK_STABLE_DATE = '2026-12-22';
 
 function escapeXml(str: string): string {
@@ -27,20 +29,28 @@ function getPostLastMod(v: VacancyItem): string {
 
 export async function GET() {
   const baseUrl = DEFAULT_PRODUCTION_ORIGIN;
-  const activeVacancies = [...filterActivePostsWithinDays(INITIAL_VACANCIES)].sort(
-    compareVacanciesNewestFirst
-  );
+  const seen = new Set<string>();
+  const activeVacancies = [...filterActivePostsWithinDays(INITIAL_VACANCIES)]
+    .sort(compareVacanciesNewestFirst)
+    .filter((item) => {
+      const key = item.id.toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
 
   const nowMs = Date.now();
   const fortyEightHoursMs = 48 * 60 * 60 * 1000;
-  const recentPosts = activeVacancies.filter((item) => {
-    const iso = toIso8601DateString(
-      item.updatedAt || item.createdAt || FALLBACK_STABLE_DATE,
-      FALLBACK_STABLE_DATE
-    );
-    const ms = Date.parse(iso);
-    return Number.isFinite(ms) && nowMs - ms <= fortyEightHoursMs && ms <= nowMs + 24 * 60 * 60 * 1000;
-  });
+  const recentPosts = activeVacancies
+    .filter((item) => {
+      const iso = toIso8601DateString(
+        item.updatedAt || item.createdAt || FALLBACK_STABLE_DATE,
+        FALLBACK_STABLE_DATE
+      );
+      const ms = Date.parse(iso);
+      return Number.isFinite(ms) && nowMs - ms <= fortyEightHoursMs && ms <= nowMs + 24 * 60 * 60 * 1000;
+    })
+    .slice(0, 1000);
 
   if (recentPosts.length > 0) {
     let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n`;

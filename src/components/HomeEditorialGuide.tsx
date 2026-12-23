@@ -39,7 +39,7 @@ export const HomeEditorialGuide: React.FC<HomeEditorialGuideProps> = ({ lang = '
   const isHi = lang === 'hi';
 
   return (
-    <div className="w-full space-y-6 pt-2">
+    <div className="w-full space-y-6 pt-2 cv-auto">
       {/* Featured Free Student Utility Tool */}
       <section className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-start gap-3">

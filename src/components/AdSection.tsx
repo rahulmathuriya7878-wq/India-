@@ -133,7 +133,7 @@ export const AdSection: React.FC<AdSectionProps> = ({
           ? `w-full min-w-[250px] overflow-hidden text-center flex flex-col justify-center ${className}`
           : `w-full min-w-[250px] my-3 overflow-hidden text-center ${className}`
       }
-      style={style}
+      style={{ contain: 'layout', ...style }}
     >
       {label && !embedded && (
         <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 text-center mb-1 select-none">

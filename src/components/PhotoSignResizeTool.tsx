@@ -928,8 +928,12 @@ export const PhotoSignResizeTool: React.FC = () => {
                   <img
                     src={outputDataUrl}
                     alt="Resized preview"
+                    width={outputMeta.width}
+                    height={outputMeta.height}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
-                    className="max-h-[280px] max-w-full object-contain border border-slate-200 shadow-sm rounded-xs"
+                    className="max-h-[280px] max-w-full w-auto h-auto object-contain border border-slate-200 shadow-sm rounded-xs"
                   />
                 </div>
 
@@ -1047,7 +1051,15 @@ export const PhotoSignResizeTool: React.FC = () => {
               </button>
             </div>
             <div className="bg-slate-100 p-3 rounded-xl flex items-center justify-center max-h-[360px] overflow-hidden">
-              <img src={sheetDataUrl} alt="Sheet" className="max-h-[340px] max-w-full object-contain bg-white shadow-md" />
+              <img
+                src={sheetDataUrl}
+                alt="Printable 4x6 passport photo sheet"
+                width={1200}
+                height={1800}
+                loading="lazy"
+                decoding="async"
+                className="max-h-[340px] max-w-full w-auto h-auto object-contain bg-white shadow-md"
+              />
             </div>
             <div className="flex items-center justify-end gap-2 pt-2">
               <button

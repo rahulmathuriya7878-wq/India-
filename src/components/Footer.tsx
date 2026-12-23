@@ -23,7 +23,7 @@ export const Footer: React.FC<FooterProps> = ({
 
   return (
     <footer
-      className="w-full bg-slate-50 text-slate-700 pt-8 pb-20 sm:py-10 mt-10 border-t border-slate-200"
+      className="w-full bg-slate-50 text-slate-700 pt-8 pb-20 sm:py-10 mt-10 border-t border-slate-200 cv-auto"
       style={{
         fontFamily: "'Mangal', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif",
       }}

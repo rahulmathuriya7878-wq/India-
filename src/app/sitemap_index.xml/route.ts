@@ -4,7 +4,9 @@ import { filterActivePostsWithinDays, toIso8601DateString } from '@/utils/dateUt
 import { DEFAULT_PRODUCTION_ORIGIN } from '@/utils/seoCanonical';
 import type { VacancyItem } from '@/types';
 
-const FALLBACK_STABLE_DATE = '2026-12-20';
+export const dynamic = 'force-dynamic';
+
+const FALLBACK_STABLE_DATE = '2026-12-22';
 
 function escapeXml(str: string): string {
   return str
@@ -36,8 +38,16 @@ export async function GET() {
   const activeVacancies = filterActivePostsWithinDays(INITIAL_VACANCIES);
   const siteLatestMod = getLatestDateForItems(activeVacancies);
 
+  const sitemaps: Array<{ url: string; lastmod: string }> = [
+    { url: `${baseUrl}/sitemap.xml`, lastmod: siteLatestMod },
+    { url: `${baseUrl}/post-sitemap.xml`, lastmod: siteLatestMod },
+    { url: `${baseUrl}/news-sitemap.xml`, lastmod: siteLatestMod },
+  ];
+
   let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
-  xml += `  <sitemap>\n    <loc>${escapeXml(`${baseUrl}/sitemap.xml`)}</loc>\n    <lastmod>${siteLatestMod}</lastmod>\n  </sitemap>\n`;
+  for (const sm of sitemaps) {
+    xml += `  <sitemap>\n    <loc>${escapeXml(sm.url)}</loc>\n    <lastmod>${sm.lastmod}</lastmod>\n  </sitemap>\n`;
+  }
   xml += `</sitemapindex>`;
 
   return new NextResponse(xml, {

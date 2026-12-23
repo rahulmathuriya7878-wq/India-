@@ -368,7 +368,7 @@ export const Header: React.FC<HeaderProps> = ({
               const isActive = selectedCategory === sec.key;
               const Icon = sec.icon;
 
-              let buttonClasses = 'no-link-color px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ';
+              let buttonClasses = 'no-link-color px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer ';
 
               if (isActive) {
                 buttonClasses += 'bg-[#15803d] !text-white font-extrabold shadow-xs ';
@@ -400,7 +400,7 @@ export const Header: React.FC<HeaderProps> = ({
             })}
             <Link
               href="/photo-signature-resize-tool"
-              className="no-link-color px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 cursor-pointer text-slate-700 hover:text-slate-900 hover:bg-slate-100 active:scale-95"
+              className="no-link-color px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer text-slate-700 hover:text-slate-900 hover:bg-slate-100 active:scale-95"
               style={{
                 fontFamily: "'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif"
               }}
@@ -413,7 +413,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={handleLastDateFilterClick}
               aria-expanded={Boolean(portal?.isLastDateFilterOpen)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer ${
                 isDateFilterActive
                   ? 'bg-[#15803d] text-white font-extrabold shadow-xs'
                   : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100 active:scale-95'

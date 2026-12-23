@@ -141,19 +141,25 @@ export default function RootLayout({
       className={`${plusJakartaSans.variable} ${notoSansDevanagari.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+      <head suppressHydrationWarning>
+        <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap_index.xml" />
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <script
           async
+          suppressHydrationWarning
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3685358978707773"
           crossOrigin="anonymous"
         />
+      </head>
+      <body suppressHydrationWarning>
         <script
+          id="base-graph-json-ld"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(BASE_GRAPH_JSON_LD).replace(/</g, '\\u003c') }}
         />
-      </head>
-      <body suppressHydrationWarning>
         <ErrorBoundary>
           <PortalProvider>
             <PortalLayoutChrome>{children}</PortalLayoutChrome>
