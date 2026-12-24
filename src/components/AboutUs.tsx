@@ -133,15 +133,15 @@ export const AboutUs: React.FC<AboutUsProps> = ({ lang, onBack }) => {
             {isHi ? (
               <>
                 संपादक / संचालक (Publisher): <strong>sarkarivacancynews.com Editorial Team (Rajasthan, India)</strong>। किसी भी सुझाव, भर्ती सुधार या शिकायत के लिए हमें ईमेल करें:{' '}
-                <a href="mailto:rahulmathuriya7878@gmail.com" className="font-mono font-bold text-emerald-800 hover:underline">
-                  rahulmathuriya7878@gmail.com
+                <a href="mailto:rahulmath0508@gmail.com" className="font-mono font-bold text-emerald-800 hover:underline">
+                  rahulmath0508@gmail.com
                 </a>
               </>
             ) : (
               <>
                 Publisher: <strong>sarkarivacancynews.com Editorial Team (Rajasthan, India)</strong>. For suggestions, corrections, or inquiries, email:{' '}
-                <a href="mailto:rahulmathuriya7878@gmail.com" className="font-mono font-bold text-emerald-800 hover:underline">
-                  rahulmathuriya7878@gmail.com
+                <a href="mailto:rahulmath0508@gmail.com" className="font-mono font-bold text-emerald-800 hover:underline">
+                  rahulmath0508@gmail.com
                 </a>
               </>
             )}

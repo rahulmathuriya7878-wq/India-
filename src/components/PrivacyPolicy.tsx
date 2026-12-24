@@ -44,8 +44,8 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ lang, onBack }) =>
           </h1>
           <p className="text-xs text-slate-600 font-medium">
             {isHi
-              ? 'अंतिम अपडेट: 28 नवंबर 2026 | https://sarkarivacancynews.com'
-              : 'Last Updated: 28 November 2026 | https://sarkarivacancynews.com'}
+              ? 'अंतिम अपडेट: 23 दिसंबर 2026 | https://sarkarivacancynews.com'
+              : 'Last Updated: 23 December 2026 | https://sarkarivacancynews.com'}
           </p>
         </div>
       </header>
@@ -107,8 +107,8 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ lang, onBack }) =>
           </h2>
           <p>
             {isHi
-              ? 'Google हमारी वेबसाइट पर एक तृतीय-पक्ष विज्ञापन विक्रेता (Third-Party Vendor) के रूप में विज्ञापन प्रदर्शित करता है। Google तथा अन्य तृतीय-पक्ष विक्रेता https://sarkarivacancynews.com अथवा इंटरनेट की अन्य वेबसाइटों पर आपकी पिछली विज़िट के आधार पर प्रासंगिक विज्ञापन दिखाने के लिए विज्ञापन कुकीज़ (जिसमें Google DoubleClick / DART Cookie शामिल है) का उपयोग करते हैं।'
-              : 'Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to https://sarkarivacancynews.com or other websites on the Internet. Google’s use of advertising cookies enables it and its partners to serve ads based on your visit to our site and/or other sites.'}
+              ? 'Google हमारी वेबसाइट पर Google AdSense (Publisher ID: ca-pub-3176571184961509) के माध्यम से एक तृतीय-पक्ष विज्ञापन विक्रेता (Third-Party Vendor) के रूप में विज्ञापन प्रदर्शित करता है। Google तथा अन्य तृतीय-पक्ष विज्ञापन विक्रेता https://sarkarivacancynews.com अथवा इंटरनेट की अन्य वेबसाइटों पर आपकी पिछली विज़िट के आधार पर प्रासंगिक विज्ञापन दिखाने के लिए विज्ञापन कुकीज़ (जिसमें Google DoubleClick / DART Cookie शामिल है) का उपयोग करते हैं।'
+              : 'Third-party vendors, including Google via Google AdSense (Publisher ID: ca-pub-3176571184961509), use cookies to serve ads based on a user’s prior visits to https://sarkarivacancynews.com or other websites on the Internet. Google’s use of advertising cookies (including the DoubleClick / DART cookie) enables it and its partners to serve ads based on your visit to our site and/or other sites.'}
           </p>
           <ul className="list-disc pl-5 space-y-1.5">
             <li>
@@ -260,15 +260,15 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ lang, onBack }) =>
             {isHi ? (
               <>
                 यदि इस गोपनीयता नीति या आपके डेटा अधिकारों के संबंध में कोई प्रश्न है, तो कृपया हमसे इस ईमेल पर संपर्क करें:{' '}
-                <a href="mailto:rahulmathuriya7878@gmail.com" className="font-mono font-bold text-emerald-800 hover:underline">
-                  rahulmathuriya7878@gmail.com
+                <a href="mailto:rahulmath0508@gmail.com" className="font-mono font-bold text-emerald-800 hover:underline">
+                  rahulmath0508@gmail.com
                 </a>
               </>
             ) : (
               <>
                 For any questions about this Privacy Policy or your data rights, please contact us at:{' '}
-                <a href="mailto:rahulmathuriya7878@gmail.com" className="font-mono font-bold text-emerald-800 hover:underline">
-                  rahulmathuriya7878@gmail.com
+                <a href="mailto:rahulmath0508@gmail.com" className="font-mono font-bold text-emerald-800 hover:underline">
+                  rahulmath0508@gmail.com
                 </a>
               </>
             )}

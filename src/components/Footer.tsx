@@ -178,10 +178,10 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="pt-2 flex items-center gap-1.5 text-xs text-slate-600">
               <Mail className="w-3.5 h-3.5 text-[#15803d] shrink-0" aria-hidden="true" />
               <a
-                href="mailto:rahulmathuriya7878@gmail.com"
+                href="mailto:rahulmath0508@gmail.com"
                 className="font-mono font-semibold text-slate-800 hover:text-[#15803d] hover:underline"
               >
-                rahulmathuriya7878@gmail.com
+                rahulmath0508@gmail.com
               </a>
             </div>
           </div>

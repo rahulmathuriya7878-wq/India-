@@ -77,8 +77,8 @@ export const TermsAndConditions: React.FC<TermsAndConditionsProps> = ({ lang, on
           </h2>
           <p>
             {isHi
-              ? 'इस वेबसाइट पर प्रस्तुत सभी मूल हिंदी सारांश, गाइड, लेआउट और टूल कोड https://sarkarivacancynews.com के स्वामित्व में हैं। बिना लिखित अनुमति के स्वचालित स्क्रेपिंग (Scraping) या वाणिज्यिक कॉपी वर्जित है। यदि किसी अधिकार धारक को लगता है कि साइट की किसी सामग्री से उनके कॉपीराइट का उल्लंघन हुआ है, तो वे rahulmathuriya7878@gmail.com पर विवरण भेज सकते हैं — जांच के उपरांत सामग्री को शीघ्र हटा दिया जाएगा।'
-              : 'Original Hindi summaries, guides, layouts, and utilities on https://sarkarivacancynews.com are our intellectual property. Automated scraping or commercial reproduction without permission is prohibited. Copyright/DMCA notices may be sent to rahulmathuriya7878@gmail.com for prompt review and removal.'}
+              ? 'इस वेबसाइट पर प्रस्तुत सभी मूल हिंदी सारांश, गाइड, लेआउट और टूल कोड https://sarkarivacancynews.com के स्वामित्व में हैं। बिना लिखित अनुमति के स्वचालित स्क्रेपिंग (Scraping) या वाणिज्यिक कॉपी वर्जित है। यदि किसी अधिकार धारक को लगता है कि साइट की किसी सामग्री से उनके कॉपीराइट का उल्लंघन हुआ है, तो वे rahulmath0508@gmail.com पर विवरण भेज सकते हैं — जांच के उपरांत सामग्री को शीघ्र हटा दिया जाएगा।'
+              : 'Original Hindi summaries, guides, layouts, and utilities on https://sarkarivacancynews.com are our intellectual property. Automated scraping or commercial reproduction without permission is prohibited. Copyright/DMCA notices may be sent to rahulmath0508@gmail.com for prompt review and removal.'}
           </p>
         </section>
 

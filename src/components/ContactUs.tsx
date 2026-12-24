@@ -2,7 +2,10 @@
 
 import React, { useState } from 'react';
 import { LanguageMode } from '../types';
-import { Mail, ArrowLeft, Send, MapPin, Clock, Globe, ShieldCheck } from 'lucide-react';
+import { Mail, ArrowLeft, Send, MapPin, Clock, Globe, ShieldCheck, Copy, Check } from 'lucide-react';
+import { copyTextToClipboard } from '../utils/shareUtils';
+
+const CONTACT_EMAIL = 'rahulmath0508@gmail.com';
 
 interface ContactUsProps {
   lang: LanguageMode;
@@ -16,11 +19,26 @@ export const ContactUs: React.FC<ContactUsProps> = ({ lang, onBack }) => {
   const [subject, setSubject] = useState('भर्ती अपडेट या त्रुटि सुधार');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [copiedType, setCopiedType] = useState<'email' | 'message' | null>(null);
+
+  const buildMailBody = () =>
+    `नाम / Name: ${name}\nईमेल / Email: ${email}\nविषय / Subject: ${subject}\n\nसंदेश / Message:\n${message}`;
 
   const buildMailtoHref = () => {
     const mailSubject = `[sarkarivacancynews.com] ${subject} - ${name}`;
-    const mailBody = `नाम / Name: ${name}\nईमेल / Email: ${email}\nविषय / Subject: ${subject}\n\nसंदेश / Message:\n${message}`;
-    return `mailto:rahulmathuriya7878@gmail.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+    return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(buildMailBody())}`;
+  };
+
+  const handleCopy = async (type: 'email' | 'message') => {
+    const text =
+      type === 'email'
+        ? CONTACT_EMAIL
+        : `To: ${CONTACT_EMAIL}\nSubject: [sarkarivacancynews.com] ${subject} - ${name}\n\n${buildMailBody()}`;
+    const ok = await copyTextToClipboard(text);
+    if (ok) {
+      setCopiedType(type);
+      window.setTimeout(() => setCopiedType(null), 2000);
+    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -34,6 +52,7 @@ export const ContactUs: React.FC<ContactUsProps> = ({ lang, onBack }) => {
     setEmail('');
     setMessage('');
     setSubmitted(false);
+    setCopiedType(null);
   };
 
   return (
@@ -77,9 +96,29 @@ export const ContactUs: React.FC<ContactUsProps> = ({ lang, onBack }) => {
             <Mail className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
             <div>
               <strong className="block text-slate-900 font-bold">{isHi ? 'आधिकारिक ईमेल (Email):' : 'Official Email:'}</strong>
-              <a href="mailto:rahulmathuriya7878@gmail.com" className="font-mono text-emerald-800 hover:underline break-all font-semibold">
-                rahulmathuriya7878@gmail.com
-              </a>
+              <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
+                <a href={`mailto:${CONTACT_EMAIL}`} className="font-mono text-emerald-800 hover:underline break-all font-semibold">
+                  {CONTACT_EMAIL}
+                </a>
+                <button
+                  type="button"
+                  onClick={() => handleCopy('email')}
+                  className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-bold rounded border border-emerald-200 bg-white text-emerald-800 hover:bg-emerald-50 cursor-pointer"
+                  aria-label={isHi ? 'ईमेल कॉपी करें' : 'Copy email'}
+                >
+                  {copiedType === 'email' ? (
+                    <>
+                      <Check className="w-3 h-3" aria-hidden="true" />
+                      <span>{isHi ? 'कॉपी' : 'Copied'}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3 h-3" aria-hidden="true" />
+                      <span>{isHi ? 'कॉपी' : 'Copy'}</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
           </div>
 
@@ -131,8 +170,8 @@ export const ContactUs: React.FC<ContactUsProps> = ({ lang, onBack }) => {
               </h2>
               <p className="text-xs text-emerald-800 max-w-md mx-auto leading-relaxed">
                 {isHi
-                  ? 'त्वरित उत्तर के लिए नीचे दिए गए बटन पर क्लिक करके अपना संदेश सीधे हमारी संपादकीय ईमेल (rahulmathuriya7878@gmail.com) पर भेजें।'
-                  : 'Click the button below to send your prepared inquiry directly to our editorial email (rahulmathuriya7878@gmail.com).'}
+                  ? `त्वरित उत्तर के लिए नीचे दिए गए बटन से अपना संदेश सीधे हमारी संपादकीय ईमेल (${CONTACT_EMAIL}) पर भेजें या संदेश कॉपी करके ईमेल करें।`
+                  : `Send your prepared inquiry directly to our editorial email (${CONTACT_EMAIL}) or copy the message below.`}
               </p>
               <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
                 <a
@@ -144,8 +183,25 @@ export const ContactUs: React.FC<ContactUsProps> = ({ lang, onBack }) => {
                 </a>
                 <button
                   type="button"
+                  onClick={() => handleCopy('message')}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-emerald-300 text-emerald-900 text-xs font-bold rounded-lg hover:bg-emerald-100 transition cursor-pointer"
+                >
+                  {copiedType === 'message' ? (
+                    <>
+                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{isHi ? 'संदेश कॉपी हो गया' : 'Message Copied'}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{isHi ? 'संदेश कॉपी करें' : 'Copy Message'}</span>
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
                   onClick={handleReset}
-                  className="px-4 py-2 bg-white border border-emerald-300 text-emerald-900 text-xs font-bold rounded-lg hover:bg-emerald-100 transition cursor-pointer"
+                  className="px-4 py-2 bg-white border border-slate-300 text-slate-800 text-xs font-bold rounded-lg hover:bg-slate-100 transition cursor-pointer"
                 >
                   {isHi ? 'नया संदेश लिखें' : 'Write Another Message'}
                 </button>
