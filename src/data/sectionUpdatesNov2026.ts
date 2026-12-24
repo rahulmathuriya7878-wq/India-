@@ -4329,7 +4329,142 @@ export const RPSC_RAS_PRELIMS_RESULT_SCORECARD_2026: VacancyItem = {
   updatedAt: '2026-12-22'
 };
 
+export const RAJASTHAN_ITI_ADMISSION_2027_ONLINE_FORM: VacancyItem = {
+  id: 'rajasthan-iti-admission-2027-online-form',
+  title: 'Rajasthan ITI Admission 2027 Online Form (6 Month Course Batch-II): 8th, 10th, 12th Pass Direct Merit Admission, Last Date 16 January 2027',
+  titleHi: 'राजस्थान आईटीआई एडमिशन 2027 के लिए ऑनलाइन आवेदन शुरू — अंतिम तिथि 16 जनवरी 2027 (कोर्स अवधि 6 महीने, योग्यता 8वीं, 10वीं, 12वीं पास, मेरिट के आधार पर डायरेक्ट प्रवेश)',
+  shortTitle: 'Rajasthan ITI Admission 2027 (6 Month Course)',
+  shortTitleHi: 'राजस्थान आईटीआई एडमिशन 2027: ऑनलाइन फॉर्म व अंतिम तिथि',
+  organization: 'Education Department',
+  department: 'Directorate of Technical Education (Training), Jodhpur / Kaushal Darpan Rajasthan',
+  departmentHi: 'कौशल, नियोजन एवं उद्यमिता विभाग / प्राविधिक शिक्षा निदेशालय (प्रशिक्षण), जोधपुर (राजस्थान)',
+  advtNo: 'DTE/ITI/6-Month-Course/Batch-II/2026-27',
+  category: 'admission',
+  tags: [
+    'admission',
+    'rajasthan iti admission 2027',
+    'rajasthan iti 6 month course 2027',
+    'rajasthan iti online form 2027',
+    'rajasthan iti direct merit admission',
+    'sso rajasthan iti form',
+    'kdhte rajasthan gov in'
+  ],
+  isTrending: true,
+  isHighDemand: true,
+  isHot: true,
+  isNew: true,
+  clicksCount: 31400,
+  savesCount: 7280,
+  totalPosts: '6 महीने के कोर्स (Batch-II) — रिक्त सीटों पर सीधा मेरिट आधारित प्रवेश',
+  postName: 'Rajasthan ITI 6-Month Course (Batch-II) Direct Merit Admission 2027',
+  postNameHi: 'राजस्थान आईटीआई (राजकीय व निजी) 6 महीने का कोर्स (Batch-II) — मेरिट आधारित डायरेक्ट एडमिशन 2027',
+  qualification: ['8th', '10th', '12th'],
+  qualificationDetails: '8th, 10th, or 12th Pass from a recognized board (trade-wise eligibility as per official DTE Rajasthan notification).',
+  qualificationDetailsHi: 'मान्यता प्राप्त बोर्ड से 8वीं, 10वीं या 12वीं पास (व्यवसाय / ट्रेड के अनुसार निर्धारित शैक्षणिक योग्यता)। कोई प्रवेश परीक्षा नहीं — सीधे मेरिट के आधार पर प्रवेश।',
+  briefSummary: 'Rajasthan ITI Admission 2027 online application has started for 6-month short-term courses (Batch-II) on vacant seats across Government and Private ITIs. 8th, 10th, and 12th pass candidates can apply via SSO Portal / e-Mitra up to 16 January 2027 (4:00 PM) for direct merit-based admission.',
+  briefSummaryHi: 'राजस्थान आईटीआई एडमिशन 2027 (6 महीने के कोर्स — Batch-II) के तहत राजकीय व निजी औद्योगिक प्रशिक्षण संस्थानों (ITI) में रिक्त सीटों पर ऑनलाइन आवेदन शुरू हो गए हैं। 8वीं, 10वीं व 12वीं पास अभ्यर्थी 16 जनवरी 2027 (शाम 4:00 बजे तक) SSO पोर्टल या ई-मित्र के माध्यम से आवेदन कर सकते हैं। चयन बिना परीक्षा, सीधे मेरिट लिस्ट (18 जनवरी 2027) के आधार पर किया जाएगा।',
+  description: 'Complete details of Rajasthan ITI Admission 2027 (6-Month Course Batch-II): important dates (Last Date 16 January 2027, Merit List 18 January 2027, Classes Start 25 January 2027), eligibility (8th/10th/12th pass), direct merit selection process, required documents, and SSO/department links.',
+  descriptionHi: `कौशल, नियोजन एवं उद्यमिता विभाग / प्राविधिक शिक्षा निदेशालय (प्रशिक्षण), जोधपुर द्वारा राजस्थान के राजकीय एवं निजी आईटीआई संस्थानों में 6 महीने के कोर्स (Batch-II) की रिक्त सीटों पर प्रवेश के लिए ऑनलाइन आवेदन शुरू कर दिए गए हैं।\n\n• कोर्स अवधि: 6 महीने (Batch-II)।\n• शैक्षणिक योग्यता: 8वीं, 10वीं या 12वीं पास (ट्रेड अनुसार)।\n• चयन प्रक्रिया: बिना किसी लिखित परीक्षा के सीधे योग्यता प्रतिशत की मेरिट के आधार पर डायरेक्ट प्रवेश।\n• ऑनलाइन आवेदन अंतिम तिथि: 16 जनवरी 2027 (शाम 4:00 बजे तक)।\n• मेरिट लिस्ट व डायरेक्ट एडमिशन: 18 जनवरी 2027।\n• प्रशिक्षण (कक्षाएं) प्रारंभ तिथि: 25 जनवरी 2027।`,
+  jobLocation: 'सम्पूर्ण राजस्थान (All Govt & Private ITIs in Rajasthan)',
+  salary: 'Direct Merit-Based Admission (No Entrance Exam — Govt/Private ITI Fee Rules)',
+  salaryHi: 'कोर्स अवधि: 6 महीने (Batch-II) • फीस राजस्थान सरकार / निजी आईटीआई नियमानुसार',
+  applicationMode: 'Online (SSO Rajasthan Portal / e-Mitra Kiosk)',
+  ageLimit: {
+    min: 14,
+    max: 99,
+    asOnDate: '2027-01-01',
+    relaxationNotes: 'Minimum age 14 years as per DTE Rajasthan ITI admission rules. No upper age limit.',
+    relaxationNotesHi: 'न्यूनतम आयु 14 वर्ष (निदेशालय के नियमानुसार)। प्रवेश हेतु कोई अधिकतम आयु सीमा निर्धारित नहीं है।'
+  },
+  applicationFee: [
+    { category: 'आवेदन माध्यम (Apply Mode)', amount: 'SSO ID पोर्टल (sso.rajasthan.gov.in) या नजदीकी ई-मित्र कियोस्क' },
+    { category: 'प्रवेश व प्रशिक्षण शुल्क', amount: 'विभागीय / संस्थान (राजकीय या निजी ITI) नियमानुसार' }
+  ],
+  importantDates: [
+    { key: 'applyStartDate', label: 'ऑनलाइन आवेदन प्रारंभ (Apply Start Date)', value: '22-12-2026' },
+    { key: 'applyLastDate', label: 'ऑनलाइन आवेदन अंतिम तिथि (Last Date)', value: '16-01-2027 (शाम 4:00 बजे तक)' },
+    { key: 'meritListDate', label: 'संस्थान स्तर मेरिट लिस्ट जारी (Merit List Date)', value: '18-01-2027 (सुबह 10:00 बजे)' },
+    { key: 'admissionDate', label: 'डायरेक्ट मेरिट आधारित प्रवेश (Direct Admission)', value: '18-01-2027 (सुबह 11:00 बजे से)' },
+    { key: 'trainingStartDate', label: 'प्रशिक्षण / कक्षाएं प्रारंभ (Classes Start)', value: '25-01-2027' }
+  ],
+  latestNews: [
+    {
+      id: 'rajasthan-iti-admission-2027-open',
+      date: '2026-12-23',
+      badge: 'ADMISSION OPEN',
+      headline: 'राजस्थान आईटीआई एडमिशन 2027 (6 महीने कोर्स): ऑनलाइन आवेदन शुरू — अंतिम तिथि 16 जनवरी 2027',
+      details: '8वीं, 10वीं व 12वीं पास अभ्यर्थी बिना परीक्षा सीधे मेरिट के आधार पर प्रवेश के लिए 16 जनवरी 2027 (शाम 4:00 बजे तक) SSO पोर्टल या ई-मित्र से आवेदन कर सकते हैं। मेरिट लिस्ट 18 जनवरी 2027 को जारी होगी।',
+      linkUrl: 'https://sso.rajasthan.gov.in/',
+      linkText: 'SSO पोर्टल से आवेदन करें',
+      isHighlighted: true
+    }
+  ],
+  selectionProcess: [
+    'Online Application via SSO Rajasthan Portal (sso.rajasthan.gov.in) or e-Mitra Kiosk up to 16 January 2027',
+    'Institute-Level Merit List Preparation Based on 8th / 10th / 12th Marks (Published on 18 January 2027)',
+    'Direct Merit-Based Admission & Original Document Verification at Allotted ITI (From 18 January 2027, 11:00 AM)',
+    'Commencement of 6-Month Training Batch-II (25 January 2027)'
+  ],
+  selectionProcessHi: [
+    '16 जनवरी 2027 (शाम 4:00 बजे तक) SSO पोर्टल या ई-मित्र के माध्यम से ऑनलाइन आवेदन करना',
+    '8वीं / 10वीं / 12वीं के प्राप्तांकों के आधार पर संस्थान स्तर पर मेरिट लिस्ट जारी होना (18 जनवरी 2027, सुबह 10:00 बजे)',
+    'चयनित अभ्यर्थियों का संबंधित आईटीआई में मूल दस्तावेज सत्यापन व डायरेक्ट एडमिशन (18 जनवरी 2027, सुबह 11:00 बजे से)',
+    '6 महीने के प्रशिक्षण सत्र (Batch-II) की कक्षाओं का प्रारंभ (25 जनवरी 2027)'
+  ],
+  requiredDocumentsHi: [
+    '8वीं / 10वीं / 12वीं की मूल अंकतालिका व प्रमाण पत्र (संबंधित ट्रेड योग्यता अनुसार)',
+    'आधार कार्ड एवं जन आधार कार्ड (राजस्थान के मूल निवासियों हेतु)',
+    'राजस्थान मूल निवास प्रमाण पत्र (Domicile Certificate)',
+    'जाति प्रमाण पत्र (SC / ST / OBC / EWS / MBC — यदि लागू हो)',
+    'पासपोर्ट साइज नवीनतम रंगीन फोटो, हस्ताक्षर, सक्रिय मोबाइल नंबर एवं SSO ID'
+  ],
+  howToApplyHi: [
+    'चरण 1: राजस्थान के आधिकारिक SSO पोर्टल (https://sso.rajasthan.gov.in/) पर अपनी SSO ID से लॉगिन करें अथवा नजदीकी ई-मित्र कियोस्क पर जाएं।',
+    'चरण 2: पोर्टल पर ITI Admission / HTE (कौशल दर्पण) एप्लिकेशन चुनें और 6 महीने के कोर्स (Batch-II) का ऑनलाइन प्रवेश फॉर्म खोलें।',
+    'चरण 3: अपनी शैक्षणिक योग्यता (8वीं / 10वीं / 12वीं), व्यक्तिगत विवरण, मूल निवास व श्रेणी की सही जानकारी दर्ज करें।',
+    'चरण 4: निर्धारित फॉर्मेट में पासपोर्ट फोटो, हस्ताक्षर एवं अंकतालिकाएं अपलोड करें और पसंदीदा राजकीय/निजी आईटीआई संस्थान व ट्रेड चुनें।',
+    'चरण 5: आवेदन फॉर्म को अंतिम रूप से सबमिट कर प्रिंटआउट सुरक्षित रख लें और 18 जनवरी 2027 को मेरिट सूची अनुसार मूल दस्तावेजों सहित संबंधित आईटीआई में उपस्थित हों।'
+  ],
+  directLinks: [
+    { label: 'Apply Online — Rajasthan SSO Portal (sso.rajasthan.gov.in)', actionText: 'Click Here (Apply Online)', url: 'https://sso.rajasthan.gov.in/', isPrimary: true },
+    { label: 'Kaushal Darpan Portal (kdhte.rajasthan.gov.in)', actionText: 'Kaushal Darpan', url: 'https://kdhte.rajasthan.gov.in/' },
+    { label: 'Directorate of Technical Education (dot.rajasthan.gov.in)', actionText: 'Official Website', url: 'https://dot.rajasthan.gov.in/' },
+    { label: 'Photo & Signature Resize Tool (फोटो व साइन रिसाइज करें)', actionText: 'Resize Tool', url: '/photo-signature-resize-tool' },
+    { label: 'Join Official WhatsApp Channel', actionText: 'Join WhatsApp', url: 'https://whatsapp.com/channel/0029VbEOVh74dTnTUUmjcS0j' },
+    { label: 'Join Telegram Channel', actionText: 'Join Telegram', url: 'https://t.me/sarkarivacancynew' }
+  ],
+  officialLinks: {
+    applyOnlineUrl: 'https://sso.rajasthan.gov.in/',
+    notificationPdfUrl: 'https://kdhte.rajasthan.gov.in/',
+    officialWebsiteUrl: 'https://dot.rajasthan.gov.in/'
+  },
+  faqs: [
+    {
+      qHi: 'राजस्थान आईटीआई एडमिशन 2027 (6 महीने कोर्स) के लिए आवेदन की अंतिम तिथि क्या है?',
+      aHi: 'राजस्थान आईटीआई के 6 महीने के कोर्स (Batch-II) के लिए ऑनलाइन आवेदन की अंतिम तिथि 16 जनवरी 2027 (शाम 4:00 बजे तक) निर्धारित है।',
+      q: 'What is the last date to apply for Rajasthan ITI Admission 2027 (6-month course)?',
+      a: 'The last date to submit the online application for the Rajasthan ITI 6-month course (Batch-II) is 16 January 2027 up to 4:00 PM.'
+    },
+    {
+      qHi: 'राजस्थान आईटीआई 6 महीने के कोर्स में प्रवेश के लिए क्या योग्यता व चयन प्रक्रिया है?',
+      aHi: 'अभ्यर्थी ट्रेड अनुसार 8वीं, 10वीं या 12वीं पास होना चाहिए। इसमें कोई लिखित परीक्षा नहीं होती — सीधे मेरिट लिस्ट (18 जनवरी 2027) के आधार पर डायरेक्ट प्रवेश दिया जाता है।',
+      q: 'What is the eligibility and selection process for Rajasthan ITI 2027?',
+      a: 'Candidates who have passed 8th, 10th, or 12th (as per trade) are eligible. Selection is through direct merit-based admission without an entrance exam.'
+    },
+    {
+      qHi: 'राजस्थान आईटीआई 2027 की मेरिट लिस्ट और कक्षाएं कब से शुरू होंगी?',
+      aHi: 'संस्थान स्तर की मेरिट लिस्ट 18 जनवरी 2027 (सुबह 10:00 बजे) जारी होगी, उसी दिन सुबह 11:00 बजे से प्रवेश शुरू होंगे और 25 जनवरी 2027 से प्रशिक्षण (कक्षाएं) प्रारंभ होंगी।',
+      q: 'When will the Rajasthan ITI 2027 merit list be released and classes begin?',
+      a: 'The institute-level merit list releases on 18 January 2027 (10:00 AM), direct admissions begin at 11:00 AM the same day, and training classes start on 25 January 2027.'
+    }
+  ],
+  status: 'active',
+  createdAt: '2026-12-23',
+  updatedAt: '2026-12-23'
+};
+
 export const ALL_SECTION_UPDATES_NOV_2026: VacancyItem[] = [
+  RAJASTHAN_ITI_ADMISSION_2027_ONLINE_FORM,
   RPSC_RAS_PRELIMS_RESULT_SCORECARD_2026,
   VMOU_KOTA_ADMISSION_2026_27_VACANCY,
   IGNOU_JANUARY_2027_ADMISSION_VACANCY,

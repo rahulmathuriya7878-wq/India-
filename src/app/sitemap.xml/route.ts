@@ -3,12 +3,10 @@ import { INITIAL_VACANCIES } from '@/data/mockVacancies';
 import {
   compareVacanciesNewestFirst,
   filterActivePostsWithinDays,
-  isPostMediaExpired,
   toIso8601DateString,
 } from '@/utils/dateUtils';
 import { filterVacanciesByCategory } from '@/utils/categoryFilter';
 import { DEFAULT_PRODUCTION_ORIGIN } from '@/utils/seoCanonical';
-import { getSocialOgImageUrl } from '@/utils/shareUtils';
 import type { VacancyItem } from '@/types';
 
 const INDEXABLE_CATEGORIES = [
@@ -69,35 +67,12 @@ export async function GET() {
 
   INDEXABLE_CATEGORIES.forEach((cat) => {
     const catItems = filterVacanciesByCategory(activeVacancies, cat);
-    if (catItems.length === 0) return;
+    if (catItems.length < 2) return;
     const catLastMod = getLatestDateForItems(catItems);
     xml += `  <url>\n    <loc>${escapeXml(`${baseUrl}/?category=${cat}`)}</loc>\n    <lastmod>${catLastMod}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.9</priority>\n  </url>\n`;
   });
 
   xml += `  <url>\n    <loc>${escapeXml(`${baseUrl}/photo-signature-resize-tool`)}</loc>\n    <lastmod>${FALLBACK_STABLE_DATE}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
-
-  activeVacancies.forEach((v) => {
-    const validLastmod = getPostLastMod(v);
-    const priority = v.isTrending || v.isHot ? '0.9' : '0.8';
-    const includeImage = !isPostMediaExpired(v);
-    const imageUrl = includeImage ? getSocialOgImageUrl(v) : '';
-    xml += `  <url>\n    <loc>${escapeXml(`${baseUrl}/${encodeURIComponent(v.id)}`)}</loc>\n    <lastmod>${validLastmod}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>${priority}</priority>${
-      includeImage
-        ? `\n    <image:image>\n      <image:loc>${escapeXml(imageUrl)}</image:loc>\n    </image:image>`
-        : ''
-    }\n  </url>\n`;
-  });
-
-  const policyPages: Array<{ slug: string; priority: string }> = [
-    { slug: 'about', priority: '0.6' },
-    { slug: 'contact', priority: '0.6' },
-    { slug: 'privacy', priority: '0.5' },
-    { slug: 'terms', priority: '0.5' },
-    { slug: 'disclaimer', priority: '0.5' },
-  ];
-  policyPages.forEach((p) => {
-    xml += `  <url>\n    <loc>${escapeXml(`${baseUrl}/?policy=${p.slug}`)}</loc>\n    <lastmod>${FALLBACK_STABLE_DATE}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${p.priority}</priority>\n  </url>\n`;
-  });
 
   xml += `</urlset>`;
 

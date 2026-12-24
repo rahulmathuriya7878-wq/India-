@@ -97,6 +97,7 @@ const REMOVED_VACANCY_SLUGS = new Set([
 ]);
 
 const ACTIVE_VACANCY_SLUGS: readonly string[] = [
+  'rajasthan-iti-admission-2027-online-form',
   'rpsc-ras-prelims-result-scorecard-2026',
   'vmou-kota-admission-2026-27-online-form',
   'ignou-january-2027-admission-online-form',
@@ -233,12 +234,14 @@ export function middleware(request: NextRequest) {
 
   const cfVisitorRaw = (request.headers.get('cf-visitor') || '').toLowerCase();
   const isCfHttps = cfVisitorRaw.includes('"https"');
+  const isCfHttp = cfVisitorRaw.includes('"http"');
   const forwardedProto = (request.headers.get('x-forwarded-proto') || '')
     .split(',')[0]
     .trim()
     .toLowerCase();
   const isHttpsRequest =
-    isCfHttps || forwardedProto === 'https' || nextUrl.protocol === 'https:';
+    !isCfHttp &&
+    (isCfHttps || forwardedProto === 'https' || (forwardedProto !== 'http' && nextUrl.protocol === 'https:'));
 
   let canonicalHost = 'sarkarivacancynews.com';
   try {
@@ -277,7 +280,7 @@ export function middleware(request: NextRequest) {
     !isPreviewMirrorHost &&
     hostname === canonicalHost &&
     !isHttpsRequest &&
-    (forwardedProto === 'http' || nextUrl.protocol === 'http:');
+    (isCfHttp || forwardedProto === 'http' || nextUrl.protocol === 'http:');
 
   const buildRedirectTarget = (pathname: string, search = ''): URL => {
     const cleanTargetPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
@@ -473,13 +476,15 @@ export function middleware(request: NextRequest) {
   response.headers.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
 
   const queryPolicyLower = (nextUrl.searchParams.get('policy') || '').trim().toLowerCase();
-  const isNoindexPolicy = queryPolicyLower === 'sitemap';
+  const isNoindexPolicy = queryPolicyLower === 'sitemap' || queryPolicyLower === 'contact';
   const hasSearchQuery = Boolean((nextUrl.searchParams.get('search') || '').trim());
 
   if (isPreviewMirrorHost) {
     response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   } else if (isNoindexPolicy || hasSearchQuery) {
     response.headers.set('X-Robots-Tag', 'noindex, follow');
+  } else if (request.method === 'GET' || request.method === 'HEAD') {
+    response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=600');
   }
 
   return response;

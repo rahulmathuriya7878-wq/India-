@@ -24,3 +24,10 @@
 /*.webp
   Cache-Control: public, max-age=604800
 
+/manifest.webmanifest
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=86400
+
+/rss.xml
+  X-Robots-Tag: noindex, follow
+

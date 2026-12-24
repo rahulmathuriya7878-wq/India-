@@ -45,6 +45,7 @@ export const POLICY_META: Record<string, { title: string; desc: string; noindex?
   contact: {
     title: 'Contact Us | Sarkari Vacancy News',
     desc: 'sarkarivacancynews.com टीम से संपर्क करें: किसी भर्ती अपडेट, त्रुटि सुधार या सुझाव के लिए आधिकारिक ईमेल व सहायता माध्यम।',
+    noindex: true,
   },
   privacy: {
     title: 'Privacy Policy | Sarkari Vacancy News',

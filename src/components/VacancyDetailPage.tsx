@@ -2432,28 +2432,25 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                             />
                           </div>
                           {admitTitles.isSso ? (
-                            <div className="p-3.5 sm:p-4 rounded-md border border-slate-300 bg-white space-y-2.5">
+                            <div className="p-3.5 sm:p-4 rounded-md border border-slate-300 bg-white space-y-2">
                               <p className="post-item text-slate-800" style={{ fontSize: '12pt' }}>
-                                राजस्थान में आयोजित होने वाली परीक्षाओं का एडमिट कार्ड सीधे <strong>SSO ID (sso.rajasthan.gov.in)</strong> से डाउनलोड करना सबसे आसान तरीका है:
+                                <strong>{editablePost.shortTitleHi || shortJobName}</strong> का प्रवेश पत्र <strong>sso.rajasthan.gov.in</strong> से ऐसे डाउनलोड करें:
                               </p>
-                              <ol className="list-decimal pl-5 space-y-1.5 text-slate-700" style={{ fontSize: '12pt' }}>
-                                <li>सबसे पहले राजस्थान सिंगल साइन ऑन पोर्टल <strong>sso.rajasthan.gov.in</strong> ओपन करें।</li>
-                                <li>अपनी <strong>SSO ID (Digital Identity)</strong>, पासवर्ड और कैप्चा कोड दर्ज कर लॉगिन करें।</li>
-                                <li>डैशबोर्ड पर <strong>&ldquo;Citizen Apps (G2C)&rdquo;</strong> में जाकर <strong>&ldquo;Recruitment Portal&rdquo;</strong> आइकन पर क्लिक करें।</li>
-                                <li>रिक्रूटमेंट पोर्टल खुलने के बाद ऊपर मेनू बार में <strong>&ldquo;Get Admit Card&rdquo;</strong> विकल्प पर क्लिक करें।</li>
-                                <li>अब सूची में अपनी परीक्षा ({editablePost.shortTitle || shortJobName}) के सामने दिए गए <strong>&ldquo;Get Admit Card&rdquo;</strong> बटन पर क्लिक करें और PDF डाउनलोड करें।</li>
+                              <ol className="list-decimal pl-5 space-y-1 text-slate-700" style={{ fontSize: '12pt' }}>
+                                <li><strong>sso.rajasthan.gov.in</strong> पर अपनी SSO ID व पासवर्ड से लॉगिन करें।</li>
+                                <li><em>Citizen Apps → Recruitment Portal → Get Admit Card</em> खोलें।</li>
+                                <li>सूची में <strong>{editablePost.shortTitle || shortJobName}</strong> चुनकर PDF डाउनलोड व प्रिंट करें।</li>
                               </ol>
                             </div>
                           ) : (
-                            <div className="p-3.5 sm:p-4 rounded-md border border-slate-300 bg-white space-y-2.5">
+                            <div className="p-3.5 sm:p-4 rounded-md border border-slate-300 bg-white space-y-2">
                               <p className="post-item text-slate-800" style={{ fontSize: '12pt' }}>
-                                अभ्यर्थी <strong>{portalHost}</strong> पर अपने रजिस्ट्रेशन विवरण के माध्यम से सीधे एडमिट कार्ड / कॉल लेटर प्राप्त कर सकते हैं:
+                                <strong>{editablePost.shortTitleHi || shortJobName}</strong> कॉल लेटर आधिकारिक पोर्टल <strong>{portalHost}</strong> से डाउनलोड करें:
                               </p>
-                              <ol className="list-decimal pl-5 space-y-1.5 text-slate-700" style={{ fontSize: '12pt' }}>
-                                <li>आधिकारिक पोर्टल <strong>{portalHost}</strong> पर जाकर Call Letter / Admit Card लॉगिन पेज खोलें।</li>
-                                <li>अपनी भाषा (Hindi / English) चुनें और <strong>Registration Number / Roll Number</strong> दर्ज करें।</li>
-                                <li>पासवर्ड अथवा अपनी <strong>Date of Birth (DD-MM-YY)</strong> तथा स्क्रीन पर दिख रहा कैप्चा कोड भरें।</li>
-                                <li><strong>Login</strong> बटन पर क्लिक करें और प्रदर्शित एडमिट कार्ड का प्रिंटआउट प्राप्त करें।</li>
+                              <ol className="list-decimal pl-5 space-y-1 text-slate-700" style={{ fontSize: '12pt' }}>
+                                <li><strong>{portalHost}</strong> पर Admit Card / Call Letter लिंक खोलें।</li>
+                                <li>Registration / Roll No., DOB / पासवर्ड व कैप्चा दर्ज कर लॉगिन करें।</li>
+                                <li><strong>{editablePost.shortTitle || shortJobName}</strong> प्रवेश पत्र का प्रिंटआउट सेव रखें।</li>
                               </ol>
                             </div>
                           )}
@@ -2464,6 +2461,8 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
 
                     case 'admit_reporting_time': {
                       if (!isAdmitCardPost || isSectionDeleted('admit_reporting_time')) return null;
+                      const examLabel = editablePost.shortTitleHi || shortJobName;
+                      const examDateText = editablePost.importantDates?.examDate || '';
                       return (
                         <div key="admit_reporting_time" className="space-y-3 pt-2">
                           <div className="flex items-center justify-between gap-2">
@@ -2478,15 +2477,10 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                               }}
                             />
                           </div>
-                          <div className="p-3.5 sm:p-4 rounded-md border border-amber-300 bg-amber-50/70 space-y-2 text-slate-800" style={{ fontSize: '12pt' }}>
-                            <p className="post-item font-semibold text-amber-950">
-                              परीक्षा केंद्र पर प्रवेश और सुरक्षा जांच संबंधी समय-सीमा का सख्ती से पालन करें:
+                          <div className="p-3.5 sm:p-4 rounded-md border border-amber-300 bg-amber-50/70 space-y-1.5 text-slate-800" style={{ fontSize: '12pt' }}>
+                            <p className="post-item text-amber-950">
+                              <strong>{examLabel}</strong>{examDateText ? ` (${examDateText})` : ''} केंद्र पर कम से कम <strong>90 मिनट पहले</strong> पहुँचें। परीक्षा शुरू होने से <strong>60 मिनट पहले गेट बंद</strong> हो जाएगा तथा बायोमेट्रिक/फ्रिस्किंग के बाद ही प्रवेश मिलेगा।
                             </p>
-                            <ul className="list-disc pl-5 space-y-1.5 text-slate-800">
-                              <li><strong>रिपोर्टिंग समय (Reporting Time):</strong> अभ्यर्थियों को परीक्षा प्रारंभ होने से कम से कम <strong>90 से 120 मिनट (1.5 से 2 घंटे) पूर्व</strong> परीक्षा केंद्र पर पहुँचना अनिवार्य है।</li>
-                              <li><strong>मुख्य द्वार बंद होने का समय (Gate Closing):</strong> परीक्षा शुरू होने से ठीक <strong>1 घंटे (60 मिनट) पहले</strong> परीक्षा केंद्र का मुख्य गेट बंद कर दिया जाएगा। इसके बाद किसी भी परिस्थिति में प्रवेश नहीं मिलेगा।</li>
-                              <li><strong>सत्यापन प्रक्रिया:</strong> बायोमेट्रिक उपस्थिति, फोटो मिलान और फ्रिस्किंग (तलाशी) में समय लगता है, इसलिए अंतिम समय की भीड़ से बचें।</li>
-                            </ul>
                           </div>
                           {getSectionTable('admit_reporting_time') && renderCustomTableComponent(getSectionTable('admit_reporting_time')!)}
                         </div>
@@ -2495,6 +2489,8 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
 
                     case 'admit_check_details': {
                       if (!isAdmitCardPost || isSectionDeleted('admit_check_details')) return null;
+                      const examLabel = editablePost.shortTitleHi || shortJobName;
+                      const deptName = editablePost.organization || 'संबंधित विभाग';
                       return (
                         <div key="admit_check_details" className="space-y-3 pt-2">
                           <div className="flex items-center justify-between gap-2">
@@ -2510,16 +2506,8 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                             />
                           </div>
                           <p className="post-item text-slate-800" style={{ fontSize: '12pt' }}>
-                            ई-एडमिट कार्ड डाउनलोड करने के तुरंत बाद अपने प्रवेश पत्र में अंकित निम्नलिखित सभी विवरणों की सावधानीपूर्वक जांच अवश्य करें:
+                            <strong>{examLabel}</strong> ({deptName}) प्रवेश पत्र पर अपना नाम, रोल नंबर, जन्मतिथि, परीक्षा तिथि व शिफ्ट, केंद्र कोड/पता तथा फोटो-हस्ताक्षर स्पष्ट रूप से जांच लें। किसी भी त्रुटि पर तुरंत {deptName} हेल्पडेस्क से संपर्क करें।
                           </p>
-                          <ul className="list-disc pl-5 space-y-1.5 text-slate-700" style={{ fontSize: '12pt' }}>
-                            <li><strong>अभ्यर्थी का विवरण:</strong> आपका पूरा नाम, पिता/माता का नाम, श्रेणी (Category) और जन्मतिथि (आधार कार्ड/फॉर्म के समान होनी चाहिए)।</li>
-                            <li><strong>रोल नंबर व आवेदन संख्या:</strong> Roll Number, Application ID एवं बारकोड स्पष्ट रूप से छपा होना चाहिए।</li>
-                            <li><strong>परीक्षा तिथि एवं पारी (Exam Date & Shift):</strong> परीक्षा की तारीख, परीक्षा शुरू होने का समय और रिपोर्टिंग टाइम।</li>
-                            <li><strong>परीक्षा केंद्र का पता (Exam Centre):</strong> परीक्षा केंद्र का पूरा नाम, सेंटर कोड, जिला व लोकेशन।</li>
-                            <li><strong>फोटो और हस्ताक्षर:</strong> एडमिट कार्ड पर आपकी फोटो और सिग्नेचर साफ दिखाई देने चाहिए।</li>
-                            <li><strong>महत्वपूर्ण निर्देश:</strong> एडमिट कार्ड पर छपे ड्रेस कोड व सुरक्षा संबंधी दिशा-निर्देश ध्यान से पढ़ें।</li>
-                          </ul>
                           {getSectionTable('admit_check_details') && renderCustomTableComponent(getSectionTable('admit_check_details')!)}
                         </div>
                       );
@@ -2528,10 +2516,9 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                     case 'admit_what_to_carry': {
                       if (!isAdmitCardPost || isSectionDeleted('admit_what_to_carry')) return null;
                       const defaultCarryItems = [
-                        `${editablePost.shortTitleHi || shortJobName} ई-एडमिट कार्ड का स्पष्ट प्रिंटआउट (रंगीन या ब्लैक एंड व्हाइट)।`,
-                        'मूल वैध फोटो पहचान पत्र (आधार कार्ड अद्यतन फोटो सहित / पैन कार्ड / वोटर आईडी / ड्राइविंग लाइसेंस / पासपोर्ट — केवल मूल प्रति मान्य होगी, फोटोकॉपी या मोबाइल फोटो नहीं)।',
-                        '2 नवीनतम पासपोर्ट साइज रंगीन फोटोग्राफ (उपस्थिति पत्रक / एडमिट कार्ड पर लगाने हेतु, 2.5 सेमी × 2.5 सेमी)।',
-                        'पारदर्शी नीला बॉल पॉइंट पेन (Transparent Blue Ball Point Pen)।'
+                        `${editablePost.shortTitleHi || shortJobName} प्रवेश पत्र का स्पष्ट प्रिंटआउट।`,
+                        'एक मूल वैध फोटो पहचान पत्र (आधार / पैन / वोटर आईडी / ड्राइविंग लाइसेंस)।',
+                        'नवीनतम पासपोर्ट फोटो व पारदर्शी नीला बॉल पेन (निर्देशानुसार)।'
                       ];
                       const hasValidAdmitDocs =
                         Array.isArray(editablePost.requiredDocumentsHi) &&
@@ -2558,23 +2545,15 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                               }}
                             />
                           </div>
-                          <p className="post-item text-slate-800" style={{ fontSize: '12pt' }}>
-                            परीक्षा केंद्र में प्रवेश के लिए अभ्यर्थियों को निम्नलिखित आवश्यक दस्तावेज और सामग्री साथ ले जाना अनिवार्य है (इनके बिना परीक्षा केंद्र में प्रवेश नहीं दिया जाएगा):
-                          </p>
-                          <ul className="list-disc pl-5 space-y-1.5 text-slate-700" style={{ fontSize: '12pt' }}>
+                          <ul className="list-disc pl-5 space-y-1 text-slate-700" style={{ fontSize: '12pt' }}>
                             {carryItems.map((item, idx) => (
                               <li key={idx}>
                                 <span>{item}</span>
                               </li>
                             ))}
                           </ul>
-                          <div className="p-3 rounded-md bg-slate-50 border border-slate-300 text-xs sm:text-sm text-slate-800 space-y-1.5">
-                            <div>
-                              <strong>ड्रेस कोड नियम (Dress Code):</strong> सादा, हल्का व बिना बड़े बटन, ब्रोच, मेटल पिन या जेबों वाले साधारण कपड़े एवं सामान्य चप्पल/सैंडल पहनकर आएं। पूरी आस्तीन के कपड़ों व भारी आभूषण से बचें।
-                            </div>
-                          </div>
                           <div className="p-3 rounded-md bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-900">
-                            <strong>प्रतिबंधित सामग्री (Prohibited Items):</strong> मोबाइल फोन, स्मार्ट वॉच, सामान्य घड़ी, ब्लूटूथ, ईयरफोन, कैलकुलेटर, लॉग टेबल, पर्स/वॉलेट, बेल्ट, धूप का चश्मा या किसी भी प्रकार का इलेक्ट्रॉनिक उपकरण परीक्षा केंद्र में ले जाना पूर्णतः वर्जित है।
+                            <strong>{editablePost.organization || 'आयोग'} परीक्षा नियम:</strong> सादे कपड़े पहनें; मोबाइल, स्मार्ट वॉच, ब्लूटूथ, कैलकुलेटर व पर्स केंद्र में वर्जित हैं।
                           </div>
                           {getSectionTable('admit_what_to_carry') && renderCustomTableComponent(getSectionTable('admit_what_to_carry')!)}
                         </div>
@@ -2584,6 +2563,7 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                     case 'admit_troubleshoot': {
                       if (!isAdmitCardPost || isSectionDeleted('admit_troubleshoot')) return null;
                       const portalHost = editablePost.officialLinks?.officialWebsiteUrl?.replace(/^https?:\/\//, '').replace(/\/.*$/, '') || 'आधिकारिक वेबसाइट';
+                      const examLabel = editablePost.shortTitleHi || shortJobName;
                       return (
                         <div key="admit_troubleshoot" className="space-y-3 pt-2">
                           <div className="flex items-center justify-between gap-2">
@@ -2598,16 +2578,9 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                               }}
                             />
                           </div>
-                          <p className="post-item text-slate-800" style={{ fontSize: '12pt' }}>
-                            यदि आपका एडमिट कार्ड डाउनलोड नहीं हो रहा है या वेबसाइट लोड होने में दिक्कत आ रही है, तो नीचे दिए गए समाधान अपनाएं:
+                          <p className="post-item text-slate-700" style={{ fontSize: '12pt' }}>
+                            यदि <strong>{examLabel}</strong> का एडमिट कार्ड लोड न हो, तो {admitTitles.isSso ? 'sso.rajasthan.gov.in या ' : ''}<strong>{portalHost}</strong> को Incognito मोड में खोलें, अपना Application ID/DOB दोबारा जांचें और लगातार त्रुटि होने पर <strong>{editablePost.organization || 'संबंधित बोर्ड'}</strong> हेल्पडेस्क से संपर्क करें।
                           </p>
-                          <ol className="list-decimal pl-5 space-y-1.5 text-slate-700" style={{ fontSize: '12pt' }}>
-                            <li><strong>सर्वर ट्रैफिक / इंटरनेट जांचें:</strong> एडमिट कार्ड जारी होते समय वेबसाइट पर भारी ट्रैफिक रहता है; कुछ मिनट बाद या सुबह/रात्रि में पुनः प्रयास करें।</li>
-                            <li><strong>ब्राउज़र बदलें / Cache साफ़ करें:</strong> Google Chrome या Firefox के Incognito Mode में {admitTitles.isSso ? 'sso.rajasthan.gov.in या ' : ''}{portalHost} खोलें।</li>
-                            <li><strong>सही विवरण दर्ज करें:</strong> अपना Application Number / Registration ID, पासवर्ड और जन्मतिथि (DD/MM/YYYY) आवेदन फॉर्म की रसीद से मिलान करके सही भरें।</li>
-                            <li><strong>{admitTitles.isSso ? 'Forgot SSO / Password विकल्प:' : 'Forgot Registration / Password विकल्प:'}</strong> यदि पासवर्ड या आईडी भूल गए हैं, तो लॉगिन पेज पर उपलब्ध Forgot Password / Recovery लिंक का उपयोग करें।</li>
-                            <li><strong>विभागीय हेल्पडेस्क से संपर्क:</strong> एडमिट कार्ड में नाम, फोटो या केंद्र संबंधी किसी त्रुटि अथवा लगातार तकनीकी समस्या के लिए तुरंत <strong>{editablePost.organization || 'संबंधित बोर्ड/आयोग'} ({portalHost})</strong> की आधिकारिक हेल्पलाइन पर संपर्क करें।</li>
-                          </ol>
                           {getSectionTable('admit_troubleshoot') && renderCustomTableComponent(getSectionTable('admit_troubleshoot')!)}
                         </div>
                       );
@@ -3922,18 +3895,13 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                 </div>
               )}
 
-              {/* Editorial Verification & Independent Portal Transparency Box */}
-              <div className="mt-6 pt-5 border-t border-slate-200">
-                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 leading-relaxed space-y-1.5">
-                  <p className="font-bold text-slate-900">
-                    {isHi ? 'संपादकीय सत्यापन एवं स्रोत अस्वीकरण (Editorial Notice)' : 'Editorial Verification & Source Disclaimer'}
-                  </p>
-                  <p>
-                    {isHi
-                      ? 'यह विवरण sarkarivacancynews.com Editorial Team द्वारा संबंधित विभाग की आधिकारिक अधिसूचना एवं सार्वजनिक पोर्टल के आधार पर अभ्यर्थियों की सुविधा के लिए तैयार किया गया है। यह कोई आधिकारिक सरकारी वेबसाइट नहीं है — आवेदन या शुल्क भुगतान से पूर्व ऊपर दिए गए Official Website लिंक से मूल नोटिफिकेशन की पुष्टि अवश्य करें। किसी भी त्रुटि सुधार हेतु rahulmathuriya7878@gmail.com पर संपर्क करें।'
-                      : 'Prepared by the sarkarivacancynews.com Editorial Team from official public notices for candidate convenience. We are not a government agency — please verify all terms on the official department website before applying.'}
-                  </p>
-                </div>
+              {/* Compact Editorial Transparency Notice */}
+              <div className="mt-6 pt-4 border-t border-slate-200">
+                <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5">
+                  {isHi
+                    ? `अस्वीकरण: ${editablePost.shortTitleHi || shortJobName} की यह सूचना ${editablePost.organization || 'संबंधित विभाग'} के आधिकारिक पोर्टल पर आधारित है — आवेदन से पूर्व मूल अधिसूचना अवश्य सत्यापित करें।`
+                    : `Disclaimer: Verify ${editablePost.shortTitle || shortJobName} details on the official ${editablePost.organization || 'department'} portal before applying.`}
+                </p>
               </div>
             </article>
           </div>

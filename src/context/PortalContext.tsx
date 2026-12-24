@@ -437,7 +437,10 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         };
         const robotsEl = document.querySelector('meta[name="robots"]');
         if (robotsEl) {
-          robotsEl.setAttribute('content', activePolicyView === 'sitemap' ? 'noindex, follow' : 'index, follow');
+          robotsEl.setAttribute(
+            'content',
+            activePolicyView === 'sitemap' || activePolicyView === 'contact' ? 'noindex, follow' : 'index, follow'
+          );
         }
         document.title = policyTitles[activePolicyView] || 'sarkarivacancynews.com';
         applyCanonicalTag(buildCanonicalUrl({ policy: activePolicyView }));
