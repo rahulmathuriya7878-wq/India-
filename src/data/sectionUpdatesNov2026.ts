@@ -4463,7 +4463,199 @@ export const RAJASTHAN_ITI_ADMISSION_2027_ONLINE_FORM: VacancyItem = {
   updatedAt: '2026-12-23'
 };
 
+export const PM_SURYA_GHAR_MUFT_BIJLI_YOJANA_2026: VacancyItem = {
+  id: 'pm-surya-ghar-muft-bijli-yojana-online-apply',
+  title: 'PM Surya Ghar Muft Bijli Yojana 2026 Online Apply: Get 300 Units Free Electricity & Up to ₹78,000 Subsidy at pmsuryaghar.gov.in',
+  titleHi: 'पीएम सूर्यघर मुफ्त बिजली योजना ऑनलाइन आवेदन 2026: हर महीने 300 यूनिट मुफ्त बिजली और ₹78,000 तक सीधी सब्सिडी (pmsuryaghar.gov.in)',
+  shortTitle: 'PM Surya Ghar Muft Bijli Yojana 2026 Apply',
+  shortTitleHi: 'पीएम सूर्यघर मुफ्त बिजली योजना: आवेदन व ₹78,000 सब्सिडी',
+  organization: 'Sarkari Yojana',
+  department: 'Ministry of New and Renewable Energy (MNRE), Government of India',
+  departmentHi: 'नवीन और नवीकरणीय ऊर्जा मंत्रालय (MNRE), भारत सरकार',
+  advtNo: 'MNRE/PM-Surya-Ghar/Muft-Bijli/2026',
+  category: 'scheme',
+  tags: [
+    'yojana',
+    'pm surya ghar muft bijli yojana',
+    'pm surya ghar yojana online apply 2026',
+    'pmsuryaghar.gov.in',
+    'rooftop solar subsidy 78000',
+    '300 unit free electricity yojana',
+    'sarkari yojana'
+  ],
+  isTrending: true,
+  isHighDemand: true,
+  isHot: true,
+  isNew: true,
+  clicksCount: 36200,
+  savesCount: 9140,
+  totalPosts: '₹30,000 से ₹78,000 तक सब्सिडी + 300 यूनिट मुफ्त बिजली/माह',
+  postName: 'PM Surya Ghar: Muft Bijli Yojana Online Registration & Rooftop Solar Subsidy',
+  postNameHi: 'पीएम सूर्यघर मुफ्त बिजली योजना — रूफटॉप सोलर पैनल ऑनलाइन आवेदन व सब्सिडी',
+  qualification: ['8th', '10th', '12th'],
+  qualificationDetails: 'Indian citizen owning a residential house with a valid domestic electricity connection (DISCOM) and roof suitable for solar panel installation.',
+  qualificationDetailsHi: 'भारत का स्थायी निवासी, स्वयं का पक्का मकान व उपयुक्त छत तथा स्थानीय बिजली कंपनी (DISCOM) का वैध घरेलू बिजली कनेक्शन होना आवश्यक है।',
+  briefSummary: 'Apply online for PM Surya Ghar: Muft Bijli Yojana at pmsuryaghar.gov.in to install rooftop solar panels and receive up to 300 units free electricity monthly with Central Financial Assistance (subsidy) of ₹30,000 to ₹78,000 directly via DBT.',
+  briefSummaryHi: 'भारत सरकार की "पीएम सूर्यघर मुफ्त बिजली योजना" के तहत घरेलू मकानों की छत पर सोलर पैनल लगवाने हेतु ऑनलाइन आवेदन सक्रिय हैं। पात्र परिवारों को प्रतिमाह 300 यूनिट तक मुफ्त बिजली और सीधे बैंक खाते (DBT) में ₹30,000 (1 kW), ₹60,000 (2 kW) तथा अधिकतम ₹78,000 (3 kW या अधिक) की सब्सिडी मिलती है। इच्छुक नागरिक आधिकारिक पोर्टल https://pmsuryaghar.gov.in/ पर ऑनलाइन पंजीकरण कर सकते हैं।',
+  description: 'Complete details of PM Surya Ghar Muft Bijli Yojana 2026: subsidy table (1 kW to 3 kW+ up to ₹78,000), eligibility criteria, required documents, DISCOM feasibility & net metering process, toll-free helpline 15555, and direct apply link at pmsuryaghar.gov.in.',
+  descriptionHi: `नवीन और नवीकरणीय ऊर्जा मंत्रालय (MNRE), भारत सरकार द्वारा देश के करोड़ों परिवारों को बिजली बिल से राहत देने हेतु "पीएम सूर्यघर: मुफ्त बिजली योजना" संचालित की जा रही है:\n\n• मुफ्त बिजली लाभ: प्रति माह 300 यूनिट तक मुफ्त बिजली।\n• सब्सिडी (DBT): 1 kW सोलर सिस्टम पर ₹30,000, 2 kW पर ₹60,000 और 3 kW या अधिक क्षमता पर अधिकतम ₹78,000 की सीधी सरकारी सब्सिडी।\n• RWA / ग्रुप हाउसिंग सोसायटी: कॉमन सुविधाओं हेतु 500 kW तक ₹18,000 प्रति kW की सब्सिडी।\n• आवेदन माध्यम: केवल आधिकारिक पोर्टल https://pmsuryaghar.gov.in/ (टोल-फ्री हेल्पलाइन: 15555)।\n• महत्वपूर्ण समय-सीमा: DISCOM से फिजिबिलिटी मंजूरी के बाद MNRE-सूचीबद्ध (empanelled) वेंडर से समय पर इंस्टॉलेशन व नेट मीटरिंग पूर्ण करें ताकि सब्सिडी सीधे बैंक खाते में ट्रांसफर हो।`,
+  jobLocation: 'All India (सभी राज्य व केंद्र शासित प्रदेश)',
+  salary: 'Subsidy ₹30,000 (1 kW) | ₹60,000 (2 kW) | ₹78,000 Max (3 kW+)',
+  salaryHi: '₹30,000 (1 kW) से ₹78,000 (3 kW या अधिक) तक सीधी DBT सब्सिडी',
+  applicationMode: 'Online (Official National Portal — pmsuryaghar.gov.in)',
+  ageLimit: {
+    min: 18,
+    max: 99,
+    asOnDate: '2026-12-24',
+    relaxationNotes: 'No upper age limit. Applicant must be an adult homeowner with a valid domestic electricity connection.',
+    relaxationNotesHi: 'कोई अधिकतम आयु सीमा नहीं है। आवेदक वयस्क गृहस्वामी होना चाहिए और उसके नाम वैध घरेलू बिजली कनेक्शन हो।'
+  },
+  applicationFee: [
+    { category: 'सभी पात्र घरेलू उपभोक्ता (Online Registration)', amount: '₹0/- (पोर्टल पर ऑनलाइन पंजीकरण निःशुल्क)' }
+  ],
+  importantDates: {
+    notificationDate: '2026-12-24',
+    applyStartDate: 'ऑनलाइन आवेदन सक्रिय (निरंतर चालू)',
+    applyLastDate: 'पंजीकरण खुला (वर्ष भर आवेदन करें)',
+    feeLastDate: 'निःशुल्क ऑनलाइन पंजीकरण',
+    admitCardDate: 'कोई परीक्षा नहीं (DISCOM फिजिबिलिटी व नेट मीटरिंग आधारित)',
+    examDate: 'कमीशनिंग व सत्यापन उपरांत सीधे बैंक खाते में DBT सब्सिडी'
+  },
+  latestNews: [
+    {
+      id: 'pm-surya-ghar-apply-dec-2026',
+      date: '2026-12-24',
+      badge: 'APPLY ONLINE',
+      headline: 'पीएम सूर्यघर मुफ्त बिजली योजना: ऑनलाइन आवेदन सक्रिय — 300 यूनिट मुफ्त बिजली व ₹78,000 तक सब्सिडी',
+      details: 'घरेलू बिजली उपभोक्ता pmsuryaghar.gov.in पर राज्य, DISCOM और उपभोक्ता संख्या दर्ज करके निःशुल्क ऑनलाइन आवेदन कर सकते हैं। सहायता के लिए टोल-फ्री नंबर 15555 उपलब्ध है।',
+      linkUrl: 'https://pmsuryaghar.gov.in/',
+      linkText: 'pmsuryaghar.gov.in खोलें',
+      isHighlighted: true
+    }
+  ],
+  selectionProcess: [
+    'Consumer Registration & Mobile OTP Verification on pmsuryaghar.gov.in',
+    'Submit Rooftop Solar Application & Receive Local DISCOM Feasibility Approval',
+    'Select MNRE-Empanelled Vendor & Complete Solar Panel Installation Within Portal Deadlines',
+    'DISCOM Inspection, Net Meter Installation & Commissioning Certificate Generation',
+    'Submit Bank Details on Portal to Receive Direct Subsidy Transfer (DBT)'
+  ],
+  selectionProcessHi: [
+    'pmsuryaghar.gov.in पर राज्य, बिजली कंपनी (DISCOM), उपभोक्ता संख्या व मोबाइल OTP से पंजीकरण',
+    'रूफटॉप सोलर के लिए ऑनलाइन आवेदन जमा कर स्थानीय DISCOM से फिजिबिलिटी स्वीकृति प्राप्त करना',
+    'MNRE द्वारा सूचीबद्ध (Empanelled) वेंडर चुनकर निर्धारित समय सीमा में सोलर पैनल इंस्टॉल करवाना',
+    'इंस्टॉलेशन के बाद DISCOM द्वारा निरीक्षण एवं नेट मीटर (Net Meter) लगाया जाना',
+    'कमीशनिंग के पश्चात पोर्टल पर बैंक विवरण दर्ज करने पर सब्सिडी सीधे बैंक खाते (DBT) में प्राप्त होना'
+  ],
+  requiredDocumentsHi: [
+    'नवीनतम घरेलू बिजली बिल (Electricity Bill — उपभोक्ता संख्या / Consumer Number सहित)',
+    'आधार कार्ड (Aadhaar Card — मोबाइल नंबर लिंक होना आवश्यक)',
+    'बैंक खाता पासबुक या रद्द चेक (Cancelled Cheque — DBT सब्सिडी प्राप्त करने हेतु)',
+    'मकान के स्वामित्व से संबंधित दस्तावेज / पट्टा या रजिस्ट्री (आवश्यकतानुसार)',
+    'सक्रिय मोबाइल नंबर एवं ईमेल आईडी व छत की उपलब्धता का विवरण'
+  ],
+  howToApplyHi: [
+    'चरण 1: सबसे पहले आधिकारिक पोर्टल https://pmsuryaghar.gov.in/ खोलें और "Apply for Rooftop Solar" विकल्प चुनें।',
+    'चरण 2: अपना राज्य (State), जिला, बिजली वितरण कंपनी (DISCOM) चुनें तथा अपना Consumer Account Number, मोबाइल नंबर व ईमेल दर्ज कर OTP से सत्यापित करें।',
+    'चरण 3: उपभोक्ता संख्या व मोबाइल नंबर से लॉगिन करके Rooftop Solar आवेदन फॉर्म भरें और सबमिट करें।',
+    'चरण 4: स्थानीय DISCOM से फिजिबिलिटी अप्रूवल मिलने के बाद पोर्टल पर अपने क्षेत्र के MNRE-Empanelled वेंडर का चयन करें और सोलर प्लांट लगवाएं।',
+    'चरण 5: इंस्टॉलेशन पूर्ण होने पर प्लांट का विवरण जमा करें, नेट मीटरिंग व निरीक्षण करवाएं और कमीशनिंग सर्टिफिकेट जारी होने के बाद पोर्टल पर बैंक विवरण अपलोड करके सब्सिडी क्लेम करें।'
+  ],
+  customSections: [
+    {
+      id: 'pm-surya-ghar-subsidy-table',
+      title: 'PM Surya Ghar Muft Bijli Yojana Subsidy Structure',
+      titleHi: 'पीएम सूर्यघर मुफ्त बिजली योजना: सोलर क्षमता अनुसार सब्सिडी तालिका',
+      content: 'Central Financial Assistance (DBT subsidy) based on average monthly electricity consumption and rooftop solar capacity:',
+      contentHi: 'औसत मासिक बिजली खपत और सोलर प्लांट क्षमता (kW) के अनुसार केंद्र सरकार द्वारा दी जाने वाली सीधी DBT सब्सिडी राशि इस प्रकार है:',
+      sectionType: 'table',
+      tableData: {
+        headers: ['औसत मासिक बिजली खपत', 'उपयुक्त सोलर क्षमता', 'सरकारी सब्सिडी (DBT)'],
+        rows: [
+          ['0 – 150 यूनिट / माह', '1 kW से 2 kW', '₹30,000/- से ₹60,000/-'],
+          ['150 – 300 यूनिट / माह', '2 kW से 3 kW', '₹60,000/- से ₹78,000/-'],
+          ['300 यूनिट से अधिक / माह', '3 kW या अधिक', '₹78,000/- (अधिकतम सीमा)'],
+          ['GHS / RWA (कॉमन सुविधाएं)', '500 kW तक', '₹18,000/- प्रति kW']
+        ]
+      }
+    }
+  ],
+  faqs: [
+    {
+      qHi: 'पीएम सूर्यघर मुफ्त बिजली योजना में कितनी सब्सिडी मिलती है?',
+      aHi: '1 kW सोलर सिस्टम पर ₹30,000, 2 kW पर ₹60,000 और 3 kW या उससे अधिक क्षमता के घरेलू सोलर प्लांट पर अधिकतम ₹78,000 की सीधी सब्सिडी (DBT) बैंक खाते में मिलती है।',
+      q: 'How much subsidy is provided under PM Surya Ghar Muft Bijli Yojana?',
+      a: 'Residential households receive ₹30,000 for 1 kW, ₹60,000 for 2 kW, and a maximum capped subsidy of ₹78,000 for 3 kW or larger rooftop solar systems via DBT.'
+    },
+    {
+      qHi: 'पीएम सूर्यघर मुफ्त बिजली योजना के लिए ऑनलाइन आवेदन किस वेबसाइट से करें?',
+      aHi: 'योजना के लिए केवल आधिकारिक राष्ट्रीय पोर्टल https://pmsuryaghar.gov.in/ पर ऑनलाइन आवेदन किया जा सकता है। सहायता के लिए भारत सरकार का टोल-फ्री हेल्पलाइन नंबर 15555 है।',
+      q: 'Which is the official website to apply for PM Surya Ghar Yojana?',
+      a: 'Applications must be submitted online only at the official portal https://pmsuryaghar.gov.in/. For assistance, call the toll-free helpline 15555.'
+    },
+    {
+      qHi: 'क्या पहले से सोलर सब्सिडी ले चुके परिवार दोबारा आवेदन कर सकते हैं?',
+      aHi: 'नहीं, जिस घरेलू बिजली कनेक्शन पर पहले किसी केंद्र या राज्य सरकार की सोलर सब्सिडी का लाभ लिया जा चुका है, वह दोबारा इस सब्सिडी के लिए पात्र नहीं है।',
+      q: 'Can households who previously received a solar subsidy apply again?',
+      a: 'No, applicants must not have availed of any other central or state government subsidy for rooftop solar panels previously.'
+    }
+  ],
+  directLinks: [
+    { label: 'Apply Online — PM Surya Ghar Official Portal (pmsuryaghar.gov.in)', actionText: 'Click Here (Apply Online)', url: 'https://pmsuryaghar.gov.in/', isPrimary: true },
+    { label: 'Government Schemes Portal (myScheme.gov.in)', actionText: 'View Details', url: 'https://www.myscheme.gov.in/' },
+    { label: 'Photo & Signature Resize Tool (फोटो व साइन रीसाइज़ करें)', actionText: 'Resize Tool', url: '/photo-signature-resize-tool' },
+    { label: 'Join Official WhatsApp Channel (योजना व भर्ती अपडेट)', actionText: 'Join WhatsApp', url: 'https://whatsapp.com/channel/0029VbEOVh74dTnTUUmjcS0j' },
+    { label: 'Join Telegram Channel', actionText: 'Join Telegram', url: 'https://t.me/sarkarivacancynew' }
+  ],
+  officialLinks: {
+    applyOnlineUrl: 'https://pmsuryaghar.gov.in/',
+    notificationPdfUrl: 'https://pmsuryaghar.gov.in/',
+    officialWebsiteUrl: 'https://pmsuryaghar.gov.in/'
+  },
+  yojanaOverview: {
+    yojanaName: 'पीएम सूर्यघर: मुफ्त बिजली योजना (PM Surya Ghar Muft Bijli Yojana)',
+    state: 'सम्पूर्ण भारत (All India)',
+    department: 'नवीन और नवीकरणीय ऊर्जा मंत्रालय (MNRE), भारत सरकार',
+    beneficiaries: 'स्वयं के मकान व वैध घरेलू बिजली कनेक्शन वाले भारतीय परिवार',
+    monthlyAssistance: 'प्रति माह 300 यूनिट तक मुफ्त बिजली',
+    maxAnnualAssistance: '₹30,000 से ₹78,000/- तक एकमुश्त सोलर सब्सिडी (DBT)',
+    applyStartDate: 'ऑनलाइन आवेदन सक्रिय (दिसंबर 2026)',
+    applyLastDate: 'ऑनलाइन पंजीकरण खुला (वर्ष भर आवेदन)',
+    applyMode: 'ऑनलाइन (आधिकारिक पोर्टल pmsuryaghar.gov.in)',
+    paymentMode: 'DBT (कमीशनिंग व सत्यापन उपरांत सीधे बैंक खाते में सब्सिडी)',
+    officialWebsite: 'pmsuryaghar.gov.in | हेल्पलाइन: 15555'
+  },
+  yojanaGeneralInfo: {
+    headingHi: 'पीएम सूर्यघर मुफ्त बिजली योजना क्या है?',
+    descriptionHi: 'पीएम सूर्यघर मुफ्त बिजली योजना भारत सरकार की एक प्रमुख राष्ट्रीय योजना है जिसका उद्देश्य घरेलू घरों की छतों पर रूफटॉप सोलर पैनल लगाना और परिवारों को प्रतिमाह 300 यूनिट तक मुफ्त बिजली उपलब्ध कराना है। सोलर प्लांट की लागत कम करने के लिए सरकार ₹78,000 तक की सीधी सब्सिडी सीधे उपभोक्ता के बैंक खाते में ट्रांसफर करती है।',
+    objectiveHi: 'घरेलू बिजली बिलों को शून्य के करीब लाना, स्वच्छ सौर ऊर्जा को बढ़ावा देना और आम परिवारों को ऊर्जा के क्षेत्र में आत्मनिर्भर बनाना।',
+    benefitsSummaryHi: 'पात्र परिवारों को 300 यूनिट तक मुफ्त बिजली के साथ-साथ 1 kW पर ₹30,000, 2 kW पर ₹60,000 और 3 kW+ पर अधिकतम ₹78,000 की सीधी सरकारी सब्सिडी मिलती है।',
+    keyPointsHi: [
+      'हर महीने 300 यूनिट तक मुफ्त बिजली का लाभ।',
+      '3 kW या अधिक के घरेलू सोलर प्लांट पर अधिकतम ₹78,000 तक सीधी DBT सब्सिडी।',
+      'केवल MNRE-सूचीबद्ध (Empanelled) वेंडर के माध्यम से इंस्टॉलेशन पर ही सब्सिडी मान्य।',
+      'किसी भी समस्या या जानकारी के लिए राष्ट्रीय टोल-फ्री हेल्पलाइन 15555 पर कॉल करें।'
+    ]
+  },
+  yojanaEligibility: {
+    headingHi: 'पीएम सूर्यघर मुफ्त बिजली योजना हेतु पात्रता नियम',
+    criteriaHi: [
+      'आवेदक भारत का स्थायी नागरिक होना चाहिए।',
+      'परिवार के पास अपना पक्का आवासीय मकान और सोलर पैनल लगाने योग्य छत होनी चाहिए।',
+      'आवेदक के पास स्थानीय बिजली वितरण कंपनी (DISCOM) का वैध घरेलू बिजली कनेक्शन होना अनिवार्य है।',
+      'पहले किसी अन्य केंद्र या राज्य सरकार की सोलर पैनल सब्सिडी का लाभ न लिया गया हो।'
+    ],
+    incomeLimitHi: [
+      'इस योजना के लिए कोई विशेष वार्षिक आय सीमा निर्धारित नहीं है; सभी पात्र घरेलू बिजली उपभोक्ता आवेदन कर सकते हैं।'
+    ]
+  },
+  status: 'active',
+  createdAt: '2026-12-24',
+  updatedAt: '2026-12-24'
+};
+
 export const ALL_SECTION_UPDATES_NOV_2026: VacancyItem[] = [
+  PM_SURYA_GHAR_MUFT_BIJLI_YOJANA_2026,
   RAJASTHAN_ITI_ADMISSION_2027_ONLINE_FORM,
   RPSC_RAS_PRELIMS_RESULT_SCORECARD_2026,
   VMOU_KOTA_ADMISSION_2026_27_VACANCY,
