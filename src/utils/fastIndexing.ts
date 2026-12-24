@@ -37,8 +37,13 @@ export interface FastIndexResult {
  */
 export function toCanonicalUrl(pathOrUrl: string, origin: string = DEFAULT_PRODUCTION_ORIGIN): string {
   const trimmed = pathOrUrl.trim();
-  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+  if (trimmed.startsWith('https://')) {
     return trimmed;
+  }
+  if (trimmed.startsWith('http://')) {
+    return /^http:\/\/(?:localhost|127\.0\.0\.1)(?:[:/]|$)/i.test(trimmed)
+      ? trimmed
+      : trimmed.replace(/^http:\/\//i, 'https://');
   }
   const cleanPath = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
   return `${origin}${cleanPath}`;

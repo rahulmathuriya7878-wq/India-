@@ -9,6 +9,7 @@ const CANONICAL_ORIGIN = (() => {
     if (!parsed.hostname.includes('.') || /^\d+\.\d+\.\d+\.\d+$/.test(parsed.hostname)) {
       return fallback;
     }
+    parsed.protocol = 'https:';
     return parsed.origin;
   } catch {
     return fallback;
@@ -258,21 +259,6 @@ export function middleware(request: NextRequest) {
     hostname.endsWith('.pages.dev') ||
     hostname.endsWith('.workers.dev');
 
-  // Skip API routes, Next.js internals, Google verification HTML files, and static/feed files (after checking preview host)
-  if (
-    rawPath.startsWith('/api/') ||
-    rawPath.startsWith('/_next/') ||
-    /^\/google[a-z0-9_-]+\.html$/i.test(rawPath) ||
-    STATIC_ASSET_EXTENSION_RE.test(rawPath)
-  ) {
-    if (isPreviewMirrorHost) {
-      const staticRes = NextResponse.next();
-      staticRes.headers.set('X-Robots-Tag', 'noindex, nofollow');
-      return staticRes;
-    }
-    return NextResponse.next();
-  }
-
   const needsHostCanonicalRedirect =
     !isLocalHost && !isPreviewMirrorHost && hostname === alternateHost && hostname !== canonicalHost;
   const needsProtoUpgrade =
@@ -281,6 +267,35 @@ export function middleware(request: NextRequest) {
     hostname === canonicalHost &&
     !isHttpsRequest &&
     (isCfHttp || forwardedProto === 'http' || nextUrl.protocol === 'http:');
+
+  // Skip API routes, Next.js internals, and Google verification HTML files;
+  // for other static/feed files (favicon.ico, manifest.webmanifest, XML/RSS), still enforce HTTPS 301 on production.
+  const isInternalOrVerifyPath =
+    rawPath.startsWith('/api/') ||
+    rawPath.startsWith('/_next/') ||
+    /^\/google[a-z0-9_-]+\.html$/i.test(rawPath);
+
+  if (isInternalOrVerifyPath) {
+    if (isPreviewMirrorHost) {
+      const staticRes = NextResponse.next();
+      staticRes.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      return staticRes;
+    }
+    return NextResponse.next();
+  }
+
+  if (STATIC_ASSET_EXTENSION_RE.test(rawPath)) {
+    if (needsHostCanonicalRedirect || needsProtoUpgrade) {
+      return NextResponse.redirect(new URL(`${rawPath}${nextUrl.search}`, CANONICAL_ORIGIN), 301);
+    }
+    const staticRes = NextResponse.next();
+    if (isPreviewMirrorHost) {
+      staticRes.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    } else if (!isLocalHost) {
+      staticRes.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+    }
+    return staticRes;
+  }
 
   const buildRedirectTarget = (pathname: string, search = ''): URL => {
     const cleanTargetPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
@@ -474,6 +489,10 @@ export function middleware(request: NextRequest) {
   response.headers.set('X-Content-Type-Options', 'nosniff');
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   response.headers.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+  if (!isLocalHost && !isPreviewMirrorHost) {
+    response.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+    response.headers.set('Content-Security-Policy', 'upgrade-insecure-requests');
+  }
 
   const queryPolicyLower = (nextUrl.searchParams.get('policy') || '').trim().toLowerCase();
   const isNoindexPolicy = queryPolicyLower === 'sitemap' || queryPolicyLower === 'contact';
@@ -491,5 +510,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
+  matcher: ['/((?!_next/static|_next/image).*)'],
 };

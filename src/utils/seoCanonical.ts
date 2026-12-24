@@ -20,6 +20,7 @@ function resolveProductionOrigin(raw?: string): string {
     if (!parsed.hostname.includes('.') || /^\d+\.\d+\.\d+\.\d+$/.test(parsed.hostname)) {
       return fallback;
     }
+    parsed.protocol = 'https:';
     return parsed.origin;
   } catch {
     return fallback;
