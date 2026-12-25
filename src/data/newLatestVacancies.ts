@@ -1,5 +1,253 @@
 import { VacancyItem } from '../types';
 
+export const UPSRTC_BUS_CONDUCTOR_RECRUITMENT_2026_VACANCY: VacancyItem = {
+  id: 'upsrtc-bus-conductor-recruitment-2026',
+  title: 'UPSRTC Bus Conductor Recruitment 2026-27 (4087 Posts): 12th + CCC Online Form, Apply Till 08 January 2027',
+  titleHi: 'UPSRTC संविदा बस परिचालक भर्ती 2026-27: 4087 पदों पर ऑनलाइन आवेदन शुरू, 12वीं + CCC पास करें अप्लाई (अंतिम तिथि 08 जनवरी 2027)',
+  shortTitle: 'UPSRTC Conductor Recruitment 2026',
+  shortTitleHi: 'UPSRTC संविदा परिचालक भर्ती 4087 पद',
+  organization: 'UP Govt',
+  department: 'Uttar Pradesh State Road Transport Corporation (UPSRTC), Headquarters Lucknow',
+  departmentHi: 'उत्तर प्रदेश राज्य सड़क परिवहन निगम (UPSRTC), परिवहन निगम मुख्यालय, लखनऊ',
+  advtNo: '6270 सीईएनटी/26–810निगम/भर्ती–बहाली/2010',
+  category: 'latest_job',
+  tags: [
+    'upsrtc conductor recruitment 2026',
+    'upsrtc samvida parichalak bharti',
+    'up roadways conductor 4087 posts',
+    'sugamyatra up in recruitment',
+    '12th pass up govt job',
+    'upsrtc online form 2026 2027'
+  ],
+  isTrending: true,
+  isHighDemand: true,
+  isHot: true,
+  isNew: true,
+  clicksCount: 14800,
+  savesCount: 3420,
+  totalPosts: '4087 पद',
+  postName: 'Contract Bus Conductor (Samvida Parichalak) — Region-wise Direct Contract Basis',
+  postNameHi: 'संविदा बस परिचालक (क्षेत्रवार सीधे अनुबंध के आधार पर — 18 क्षेत्र)',
+  qualification: ['12th'],
+  qualificationDetails: 'Intermediate (Class 12th) passed along with mandatory CCC Certificate from a Central/State Government recognized institution. Registration on the UP Sewayojan Portal is mandatory.',
+  qualificationDetailsHi: 'इंटरमीडिएट (12वीं कक्षा) उत्तीर्ण होने के साथ-साथ केंद्र सरकार या राज्य सरकार की मान्यता प्राप्त संस्था से सीसीसी (CCC) प्रमाण पत्र अनिवार्य है। साथ ही सेवायोजन पोर्टल (Sewayojan Portal) पर पंजीकरण होना अनिवार्य है।',
+  briefSummary: 'UPSRTC has released notification no. 6270 CENT/26-810Nigam/Bharti-Bahali/2010 dated 24.12.2026 for 4087 region-wise Contract Bus Conductor vacancies across 18 regions. 12th + CCC pass candidates registered on Sewayojan Portal can apply online at sugamyatra.up.in/recruitment.html from 25 December 2026 (10:00 AM) to 08 January 2027 (5:00 PM).',
+  briefSummaryHi: 'उत्तर प्रदेश राज्य सड़क परिवहन निगम (UPSRTC), मुख्यालय लखनऊ ने 18 क्षेत्रों में सीधे अनुबंध के आधार पर संविदा बस परिचालक (Bus Conductor) के कुल 4087 पदों के लिए आधिकारिक विज्ञप्ति (संख्या: 6270 सीईएनटी/26–810निगम/भर्ती–बहाली/2010, दिनांक 24.12.2026) जारी कर दी है। इंटरमीडिएट (12वीं) + CCC प्रमाण पत्र और सेवायोजन पोर्टल पंजीकरण धारक अभ्यर्थी 25 दिसंबर 2026 (प्रातः 10:00 बजे) से 08 जनवरी 2027 (सायं 05:00 बजे तक) sugamyatra.up.in/recruitment.html पर ऑनलाइन आवेदन कर सकते हैं।',
+  description: 'Complete UPSRTC Samvida Bus Conductor Recruitment 2026-27 notification details: 18 region-wise vacancy distribution (4087 posts total across Ghaziabad, Varanasi, Meerut, Saharanpur, Gorakhpur, Moradabad, Ayodhya, Devipatan, Hardoi, Aligarh, Kanpur, Etawah, Bareilly, Azamgarh, Agra, Jhansi, Chitrakootdham-Banda and Noida), 12th + CCC + Sewayojan eligibility, age limit 18-40 years, ₹2.16/km remuneration, ₹200/₹100 fee, court writ notice, official PDF, and sugamyatra.up.in apply online link.',
+  descriptionHi: `उत्तर प्रदेश राज्य सड़क परिवहन निगम (UPSRTC) मुख्यालय, लखनऊ द्वारा दिनांक 24 दिसंबर 2026 को जारी आधिकारिक विज्ञप्ति (संख्या: 6270 सीईएनटी/26–810निगम/भर्ती–बहाली/2010) के अंतर्गत प्रदेश के 18 क्षेत्रों में उपलब्ध बस बेड़े के परिचालन हेतु सीधे अनुबंध (Direct Contract) के आधार पर कुल 4087 संविदा बस परिचालकों की भर्ती प्रक्रिया प्रारंभ की गई है।
+
+• भर्ती का नाम: UPSRTC क्षेत्रवार संविदा बस परिचालक भर्ती 2026-27
+• कुल रिक्तियां: 4087 पद (गाजियाबाद 654, वाराणसी 424, मेरठ 405, सहारनपुर 355, गोरखपुर 340, मुरादाबाद 305, अयोध्या 251, देवीपाटन 250, हरदोई 222, अलीगढ़ 202, कानपुर 161, इटावा 123, बरेली 115, आजमगढ़ 107, आगरा 67, झांसी 62, चित्रकूटधाम–बांदा 27 और नोएडा 17 पद)
+• शैक्षिक योग्यता एवं अर्हता: इंटरमीडिएट (12वीं) उत्तीर्ण + केंद्र/राज्य सरकार से मान्यता प्राप्त संस्था का सीसीसी (CCC) प्रमाण पत्र अनिवार्य। सेवायोजन पोर्टल (Sewayojan Portal) पर पंजीकरण अनिवार्य है।
+• आयु सीमा: न्यूनतम 18 वर्ष एवं अधिकतम 40 वर्ष (अन्य पिछड़ा वर्ग / अनुसूचित जाति / अनुसूचित जनजाति को नियमानुसार आयु सीमा में छूट देय)।
+• मानदेय (Remuneration): ₹ 2.16 प्रति संचालित किमी आधारित पारिश्रमिक देय।
+• ऑनलाइन आवेदन की तिथियां: 25 दिसंबर 2026 (प्रातः 10:00 बजे) से 08 जनवरी 2027 (सायं 05:00 बजे तक)।
+• आवेदन शुल्क: सामान्य वर्ग एवं पिछड़ा वर्ग (UR/OBC) हेतु ₹ 200/- | अनुसूचित जाति / अनुसूचित जनजाति (SC/ST) हेतु ₹ 100/-।
+• महत्वपूर्ण न्यायालयीय सूचना: उक्त भर्ती प्रक्रिया रिट याचिका (ए) संख्या-16112/2026 आकाश कुमार व 05 अन्य बनाम परिवहन निगम में माननीय उच्च न्यायालय, इलाहाबाद द्वारा पारित अंतिम निर्णय के अधीन होगी।`,
+  jobLocation: 'Uttar Pradesh (18 UPSRTC Regions)',
+  salary: '₹2.16 per operated kilometer (contractual remuneration basis)',
+  salaryHi: '₹ 2.16 प्रति संचालित किमी आधारित पारिश्रमिक देय',
+  applicationMode: 'Online (https://sugamyatra.up.in/recruitment.html)',
+  ageLimit: {
+    min: 18,
+    max: 40,
+    asOnDate: '2026-12-25',
+    relaxationNotes: 'Age limit is 18 to 40 years. Age relaxation is applicable for OBC, SC, and ST candidates as per UP Government / UPSRTC rules.',
+    relaxationNotesHi: 'न्यूनतम आयु 18 वर्ष एवं अधिकतम आयु 40 वर्ष निर्धारित है। अन्य पिछड़ा वर्ग (OBC), अनुसूचित जाति (SC) एवं अनुसूचित जनजाति (ST) वर्ग के अभ्यर्थियों को नियमानुसार आयु सीमा में छूट प्रदान की जाएगी।'
+  },
+  applicationFee: [
+    { category: 'सामान्य वर्ग एवं पिछड़ा वर्ग (General / OBC)', amount: '₹200/-' },
+    { category: 'अनुसूचित जाति / अनुसूचित जनजाति (SC / ST)', amount: '₹100/-' },
+    { category: 'भुगतान माध्यम (Payment Mode)', amount: 'ऑनलाइन (sugamyatra.up.in/recruitment.html पोर्टल पर उपलब्ध माध्यम से)' }
+  ],
+  importantDates: [
+    { key: 'notificationDate', label: 'आधिकारिक विज्ञप्ति जारी तिथि (Notification Date)', value: '24-12-2026' },
+    { key: 'applyStartDate', label: 'ऑनलाइन आवेदन प्रारम्भ तिथि (Apply Start Date)', value: '25-12-2026 (प्रातः 10:00 बजे से)' },
+    { key: 'applyLastDate', label: 'ऑनलाइन आवेदन की अंतिम तिथि (Apply Last Date)', value: '08-01-2027 (सायं 05:00 बजे तक)' },
+    { key: 'feeLastDate', label: 'आवेदन शुल्क जमा अंतिम तिथि (Fee Last Date)', value: '08-01-2027 (सायं 05:00 बजे तक)' }
+  ],
+  officialNotificationExcerpt: {
+    authority: 'परिवहन निगम मुख्यालय, लखनऊ (उत्तर प्रदेश राज्य सड़क परिवहन निगम)',
+    refNo: 'संख्या: 6270 सीईएनटी/26–810निगम/भर्ती–बहाली/2010',
+    date: 'दिनांक: 24.12.2026 | आवेदन: 25.12.2026 से 08.01.2027 (सायं 05:00 बजे तक)',
+    titleRed: 'विज्ञप्ति: उत्तर प्रदेश राज्य सड़क परिवहन निगम में क्षेत्रवार परिचालकों की आवश्यकता (कुल 4087 पद)',
+    titleSubtitle: 'योग्यता: 12वीं + CCC + सेवायोजन पंजीकरण | आयु: 18–40 वर्ष | मानदेय: ₹2.16 प्रति संचालित किमी | शुल्क: ₹200 / ₹100',
+    body: 'उत्तर प्रदेश राज्य सड़क परिवहन निगम के 18 क्षेत्रों में उपलब्ध बस बेड़े में परिचालन कार्य हेतु सीधे अनुबंध के आधार पर कुल 4087 बस परिचालकों को आबद्ध किया जाना है। संविदा परिचालक पद हेतु ऑनलाइन आवेदन दिनांक 25.12.2026 की प्रातः 10:00 बजे से दिनांक 08.01.2027 तक की सायं 05:00 बजे तक sugamyatra.up.in/recruitment.html पर प्राप्त किए जाएंगे। उक्त भर्ती प्रक्रिया रिट याचिका (ए) संख्या-16112/2026 आकाश कुमार व 05 अन्य बनाम परिवहन निगम में मा० उच्च न्यायालय, इलाहाबाद द्वारा पारित अंतिम निर्णय के अधीन होगी।'
+  },
+  postBreakdown: [
+    {
+      postName: 'Contract Bus Conductor (Samvida Parichalak) — 18 Regions',
+      postNameHi: 'संविदा बस परिचालक (18 क्षेत्र — सीधे अनुबंध के आधार पर)',
+      categoryOrSubjectHi: 'UR: 1635 | OBC: 1103 | SC: 858 | ST: 82 | EWS: 409 (विज्ञप्ति के कुल योग अनुसार)',
+      postsCount: 4087,
+      qualification: '12th Pass + CCC Certificate + Sewayojan Registration',
+      qualificationHi: 'इंटरमीडिएट (12वीं) उत्तीर्ण + मान्यता प्राप्त संस्था से सीसीसी (CCC) प्रमाण पत्र + सेवायोजन पोर्टल पंजीकरण अनिवार्य',
+      payLevel: '₹ 2.16 प्रति संचालित किमी'
+    }
+  ],
+  salaryTable: [
+    {
+      postName: 'Contract Bus Conductor (Samvida Parichalak)',
+      postNameHi: 'संविदा बस परिचालक (सीधे अनुबंध)',
+      payLevel: 'Per KM Remuneration',
+      payLevelHi: 'किमी आधारित मानदेय',
+      salaryRange: '₹2.16 per operated km',
+      salaryRangeHi: '₹ 2.16 प्रति संचालित किमी आधारित पारिश्रमिक देय'
+    }
+  ],
+  customSections: [
+    {
+      id: 'upsrtc_region_wise_vacancies_2026',
+      title: 'UPSRTC Region-wise & Category-wise Vacancy Table (Total 4087 Posts)',
+      titleHi: 'UPSRTC संविदा परिचालक क्षेत्रवार एवं वर्गवार रिक्तियों का पूरा विवरण (कुल 4087 पद)',
+      content: 'Exact region-wise and category-wise vacancy distribution as published in the official UPSRTC notification dated 24.12.2026.',
+      contentHi: 'दिनांक 24.12.2026 की आधिकारिक विज्ञप्ति में प्रकाशित सभी 18 क्षेत्रों की वर्गवार रिक्तियां नीचे तालिका में ज्यों की त्यों दी गई हैं। नोट: मूल विज्ञप्ति के कुल योग (1635, 1103, 858, 82, 409 = 4087) और क्षेत्रीय पंक्तियों के अंकगणितीय योग में मामूली मुद्रण अंतर संभव है, इसलिए अंतिम वर्गवार पुष्टि संलग्न आधिकारिक PDF से अवश्य करें।',
+      sectionType: 'table',
+      tableData: {
+        headers: ['क्र.सं.', 'क्षेत्र का नाम', 'सामान्य (UR)', 'अन्य पिछड़ा वर्ग (OBC)', 'अनुसूचित जाति (SC)', 'अनुसूचित जनजाति (ST)', 'ईडब्ल्यूएस (EWS)', 'कुल रिक्ति'],
+        rows: [
+          ['1', 'आगरा (Agra)', '27', '18', '14', '1', '7', '67'],
+          ['2', 'आजमगढ़ (Azamgarh)', '43', '29', '22', '2', '11', '107'],
+          ['3', 'कानपुर (Kanpur)', '64', '44', '34', '3', '16', '161'],
+          ['4', 'चित्रकूटधाम–बांदा (Chitrakootdham-Banda)', '10', '3', '7', '6', '1', '27'],
+          ['5', 'देवीपाटन (Devipatan)', '100', '67', '53', '5', '25', '250'],
+          ['6', 'गोरखपुर (Gorakhpur)', '136', '92', '71', '7', '34', '340'],
+          ['7', 'झांसी (Jhansi)', '25', '17', '13', '1', '6', '62'],
+          ['8', 'वाराणसी (Varanasi)', '170', '114', '89', '9', '42', '424'],
+          ['9', 'मेरठ (Meerut)', '162', '109', '85', '8', '41', '405'],
+          ['10', 'सहारनपुर (Saharanpur)', '142', '96', '75', '7', '35', '355'],
+          ['11', 'अयोध्या (Ayodhya)', '100', '68', '53', '5', '25', '251'],
+          ['12', 'इटावा (Etawah)', '49', '33', '26', '3', '12', '123'],
+          ['13', 'हरदोई (Hardoi)', '89', '60', '47', '4', '22', '222'],
+          ['14', 'मुरादाबाद (Moradabad)', '122', '82', '64', '6', '31', '305'],
+          ['15', 'बरेली (Bareilly)', '46', '31', '24', '2', '12', '115'],
+          ['16', 'अलीगढ़ (Aligarh)', '81', '55', '42', '4', '20', '202'],
+          ['17', 'गाजियाबाद (Ghaziabad)', '261', '177', '137', '14', '65', '654'],
+          ['18', 'नोएडा (Noida)', '7', '5', '4', '0', '1', '17'],
+          ['कुल', 'कुल योग (आधिकारिक विज्ञप्ति अनुसार)', '1635', '1103', '858', '82', '409', '4087']
+        ]
+      }
+    },
+    {
+      id: 'upsrtc_important_conditions_2026',
+      title: 'Important Eligibility, Court Order & Official Appointment Notice',
+      titleHi: 'महत्वपूर्ण शर्तें, न्यायालयीय निर्देश एवं नियुक्ति से जुड़ी चेतावनी',
+      content: 'Key mandatory conditions stated in the official UPSRTC advertisement dated 24.12.2026.',
+      contentHi: 'उप्र परिवहन निगम की विज्ञप्ति में अंकित महत्वपूर्ण शर्तें एवं दिशा-निर्देश:\n• यह संविदा परिचालक भर्ती पूर्णतः सीधे अनुबंध (Direct Contract) के आधार पर क्षेत्रवार की जा रही है।\n• ऑनलाइन आवेदन के समय अभ्यर्थी का सेवायोजन पोर्टल (Sewayojan Portal) पर पंजीकरण एवं मान्यता प्राप्त संस्था से सीसीसी (CCC) प्रमाण पत्र अनिवार्य है।\n• उक्त भर्ती प्रक्रिया रिट याचिका (ए) संख्या-16112/2026 आकाश कुमार व 05 अन्य बनाम परिवहन निगम में माननीय उच्च न्यायालय, इलाहाबाद द्वारा पारित अंतिम निर्णय के अधीन होगी।\n• उप्र परिवहन निगम में किसी भी प्रकार की नियुक्ति केवल आधिकारिक पोर्टल https://sugamyatra.up.in/recruitment.html एवं निगम की आधिकारिक वेबसाइट https://upsrtc.up.gov.in से ही की जाती है — किसी भी अनाधिकृत व्यक्ति या दलाल के झांसे में न आएं।',
+      sectionType: 'alert_box'
+    }
+  ],
+  latestNews: [
+    {
+      id: 'upsrtc-conductor-notice-24-12-2026',
+      date: '24 दिसंबर 2026',
+      badge: '4087 पद (12वीं + CCC)',
+      headline: 'UPSRTC ने 18 क्षेत्रों में 4087 संविदा बस परिचालकों की भर्ती विज्ञप्ति जारी की, आवेदन 25 दिसंबर से',
+      details: 'परिवहन निगम मुख्यालय लखनऊ द्वारा जारी विज्ञप्ति के अनुसार संविदा परिचालक पद हेतु ऑनलाइन आवेदन 25 दिसंबर 2026 (प्रातः 10:00 बजे) से 08 जनवरी 2027 (सायं 05:00 बजे तक) sugamyatra.up.in/recruitment.html पर किए जाएंगे।',
+      isHighlighted: true
+    }
+  ],
+  selectionProcess: [
+    'Online Application Submission on sugamyatra.up.in/recruitment.html',
+    'Verification of Class 12th Marks, CCC Certificate & Sewayojan Registration',
+    'Region-wise Direct Contract Selection & Document Verification as per UPSRTC Norms'
+  ],
+  selectionProcessHi: [
+    'sugamyatra.up.in/recruitment.html पोर्टल पर ऑनलाइन आवेदन एवं शुल्क भुगतान।',
+    'इंटरमीडिएट (12वीं) अंकतालिका, सीसीसी (CCC) प्रमाण पत्र व सेवायोजन पंजीकरण की जांच।',
+    'उप्र परिवहन निगम के नियमों एवं क्षेत्रवार रिक्तियों के अनुसार दस्तावेज सत्यापन व सीधे अनुबंध के आधार पर आबंधन। (विस्तृत चयन प्रक्रिया पोर्टल निर्देशों के अनुसार देखें।)'
+  ],
+  requiredDocumentsHi: [
+    'इंटरमीडिएट (12वीं) एवं हाईस्कूल (10वीं) की अंकतालिका व प्रमाण पत्र',
+    'केंद्र या राज्य सरकार से मान्यता प्राप्त संस्था से जारी सीसीसी (CCC) प्रमाण पत्र (अनिवार्य)',
+    'उत्तर प्रदेश सेवायोजन पोर्टल (Sewayojan Portal) पंजीकरण विवरण (अनिवार्य)',
+    'आधार कार्ड / वैध फोटो पहचान पत्र',
+    'जाति प्रमाण पत्र (OBC/SC/ST आरक्षण एवं आयु/शुल्क छूट हेतु, यदि लागू हो)',
+    'ईडब्ल्यूएस (EWS) प्रमाण पत्र (यदि लागू हो)',
+    'नवीनतम पासपोर्ट साइज रंगीन फोटो एवं स्पष्ट हस्ताक्षर (JPG प्रारूप)'
+  ],
+  howToApplyHi: [
+    'चरण 1: आवेदन से पहले सुनिश्चित कर लें कि आपका उत्तर प्रदेश सेवायोजन पोर्टल (Sewayojan Portal) पर पंजीकरण सक्रिय है तथा आपके पास मान्यता प्राप्त CCC प्रमाण पत्र उपलब्ध है।',
+    'चरण 2: 25 दिसंबर 2026 (प्रातः 10:00 बजे) से आधिकारिक भर्ती पोर्टल https://sugamyatra.up.in/recruitment.html पर जाएं।',
+    'चरण 3: संबंधित क्षेत्र (आगरा, गाजियाबाद, वाराणसी, मेरठ आदि में से अपनी पसंद का क्षेत्र) का चयन कर संविदा बस परिचालक भर्ती फॉर्म खोलें।',
+    'चरण 4: व्यक्तिगत विवरण, 12वीं कक्षा के अंक, CCC प्रमाण पत्र संख्या, सेवायोजन पंजीकरण संख्या तथा आरक्षण श्रेणी सावधानीपूर्वक भरें।',
+    'चरण 5: आवश्यक दस्तावेज, फोटो व हस्ताक्षर अपलोड करें और निर्धारित शुल्क (सामान्य/OBC: ₹200/-, SC/ST: ₹100/-) ऑनलाइन जमा करें।',
+    'चरण 6: 08 जनवरी 2027 (सायं 05:00 बजे) से पूर्व आवेदन फाइनल सबमिट करें तथा रसीद व आवेदन पत्र का प्रिंटआउट भविष्य के लिए सुरक्षित रखें।'
+  ],
+  directLinks: [
+    {
+      label: 'UPSRTC संविदा परिचालक ऑनलाइन आवेदन पोर्टल (sugamyatra.up.in)',
+      actionText: 'Apply Online',
+      url: 'https://sugamyatra.up.in/recruitment.html',
+      isPrimary: true
+    },
+    {
+      label: 'आधिकारिक विज्ञप्ति पीडीएफ डाउनलोड करें (दिनांक 24.12.2026)',
+      actionText: 'Download PDF',
+      url: '/assets/aistudio/C_202612241646559255_9d7fe645.pdf',
+      fileName: 'UPSRTC_Bus_Conductor_Notification_2026.pdf',
+      fileSize: '571 KB',
+      isPdf: true,
+      isPrimary: true
+    },
+    {
+      label: 'UPSRTC आधिकारिक वेबसाइट (upsrtc.up.gov.in)',
+      actionText: 'Official Website',
+      url: 'https://upsrtc.up.gov.in',
+      isPrimary: true
+    },
+    {
+      label: 'फोटो व सिग्नेचर रिसाइज टूल (फॉर्म के लिए फोटो/साइन तैयार करें)',
+      actionText: 'Resize Tool',
+      url: '/photo-signature-resize-tool'
+    },
+    {
+      label: 'आधिकारिक WhatsApp चैनल से जुड़ें',
+      actionText: 'Join WhatsApp',
+      url: 'https://whatsapp.com/channel/0029VbEOVh74dTnTUUmjcS0j'
+    },
+    {
+      label: 'टेलीग्राम चैनल से जुड़ें',
+      actionText: 'Join Telegram',
+      url: 'https://t.me/sarkarivacancynew'
+    }
+  ],
+  officialLinks: {
+    applyOnlineUrl: 'https://sugamyatra.up.in/recruitment.html',
+    notificationPdfUrl: '/assets/aistudio/C_202612241646559255_9d7fe645.pdf',
+    officialWebsiteUrl: 'https://upsrtc.up.gov.in'
+  },
+  faqs: [
+    {
+      q: 'How many vacancies are released in UPSRTC Bus Conductor Recruitment 2026-27?',
+      qHi: 'UPSRTC संविदा बस परिचालक भर्ती 2026-27 में कुल कितने पद हैं?',
+      a: 'UPSRTC has released a total of 4087 region-wise Contract Bus Conductor vacancies across 18 regions including Ghaziabad (654), Varanasi (424), Meerut (405), Saharanpur (355), and Gorakhpur (340).',
+      aHi: 'कुल 4087 संविदा बस परिचालक पद प्रदेश के 18 क्षेत्रों में जारी किए गए हैं, जिनमें सर्वाधिक पद गाजियाबाद (654), वाराणसी (424), मेरठ (405), सहारनपुर (355) और गोरखपुर (340) में हैं।'
+    },
+    {
+      q: 'What are the start and last dates to apply online for UPSRTC Conductor?',
+      qHi: 'UPSRTC परिचालक भर्ती के लिए ऑनलाइन आवेदन की तिथियां क्या हैं?',
+      a: 'Online applications open on 25 December 2026 (10:00 AM) and close on 08 January 2027 (5:00 PM) at sugamyatra.up.in/recruitment.html.',
+      aHi: 'ऑनलाइन आवेदन 25 दिसंबर 2026 (प्रातः 10:00 बजे) से शुरू होकर 08 जनवरी 2027 (सायं 05:00 बजे तक) sugamyatra.up.in/recruitment.html पर भरे जाएंगे।'
+    },
+    {
+      q: 'What qualification is required for UPSRTC Contract Bus Conductor?',
+      qHi: 'संविदा बस परिचालक पद के लिए क्या शैक्षिक योग्यता अनिवार्य है?',
+      a: 'Candidates must have passed Intermediate (Class 12th), hold a recognized CCC certificate, and have active registration on the Sewayojan Portal.',
+      aHi: 'इंटरमीडिएट (12वीं) उत्तीर्ण होने के साथ केंद्र/राज्य सरकार की मान्यता प्राप्त संस्था से सीसीसी (CCC) प्रमाण पत्र और सेवायोजन पोर्टल पर पंजीकरण अनिवार्य है।'
+    },
+    {
+      q: 'What is the age limit, application fee, and salary for UPSRTC Conductor?',
+      qHi: 'आयु सीमा, आवेदन शुल्क और मानदेय कितना है?',
+      a: 'Age limit is 18 to 40 years (relaxation for OBC/SC/ST as per rules). Application fee is ₹200 for General/OBC and ₹100 for SC/ST. Remuneration is ₹2.16 per operated kilometer.',
+      aHi: 'आयु सीमा 18 से 40 वर्ष (OBC/SC/ST को नियमानुसार छूट) है। आवेदन शुल्क सामान्य/OBC वर्ग हेतु ₹200/- तथा SC/ST वर्ग हेतु ₹100/- है। मानदेय ₹2.16 प्रति संचालित किमी आधारित पारिश्रमिक देय होगा।'
+    }
+  ],
+  status: 'active',
+  createdAt: '2026-12-25',
+  updatedAt: '2026-12-25'
+};
+
 export const UPSC_NDA_1_RECRUITMENT_2026_VACANCY: VacancyItem = {
   id: 'upsc-nda-1-recruitment-2026',
   title: 'UPSC NDA-1 Recruitment 2026-27 (394 Posts): 12th Pass Online Form, Apply Till 22 December 2026',
@@ -2170,6 +2418,7 @@ export const INDIAN_COAST_GUARD_AC_GD_2026_VACANCY: VacancyItem = {
 };
 
 export const EIGHT_LATEST_VACANCIES: VacancyItem[] = [
+  UPSRTC_BUS_CONDUCTOR_RECRUITMENT_2026_VACANCY,
   INDIAN_COAST_GUARD_AC_GD_2026_VACANCY,
   CM_KAMAL_YOJANA_2026_VACANCY,
   RBI_GRADE_A_GENERAL_RECRUITMENT_2026_VACANCY,

@@ -120,6 +120,7 @@ const REMOVED_VACANCY_SLUGS = new Set([
 ]);
 
 const ACTIVE_VACANCY_SLUGS: readonly string[] = [
+  'upsrtc-bus-conductor-recruitment-2026',
   'pm-surya-ghar-muft-bijli-yojana-online-apply',
   'rajasthan-iti-admission-2027-online-form',
   'rpsc-ras-prelims-result-scorecard-2026',
