@@ -25,6 +25,7 @@ import {
   type LastDateState,
 } from '../utils/lastDateFilter';
 import { getCompactPostTitle, getFullPostTitle } from '../utils/titleUtils';
+import { getCategoryPath } from '../utils/seoCanonical';
 
 interface CategoryArchiveViewProps {
   categoryKey: string;
@@ -550,7 +551,7 @@ export const CategoryArchiveView: React.FC<CategoryArchiveViewProps> = ({
                 return (
                   <a
                     key={sec.key}
-                    href={`/?category=${encodeURIComponent(sec.key)}`}
+                    href={getCategoryPath(sec.key)}
                     onClick={(e) => {
                       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                       e.preventDefault();

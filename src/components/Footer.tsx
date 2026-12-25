@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Mail, ShieldCheck } from 'lucide-react';
 import { useOptionalPortal } from '../context/PortalContext';
 import { LanguageMode } from '../types';
+import { getCategoryPath } from '../utils/seoCanonical';
 
 interface FooterProps {
   lang?: LanguageMode;
@@ -68,7 +69,7 @@ export const Footer: React.FC<FooterProps> = ({
               ].map((sec) => (
                 <li key={sec.key}>
                   <a
-                    href={`/?category=${encodeURIComponent(sec.key)}`}
+                    href={getCategoryPath(sec.key)}
                     onClick={(e) => {
                       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                       if (onSelectCategory) {
@@ -101,7 +102,7 @@ export const Footer: React.FC<FooterProps> = ({
             <ul className="grid grid-cols-2 gap-y-1.5 gap-x-3 text-xs">
               <li>
                 <a
-                  href="/?policy=about"
+                  href="/about"
                   onClick={(e) => {
                     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                     e.preventDefault();
@@ -114,7 +115,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href="/?policy=contact"
+                  href="/contact"
                   onClick={(e) => {
                     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                     e.preventDefault();
@@ -127,7 +128,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href="/?policy=privacy"
+                  href="/privacy-policy"
                   onClick={(e) => {
                     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                     e.preventDefault();
@@ -140,7 +141,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href="/?policy=terms"
+                  href="/terms"
                   onClick={(e) => {
                     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                     e.preventDefault();
@@ -153,7 +154,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href="/?policy=disclaimer"
+                  href="/disclaimer"
                   onClick={(e) => {
                     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                     e.preventDefault();

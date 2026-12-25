@@ -17,6 +17,7 @@ import {
   type LastDateState,
 } from '../utils/lastDateFilter';
 import { getCompactPostTitle, getFullPostTitle } from '../utils/titleUtils';
+import { getCategoryPath } from '../utils/seoCanonical';
 
 interface FastUpdatesGridProps {
   vacancies: VacancyItem[];
@@ -143,7 +144,7 @@ export const FastUpdatesGrid: React.FC<FastUpdatesGridProps> = ({
         <div className="job-section-card-header p-3 sm:p-3.5 pb-2">
           <h2 className="m-0">
             <a
-              href={`/?category=${encodeURIComponent(sec.categoryType)}`}
+              href={getCategoryPath(sec.categoryType)}
               onClick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                 if (onFilterCategory) {
@@ -242,7 +243,7 @@ export const FastUpdatesGrid: React.FC<FastUpdatesGridProps> = ({
           {hasMorePosts && (
             <div className="text-right pt-3 mt-2 border-t border-slate-100">
               <a
-                href={`/?category=${encodeURIComponent(sec.categoryType)}`}
+                href={getCategoryPath(sec.categoryType)}
                 onClick={(e) => {
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                   if (onFilterCategory) {

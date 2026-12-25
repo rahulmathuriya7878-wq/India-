@@ -32,6 +32,28 @@ const KNOWN_POLICY_ALIASES: Record<string, string> = {
   'terms-and-conditions': 'terms',
   disclaimer: 'disclaimer',
   sitemap: 'sitemap',
+  'sitemap-html': 'sitemap',
+};
+
+const POLICY_CANONICAL_SLUGS: Record<string, string> = {
+  about: 'about',
+  contact: 'contact',
+  privacy: 'privacy-policy',
+  terms: 'terms',
+  disclaimer: 'disclaimer',
+  sitemap: 'sitemap-html',
+};
+
+const CATEGORY_CANONICAL_SLUGS: Record<string, string> = {
+  latest_job: 'latest-job',
+  admit_card: 'admit-card',
+  result: 'result',
+  answer_key: 'answer-key',
+  scheme: 'scheme',
+  admission: 'admission',
+  exam_date: 'exam-date',
+  news: 'news',
+  syllabus: 'syllabus',
 };
 
 const CATEGORY_PATH_ALIASES: Record<string, string> = {
@@ -365,15 +387,16 @@ export function middleware(request: NextRequest) {
     ) {
       targetPath = '/';
     } else if (cleanSlugNoExt && KNOWN_POLICY_ALIASES[cleanSlugNoExt]) {
-      targetPath = '/';
-      targetSearch = `?policy=${encodeURIComponent(KNOWN_POLICY_ALIASES[cleanSlugNoExt])}`;
+      const canonicalPolicy = KNOWN_POLICY_ALIASES[cleanSlugNoExt];
+      targetPath = `/${POLICY_CANONICAL_SLUGS[canonicalPolicy]}`;
+      targetSearch = '';
     } else if (cleanSlugNoExt && CATEGORY_PATH_ALIASES[cleanSlugNoExt]) {
       const normCat = normalizeCategoryKey(CATEGORY_PATH_ALIASES[cleanSlugNoExt]);
       if (!ACTIVE_CATEGORIES.has(normCat)) {
         return buildGoneResponse();
       }
-      targetPath = '/';
-      targetSearch = `?category=${encodeURIComponent(normCat)}`;
+      targetPath = `/${CATEGORY_CANONICAL_SLUGS[normCat] || normCat.replace(/_/g, '-')}`;
+      targetSearch = '';
     } else if (cleanSlugNoExt.startsWith('category/')) {
       const subCat = cleanSlugNoExt.slice('category/'.length).replace(/\/+$/, '');
       const mapped = CATEGORY_PATH_ALIASES[subCat];
@@ -381,8 +404,8 @@ export function middleware(request: NextRequest) {
       if (!normCat || !ACTIVE_CATEGORIES.has(normCat)) {
         return buildGoneResponse();
       }
-      targetPath = '/';
-      targetSearch = `?category=${encodeURIComponent(normCat)}`;
+      targetPath = `/${CATEGORY_CANONICAL_SLUGS[normCat] || normCat.replace(/_/g, '-')}`;
+      targetSearch = '';
     } else if (cleanSlugNoExt && TOOL_PATH_ALIASES.has(cleanSlugNoExt)) {
       targetPath = '/photo-signature-resize-tool';
       targetSearch = '';
@@ -454,7 +477,8 @@ export function middleware(request: NextRequest) {
           if (!canonicalPolicy) {
             return buildGoneResponse();
           }
-          targetSearch = `?policy=${encodeURIComponent(canonicalPolicy)}`;
+          targetPath = `/${POLICY_CANONICAL_SLUGS[canonicalPolicy]}`;
+          targetSearch = '';
         }
       } else if (queryCategory !== null) {
         const trimmedCategory = queryCategory.trim();
@@ -467,7 +491,8 @@ export function middleware(request: NextRequest) {
           if (!normCat || !ACTIVE_CATEGORIES.has(normCat)) {
             return buildGoneResponse();
           }
-          targetSearch = `?category=${encodeURIComponent(normCat)}`;
+          targetPath = `/${CATEGORY_CANONICAL_SLUGS[normCat] || normCat.replace(/_/g, '-')}`;
+          targetSearch = '';
         }
       } else {
         targetSearch = '';
@@ -495,8 +520,13 @@ export function middleware(request: NextRequest) {
     response.headers.set('Content-Security-Policy', 'upgrade-insecure-requests');
   }
 
+  const cleanPathLower = rawPath.replace(/^\/+|\/+$/g, '').toLowerCase();
   const queryPolicyLower = (nextUrl.searchParams.get('policy') || '').trim().toLowerCase();
-  const isNoindexPolicy = queryPolicyLower === 'sitemap' || queryPolicyLower === 'contact';
+  const isNoindexPolicy =
+    cleanPathLower === 'contact' ||
+    cleanPathLower === 'sitemap-html' ||
+    queryPolicyLower === 'sitemap' ||
+    queryPolicyLower === 'contact';
   const hasSearchQuery = Boolean((nextUrl.searchParams.get('search') || '').trim());
 
   if (isPreviewMirrorHost) {

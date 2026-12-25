@@ -33,14 +33,14 @@ export default function NotFound() {
           <span>मुख्य पृष्ठ (Home)</span>
         </Link>
         <Link
-          href="/?category=latest_job"
+          href="/latest-job"
           className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold transition no-underline"
         >
           <Briefcase className="w-4 h-4 text-[#15803d]" aria-hidden="true" />
           <span>Latest Jobs</span>
         </Link>
         <Link
-          href="/?category=admit_card"
+          href="/admit-card"
           className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold transition no-underline"
         >
           <Ticket className="w-4 h-4 text-[#15803d]" aria-hidden="true" />

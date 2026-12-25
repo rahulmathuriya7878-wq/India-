@@ -6,7 +6,7 @@ import {
   toIso8601DateString,
 } from '@/utils/dateUtils';
 import { filterVacanciesByCategory } from '@/utils/categoryFilter';
-import { DEFAULT_PRODUCTION_ORIGIN } from '@/utils/seoCanonical';
+import { DEFAULT_PRODUCTION_ORIGIN, getCategoryPath } from '@/utils/seoCanonical';
 import type { VacancyItem } from '@/types';
 
 const INDEXABLE_CATEGORIES = [
@@ -69,7 +69,7 @@ export async function GET() {
     const catItems = filterVacanciesByCategory(activeVacancies, cat);
     if (catItems.length < 2) return;
     const catLastMod = getLatestDateForItems(catItems);
-    xml += `  <url>\n    <loc>${escapeXml(`${baseUrl}/?category=${cat}`)}</loc>\n    <lastmod>${catLastMod}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.9</priority>\n  </url>\n`;
+    xml += `  <url>\n    <loc>${escapeXml(`${baseUrl}${getCategoryPath(cat)}`)}</loc>\n    <lastmod>${catLastMod}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.9</priority>\n  </url>\n`;
   });
 
   xml += `  <url>\n    <loc>${escapeXml(`${baseUrl}/photo-signature-resize-tool`)}</loc>\n    <lastmod>${FALLBACK_STABLE_DATE}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;

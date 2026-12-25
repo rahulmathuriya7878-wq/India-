@@ -23,7 +23,7 @@ import {
   isPostMediaExpired,
   stripMediaFromOldPost,
 } from '../utils/dateUtils';
-import { buildCanonicalUrl, applyCanonicalTag, formatMetaDescription, formatSeoTitle, normalizeBreadcrumbCategoryKey } from '../utils/seoCanonical';
+import { buildCanonicalUrl, applyCanonicalTag, formatMetaDescription, formatSeoTitle, getCategoryPath, normalizeBreadcrumbCategoryKey } from '../utils/seoCanonical';
 import {
   getSocialOgImageUrl,
   getWhatsAppShareUrl,
@@ -1260,7 +1260,7 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                   <span className="text-slate-400">by</span>
                   <span className="byline">
                     <Link
-                      href="/?policy=about"
+                      href="/about"
                       className="font-bold text-[#0073aa] hover:underline cursor-pointer transition"
                       title={isHi ? 'संपादकीय टीम (About Us)' : 'sarkarivacancynews.com Editorial Team'}
                     >
@@ -3761,7 +3761,7 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
                       : normalizedPrimary;
                     return (
                       <a
-                        href={`/?category=${encodeURIComponent(targetCat)}`}
+                        href={getCategoryPath(targetCat)}
                         onClick={(e) => {
                           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                           e.preventDefault();

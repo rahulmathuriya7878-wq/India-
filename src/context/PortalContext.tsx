@@ -2,7 +2,17 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { buildCanonicalUrl, applyCanonicalTag, formatMetaDescription, formatSeoTitle, getCanonicalOrigin } from '../utils/seoCanonical';
+import {
+  buildCanonicalUrl,
+  applyCanonicalTag,
+  formatMetaDescription,
+  formatSeoTitle,
+  getCanonicalOrigin,
+  getCategoryPath,
+  getPolicyPath,
+  resolveCategoryFromSlug,
+  resolvePolicyFromSlug,
+} from '../utils/seoCanonical';
 import { useDynamicBreadcrumbSchema } from '../hooks/useDynamicBreadcrumbSchema';
 import { useDynamicJobSchema } from '../hooks/useDynamicJobSchema';
 import { useDynamicFaqSchema } from '../hooks/useDynamicFaqSchema';
@@ -398,13 +408,10 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         const twImg = document.querySelector('meta[name="twitter:image"]');
         if (twImg) twImg.setAttribute('content', socialOgImage);
       } else if (selectedCategory !== 'ALL') {
-        if (currentVacancyId) {
-          url.searchParams.delete('vacancy');
-        }
-        if (url.searchParams.get('category') !== selectedCategory || url.pathname !== '/') {
-          url.pathname = '/';
-          url.searchParams.set('category', selectedCategory);
-          url.searchParams.delete('policy');
+        const targetCatPath = getCategoryPath(selectedCategory);
+        if (url.pathname !== targetCatPath || url.search !== '') {
+          url.pathname = targetCatPath;
+          url.search = '';
           window.history.replaceState({ category: selectedCategory }, '', url.toString());
         }
 
@@ -420,11 +427,10 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         if (metaDescEl) metaDescEl.setAttribute('content', catDesc);
         applyCanonicalTag(buildCanonicalUrl({ category: selectedCategory }));
       } else if (activePolicyView) {
-        if (url.searchParams.get('policy') !== activePolicyView || url.pathname !== '/') {
-          url.pathname = '/';
-          url.searchParams.delete('vacancy');
-          url.searchParams.delete('category');
-          url.searchParams.set('policy', activePolicyView);
+        const targetPolicyPath = getPolicyPath(activePolicyView);
+        if (url.pathname !== targetPolicyPath || url.search !== '') {
+          url.pathname = targetPolicyPath;
+          url.search = '';
           window.history.replaceState({ policy: activePolicyView }, '', url.toString());
         }
         const policyTitles: Record<PolicyViewType, string> = {
@@ -453,7 +459,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         const urlPolicy = url.searchParams.get('policy')?.trim().toLowerCase();
         const urlCategory = url.searchParams.get('category')?.trim();
         const cleanPathSlug = url.pathname.replace(/^\/+|\/+$/g, '');
-        const pathVacancyId =
+        const decodedSlug =
           cleanPathSlug &&
           cleanPathSlug !== 'photo-signature-resize-tool' &&
           cleanPathSlug !== 'admin' &&
@@ -461,12 +467,17 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
           !cleanPathSlug.includes('.')
             ? decodeURIComponent(cleanPathSlug)
             : null;
+        const pathPolicy = decodedSlug ? resolvePolicyFromSlug(decodedSlug) : null;
+        const pathCategory = !pathPolicy && decodedSlug ? resolveCategoryFromSlug(decodedSlug) : null;
+        const pathVacancyId = !pathPolicy && !pathCategory ? decodedSlug : null;
+        const effectivePolicy = pathPolicy || urlPolicy || null;
+        const effectiveCategory = pathCategory || urlCategory || null;
         const effectiveVacancyParam = currentVacancyId || pathVacancyId;
-        if (effectiveVacancyParam || urlPolicy || (urlCategory && urlCategory.toUpperCase() !== 'ALL')) {
+        if (effectiveVacancyParam || effectivePolicy || (effectiveCategory && effectiveCategory.toUpperCase() !== 'ALL')) {
           hydrateInitialParams({
             vacancy: effectiveVacancyParam,
-            category: urlCategory,
-            policy: urlPolicy,
+            category: effectiveCategory,
+            policy: effectivePolicy,
             search: url.searchParams.get('search'),
           });
           return;
@@ -504,7 +515,11 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
           pathSlug = cleanPath;
         }
       }
-      const vacancyId = params.get('vacancy') || pathSlug;
+      const pathPolicy = pathSlug ? resolvePolicyFromSlug(pathSlug) : null;
+      const pathCategory = !pathPolicy && pathSlug ? resolveCategoryFromSlug(pathSlug) : null;
+      const resolvedPolicy = pathPolicy || policyParam;
+      const resolvedCategory = pathCategory || categoryParam;
+      const vacancyId = params.get('vacancy') || (!pathPolicy && !pathCategory ? pathSlug : null);
       if (vacancyId) {
         const lower = vacancyId.toLowerCase();
         const found =
@@ -513,22 +528,22 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         setSelectedVacancy(found || null);
         setSelectedCategory('ALL');
         setActivePolicyView(null);
-      } else if (categoryParam && categoryParam.toUpperCase() !== 'ALL') {
+      } else if (resolvedCategory && resolvedCategory.toUpperCase() !== 'ALL') {
         setSelectedVacancy(null);
         setActivePolicyView(null);
-        const normalizedCat = normalizePortalCategory(categoryParam);
+        const normalizedCat = normalizePortalCategory(resolvedCategory);
         setSelectedCategory(normalizedCat);
       } else if (
-        policyParam === 'privacy' ||
-        policyParam === 'terms' ||
-        policyParam === 'contact' ||
-        policyParam === 'about' ||
-        policyParam === 'disclaimer' ||
-        policyParam === 'sitemap'
+        resolvedPolicy === 'privacy' ||
+        resolvedPolicy === 'terms' ||
+        resolvedPolicy === 'contact' ||
+        resolvedPolicy === 'about' ||
+        resolvedPolicy === 'disclaimer' ||
+        resolvedPolicy === 'sitemap'
       ) {
         setSelectedVacancy(null);
         setSelectedCategory('ALL');
-        setActivePolicyView(policyParam);
+        setActivePolicyView(resolvedPolicy);
       } else {
         setSelectedVacancy(null);
         setSelectedCategory('ALL');
@@ -586,7 +601,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       setIsLastDateFilterOpen(true);
       if (typeof window !== 'undefined') {
         const nextCat = selectedCategory === 'scheme' ? 'ALL' : selectedCategory;
-        const nextUrl = nextCat !== 'ALL' ? `/?category=${encodeURIComponent(nextCat)}` : '/';
+        const nextUrl = nextCat !== 'ALL' ? getCategoryPath(nextCat) : '/';
         if (`${window.location.pathname}${window.location.search}` !== nextUrl) {
           window.history.pushState({ category: nextCat === 'ALL' ? null : nextCat }, '', nextUrl);
         }
@@ -648,7 +663,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       resetLastDateFilters();
       setIsLastDateFilterOpen(false);
     }
-    const nextUrl = normalizedCat === 'ALL' ? '/' : `/?category=${encodeURIComponent(normalizedCat)}`;
+    const nextUrl = normalizedCat === 'ALL' ? '/' : getCategoryPath(normalizedCat);
     if (!isHomeRoute) {
       router.push(nextUrl);
       return;
@@ -666,7 +681,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     setActivePolicyView(policy);
     setSelectedVacancy(null);
     setSelectedCategory('ALL');
-    const nextUrl = `/?policy=${encodeURIComponent(policy)}`;
+    const nextUrl = getPolicyPath(policy);
     if (!isHomeRoute) {
       router.push(nextUrl);
       return;

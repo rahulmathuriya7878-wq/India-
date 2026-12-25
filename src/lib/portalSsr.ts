@@ -10,6 +10,8 @@ import {
   formatMetaDescription,
   formatSeoTitle,
   getBreadcrumbCategoryLabel,
+  getCategoryPath,
+  getPolicyPath,
 } from '@/utils/seoCanonical';
 import type { VacancyItem } from '@/types';
 
@@ -181,7 +183,7 @@ export function buildPortalSsrSchemas({
       author: {
         '@type': 'Organization',
         name: 'sarkarivacancynews.com Editorial Team',
-        url: `${CANONICAL_ORIGIN}/?policy=about`,
+        url: `${CANONICAL_ORIGIN}${getPolicyPath('about')}`,
       },
       publisher: {
         '@type': 'Organization',
@@ -195,7 +197,7 @@ export function buildPortalSsrSchemas({
     }).replace(/</g, '\\u003c');
   } else if (policyParam && POLICY_META[policyParam]) {
     const pMeta = POLICY_META[policyParam];
-    const policyUrl = `${CANONICAL_ORIGIN}/?policy=${encodeURIComponent(policyParam)}`;
+    const policyUrl = `${CANONICAL_ORIGIN}${getPolicyPath(policyParam)}`;
     ssrPageEntityJson = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'WebPage',
@@ -213,7 +215,7 @@ export function buildPortalSsrSchemas({
       ? filterVacanciesByCategory(activeVacancies, normalizedCat)
       : activeVacancies;
     const pageUrl = normalizedCat
-      ? `${CANONICAL_ORIGIN}/?category=${encodeURIComponent(normalizedCat)}`
+      ? `${CANONICAL_ORIGIN}${getCategoryPath(normalizedCat)}`
       : CANONICAL_ORIGIN;
     const pageTitle = normalizedCat
       ? `${CATEGORY_TITLES[normalizedCat] || getBreadcrumbCategoryLabel(normalizedCat, 'hi')} - sarkarivacancynews.com`

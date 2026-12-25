@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { isPolicyPathname } from '../utils/seoCanonical';
 
 declare global {
   interface Window {
@@ -31,7 +32,7 @@ export interface AdSectionProps {
 
 /**
  * Policy-Compliant AdSection Component
- * - Never triggers ads on /admin routes or legal/policy pages (?policy=...)
+ * - Never triggers ads on /admin routes or legal/policy pages (/privacy-policy, /about, /contact, etc.)
  * - Safely waits for container width > 0 before pushing to adsbygoogle
  * - Relies on the official AdSense <script> rendered in <head> (layout.tsx)
  */
@@ -61,7 +62,7 @@ export const AdSection: React.FC<AdSectionProps> = ({
     // Never serve ads on admin routes or legal/policy views
     const path = window.location.pathname || '';
     const params = new URLSearchParams(window.location.search || '');
-    if (path.startsWith('/admin') || params.has('policy')) {
+    if (path.startsWith('/admin') || isPolicyPathname(path) || params.has('policy')) {
       return;
     }
 

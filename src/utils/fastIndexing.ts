@@ -1,7 +1,7 @@
 import { INITIAL_VACANCIES } from '@/data/mockVacancies';
 import { filterVacanciesByCategory } from '@/utils/categoryFilter';
 import { filterActivePostsWithinDays } from '@/utils/dateUtils';
-import { DEFAULT_PRODUCTION_ORIGIN } from '@/utils/seoCanonical';
+import { DEFAULT_PRODUCTION_ORIGIN, getCategoryPath } from '@/utils/seoCanonical';
 
 export const INDEXNOW_KEY = '8f2c3a1e4d9b7e05a6c8b1d4e2f3a5b7';
 export const INDEXNOW_KEY_LOCATION = `${DEFAULT_PRODUCTION_ORIGIN}/${INDEXNOW_KEY}.txt`;
@@ -67,7 +67,7 @@ export function getIndexableSiteUrls(origin: string = DEFAULT_PRODUCTION_ORIGIN)
   // 2. Non-empty Category Archives only
   for (const cat of IMPORTANT_CATEGORIES) {
     if (filterVacanciesByCategory(activeVacancies, cat).length > 0) {
-      urls.push(`${origin}/?category=${cat}`);
+      urls.push(`${origin}${getCategoryPath(cat)}`);
     }
   }
 

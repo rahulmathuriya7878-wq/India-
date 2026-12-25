@@ -45,7 +45,7 @@ export const CookieConsentBanner: React.FC = () => {
           <p className="leading-relaxed text-slate-700">
             <strong className="text-slate-900">कुकीज़ एवं गोपनीयता सूचना:</strong> हम बेहतर अनुभव, ट्रैफ़िक विश्लेषण और Google AdSense विज्ञापनों के लिए कुकीज़ का उपयोग करते हैं।{' '}
             <a
-              href="/?policy=privacy"
+              href="/privacy-policy"
               onClick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                 if (portal?.handleSelectPolicy) {

@@ -5,6 +5,7 @@ import { ArrowLeft, Map, ExternalLink, FileText, FolderOpen, Globe, Rss } from '
 import { VacancyItem, LanguageMode, CategoryType } from '../types';
 import { compareVacanciesNewestFirst } from '../utils/dateUtils';
 import { formatDisplayDate } from '../utils/dateUtils';
+import { getCategoryPath } from '../utils/seoCanonical';
 
 interface SitemapPageProps {
   lang: LanguageMode;
@@ -179,7 +180,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
               .map((cat) => (
                 <a
                   key={cat.key}
-                  href={`/?category=${cat.key}`}
+                  href={getCategoryPath(cat.key)}
                   onClick={(e) => {
                     e.preventDefault();
                     onSelectCategory(cat.key);

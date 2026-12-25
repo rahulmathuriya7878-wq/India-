@@ -19,6 +19,7 @@ import {
 import { useOptionalPortal } from '../context/PortalContext';
 import { LanguageMode, VacancyItem } from '../types';
 import { compareVacanciesNewestFirst } from '../utils/dateUtils';
+import { getCategoryPath } from '../utils/seoCanonical';
 
 interface HeaderProps {
   lang?: LanguageMode;
@@ -291,7 +292,7 @@ export const Header: React.FC<HeaderProps> = ({
                 return (
                   <a
                     key={sec.key}
-                    href={`/?category=${encodeURIComponent(sec.key)}`}
+                    href={getCategoryPath(sec.key)}
                     onClick={(e) => {
                       e.preventDefault();
                       handleSectionClick(sec);
@@ -379,7 +380,7 @@ export const Header: React.FC<HeaderProps> = ({
               return (
                 <a
                   key={sec.key}
-                  href={`/?category=${encodeURIComponent(sec.key)}`}
+                  href={getCategoryPath(sec.key)}
                   onClick={(e) => {
                     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                     e.preventDefault();

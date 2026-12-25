@@ -108,14 +108,6 @@ const BASE_GRAPH_JSON_LD = {
       description:
         'Latest Uttar Pradesh, Rajasthan & Central Government Job Notifications, Admit Cards, Results, Exam Dates, and Sarkari Yojana.',
       inLanguage: ['hi-IN', 'en-US'],
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: {
-          '@type': 'EntryPoint',
-          urlTemplate: `${SITE_URL}/?search={search_term_string}`,
-        },
-        'query-input': 'required name=search_term_string',
-      },
     },
     {
       '@type': 'Organization',

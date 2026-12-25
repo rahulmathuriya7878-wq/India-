@@ -9,6 +9,8 @@ import {
   formatMetaDescription,
   formatSeoTitle,
   getBreadcrumbCategoryLabel,
+  getCategoryPath,
+  getPolicyPath,
   normalizeBreadcrumbCategoryKey,
 } from '@/utils/seoCanonical';
 import {
@@ -82,7 +84,7 @@ export async function generateMetadata({
 
   if (policyParam && POLICY_META[policyParam]) {
     const pMeta = POLICY_META[policyParam];
-    const canonical = `${CANONICAL_ORIGIN}/?policy=${encodeURIComponent(policyParam)}`;
+    const canonical = `${CANONICAL_ORIGIN}${getPolicyPath(policyParam)}`;
     return {
       title: pMeta.title,
       description: pMeta.desc,
@@ -117,7 +119,7 @@ export async function generateMetadata({
     if (REMOVED_STATIC_VACANCY_IDS.has(vacancyParam.toLowerCase())) {
       return {
         title: `${CATEGORY_TITLES.latest_job} - sarkarivacancynews.com`,
-        alternates: { canonical: `${CANONICAL_ORIGIN}/?category=latest_job` },
+        alternates: { canonical: `${CANONICAL_ORIGIN}/latest-job` },
         robots: { index: false, follow: true },
       };
     }
@@ -146,7 +148,7 @@ export async function generateMetadata({
     const catDesc = formatMetaDescription(
       `सभी ${getBreadcrumbCategoryLabel(normCat, 'hi')} की नवीनतम सूची, ऑनलाइन आवेदन प्रक्रिया, महत्वपूर्ण तिथियां, पात्रता एवं आधिकारिक अधिसूचना पीडीएफ लिंक यहां देखें।`
     );
-    const canonical = `${CANONICAL_ORIGIN}/?category=${encodeURIComponent(normCat)}`;
+    const canonical = `${CANONICAL_ORIGIN}${getCategoryPath(normCat)}`;
     return {
       title: catTitle,
       description: catDesc,
@@ -253,8 +255,11 @@ export default async function HomePage({
     permanentRedirect(`/${encodeURIComponent(matchedVacancy.id)}`);
   }
 
-  if (policyParam && !POLICY_META[policyParam]) {
-    notFound();
+  if (policyParam) {
+    if (!POLICY_META[policyParam]) {
+      notFound();
+    }
+    permanentRedirect(getPolicyPath(policyParam));
   }
 
   const normalizedCat =
@@ -262,12 +267,14 @@ export default async function HomePage({
       ? normalizeBreadcrumbCategoryKey(categoryParam)
       : null;
 
-  if (
-    normalizedCat &&
-    (!CATEGORY_TITLES[normalizedCat] ||
-      filterVacanciesByCategory(activeVacancies, normalizedCat).length === 0)
-  ) {
-    notFound();
+  if (normalizedCat) {
+    if (
+      !CATEGORY_TITLES[normalizedCat] ||
+      filterVacanciesByCategory(activeVacancies, normalizedCat).length === 0
+    ) {
+      notFound();
+    }
+    permanentRedirect(getCategoryPath(normalizedCat));
   }
 
   const { ssrBreadcrumbJson, ssrFaqJson, ssrPageEntityJson } = buildPortalSsrSchemas({

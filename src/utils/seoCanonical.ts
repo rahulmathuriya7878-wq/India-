@@ -44,9 +44,69 @@ export interface CanonicalParams {
   pathname?: string | null;
 }
 
+export const CATEGORY_CANONICAL_SLUGS: Record<string, string> = {
+  latest_job: 'latest-job',
+  admit_card: 'admit-card',
+  result: 'result',
+  answer_key: 'answer-key',
+  scheme: 'scheme',
+  admission: 'admission',
+  exam_date: 'exam-date',
+  news: 'news',
+  syllabus: 'syllabus',
+};
+
+export const POLICY_CANONICAL_SLUGS: Record<string, string> = {
+  about: 'about',
+  contact: 'contact',
+  privacy: 'privacy-policy',
+  terms: 'terms',
+  disclaimer: 'disclaimer',
+  sitemap: 'sitemap-html',
+};
+
+const SLUG_TO_CATEGORY: Record<string, string> = Object.fromEntries(
+  Object.entries(CATEGORY_CANONICAL_SLUGS).map(([k, v]) => [v, k])
+);
+
+const SLUG_TO_POLICY: Record<string, string> = Object.fromEntries(
+  Object.entries(POLICY_CANONICAL_SLUGS).map(([k, v]) => [v, k])
+);
+
+export function getCategorySlug(categoryKey: string): string {
+  const norm = normalizeBreadcrumbCategoryKey(categoryKey);
+  return CATEGORY_CANONICAL_SLUGS[norm] || norm.replace(/_/g, '-');
+}
+
+export function getCategoryPath(categoryKey: string): string {
+  return `/${getCategorySlug(categoryKey)}`;
+}
+
+export function resolveCategoryFromSlug(slug: string): string | null {
+  return SLUG_TO_CATEGORY[slug.trim().toLowerCase()] || null;
+}
+
+export function getPolicySlug(policyKey: string): string {
+  const norm = policyKey.trim().toLowerCase();
+  return POLICY_CANONICAL_SLUGS[norm] || norm;
+}
+
+export function getPolicyPath(policyKey: string): string {
+  return `/${getPolicySlug(policyKey)}`;
+}
+
+export function resolvePolicyFromSlug(slug: string): string | null {
+  return SLUG_TO_POLICY[slug.trim().toLowerCase()] || null;
+}
+
+export function isPolicyPathname(pathname: string): boolean {
+  const clean = pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  return Boolean(SLUG_TO_POLICY[clean]);
+}
+
 /**
  * Calculates the exact canonical URL for the current view state.
- * Guarantees that every distinct view has a single self-referential canonical tag.
+ * Guarantees that every distinct view has a single clean, query-free self-referential canonical tag.
  */
 export function buildCanonicalUrl(params: CanonicalParams = {}): string {
   const origin = getCanonicalOrigin();
@@ -57,17 +117,16 @@ export function buildCanonicalUrl(params: CanonicalParams = {}): string {
     return `${origin}/${encodeURIComponent(cleanId)}`;
   }
 
-  // 2. Category Archive View (normalize aliases like ugc_net -> latest_job)
+  // 2. Category Archive View (clean path e.g. /news, /latest-job)
   if (params.category && params.category !== 'ALL') {
-    const cleanCat = normalizeBreadcrumbCategoryKey(params.category);
-    return `${origin}/?category=${encodeURIComponent(cleanCat)}`;
+    return `${origin}${getCategoryPath(params.category)}`;
   }
 
-  // 3. Policy View
+  // 3. Policy View (clean path e.g. /privacy-policy, /about, /contact)
   if (params.policy) {
     const cleanPolicy = params.policy.replace(/^\/+|\/+$/g, '').trim().toLowerCase();
     if (cleanPolicy) {
-      return `${origin}/?policy=${encodeURIComponent(cleanPolicy)}`;
+      return `${origin}${getPolicyPath(cleanPolicy)}`;
     }
   }
 
@@ -243,7 +302,7 @@ export function buildBreadcrumbSchema(input: BreadcrumbTrailInput = {}) {
   if (input.vacancyId) {
     const cleanCat = normalizeBreadcrumbCategoryKey(input.categoryKey);
     const catLabel = input.categoryLabel || getBreadcrumbCategoryLabel(cleanCat, lang);
-    const catUrl = `${origin}/?category=${encodeURIComponent(cleanCat)}`;
+    const catUrl = `${origin}${getCategoryPath(cleanCat)}`;
     const jobUrl = `${origin}/${encodeURIComponent(input.vacancyId)}`;
 
     items.push({
@@ -262,7 +321,7 @@ export function buildBreadcrumbSchema(input: BreadcrumbTrailInput = {}) {
   } else if (input.categoryKey && input.categoryKey !== 'ALL') {
     const cleanCat = normalizeBreadcrumbCategoryKey(input.categoryKey);
     const catLabel = input.categoryLabel || getBreadcrumbCategoryLabel(cleanCat, lang);
-    const catUrl = `${origin}/?category=${encodeURIComponent(cleanCat)}`;
+    const catUrl = `${origin}${getCategoryPath(cleanCat)}`;
 
     items.push({
       '@type': 'ListItem',
@@ -272,7 +331,7 @@ export function buildBreadcrumbSchema(input: BreadcrumbTrailInput = {}) {
     });
     pageCanonical = catUrl;
   } else if (input.policyKey) {
-    const policyUrl = `${origin}/?policy=${encodeURIComponent(input.policyKey)}`;
+    const policyUrl = `${origin}${getPolicyPath(input.policyKey)}`;
     items.push({
       '@type': 'ListItem',
       position: 2,
