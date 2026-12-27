@@ -4654,7 +4654,227 @@ export const PM_SURYA_GHAR_MUFT_BIJLI_YOJANA_2026: VacancyItem = {
   updatedAt: '2026-12-24'
 };
 
+export const AADHAAR_EMAIL_FREE_UPDATE_DEC_2026_NEWS: VacancyItem = {
+  id: 'aadhaar-email-id-free-update-31-december-2026',
+  title: 'UIDAI Aadhaar Email ID Free Update 2026: Last Date 31 December 2026, Step-by-Step Aadhaar App Process',
+  titleHi: 'आधार कार्ड में Email ID फ्री में अपडेट करें | 31 दिसंबर 2026 आखिरी तारीख, जानें Aadhaar App से पूरा प्रोसेस',
+  shortTitle: 'Aadhaar Email Free Update (31 Dec 2026)',
+  shortTitleHi: 'आधार Email ID फ्री अपडेट 31 दिसंबर तक',
+  organization: 'Central Govt',
+  department: 'Unique Identification Authority of India (UIDAI)',
+  departmentHi: 'भारतीय विशिष्ट पहचान प्राधिकरण (UIDAI), भारत सरकार',
+  advtNo: 'UIDAI/Aadhaar-App/Email-Update/2026',
+  category: 'news',
+  tags: [
+    'news',
+    'aadhaar email id update free',
+    'aadhaar email update last date 31 december 2026',
+    'uidai aadhaar app email link',
+    'aadhaar card update 2026',
+    'uidai.gov.in'
+  ],
+  isTrending: true,
+  isHighDemand: true,
+  isHot: true,
+  isNew: true,
+  clicksCount: 19600,
+  savesCount: 4820,
+  totalPosts: '₹0 (निःशुल्क सुविधा — 31 दिसंबर 2026 तक)',
+  postName: 'Free Aadhaar Email ID Add / Update via Official Aadhaar App',
+  postNameHi: 'आधार कार्ड में ईमेल आईडी निःशुल्क जोड़ने / अपडेट करने की विशेष सुविधा',
+  qualification: ['8th', '10th', '12th'],
+  qualificationDetails: 'All Aadhaar card holders with a smartphone and active registered mobile number for OTP & face authentication.',
+  qualificationDetailsHi: 'वे सभी आधार कार्ड धारक जिनके पास स्मार्टफोन, सक्रिय ईमेल आईडी और ओटीपी/फेस ऑथेंटिकेशन की सुविधा उपलब्ध है।',
+  briefSummary: 'UIDAI is allowing Aadhaar holders to add or update their Email ID completely free of cost until 31 December 2026 exclusively via the official Aadhaar App (not on the older mAadhaar app or web portal for free). After 31 December 2026, the standard demographic update fee of ₹75 applies.',
+  briefSummaryHi: 'भारतीय विशिष्ट पहचान प्राधिकरण (UIDAI) ने आधार कार्ड धारकों के लिए 31 दिसंबर 2026 तक अपनी Email ID को बिल्कुल फ्री (₹0 शुल्क) में जोड़ने या अपडेट करने की विशेष सुविधा दी है। ध्यान रहे कि यह निःशुल्क सुविधा केवल आधिकारिक नए "Aadhaar App" पर ही उपलब्ध है—पुराने mAadhaar ऐप या myaadhaar.uidai.gov.in वेब पोर्टल पर नहीं। अंतिम तिथि के बाद मानक डेमोग्राफिक अपडेट शुल्क ₹75 देय होगा।',
+  description: 'Complete Hindi guide on how to update or link Email ID in Aadhaar card for free before 31 December 2026 using the official UIDAI Aadhaar App with Email OTP and Face Authentication, fee comparison table (₹0 vs ₹75), security benefits, URN tracking, and UIDAI helpline 1947.',
+  descriptionHi: `भारतीय विशिष्ट पहचान प्राधिकरण (UIDAI) द्वारा आधार कार्ड धारकों को सुरक्षित डिजिटल सेवाओं से जोड़ने के लिए 31 दिसंबर 2026 तक Email ID निःशुल्क जोड़ने या अपडेट करने की विशेष छूट दी गई है।
+
+• आखिरी तारीख: 31 दिसंबर 2026 (इसके बाद ₹75 मानक अपडेट शुल्क लागू होगा)।
+• कहाँ करें फ्री अपडेट: केवल आधिकारिक "Aadhaar App" (Google Play Store / Apple App Store)।
+• जरूरी बात: यह फ्री छूट पुराने mAadhaar ऐप या वेब पोर्टल (myaadhaar.uidai.gov.in) पर लागू नहीं है।
+• सत्यापन प्रक्रिया: ईमेल OTP + स्मार्टफोन के फ़्रंट कैमरे से फेस ऑथेंटिकेशन (Face Authentication)।
+• फायदा: आधार पर जब भी OTP या बायोमेट्रिक ऑथेंटिकेशन होगा, तुरंत ईमेल पर रीयल-टाइम अलर्ट मिलेगा जिससे फर्जीवाड़े का तुरंत पता चल सकेगा।`,
+  jobLocation: 'All India (मोबाइल — आधिकारिक Aadhaar App)',
+  salary: '₹0 (निःशुल्क — 31 दिसंबर 2026 तक) | बाद में ₹75 शुल्क',
+  salaryHi: '₹0 (आधिकारिक Aadhaar App पर 31 दिसंबर 2026 तक निःशुल्क; बाद में ₹75)',
+  applicationMode: 'Online Mobile App (आधिकारिक Aadhaar App)',
+  ageLimit: {
+    min: 5,
+    max: 99,
+    asOnDate: '2026-12-26',
+    relaxationNotes: 'Open to all Indian residents holding a valid Aadhaar number.',
+    relaxationNotesHi: 'सभी वैध आधार कार्ड धारक नागरिकों के लिए उपलब्ध।'
+  },
+  applicationFee: [
+    { category: 'आधिकारिक Aadhaar App (31 दिसंबर 2026 तक)', amount: '₹0/- (पूर्णतः निःशुल्क)' },
+    { category: '31 दिसंबर 2026 के बाद / अन्य माध्यम', amount: '₹75/- (मानक डेमोग्राफिक अपडेट शुल्क)' }
+  ],
+  importantDates: [
+    { key: 'notificationDate', label: 'ताज़ा अपडेट तिथि (Latest Update)', value: '26-12-2026' },
+    { key: 'applyLastDate', label: 'फ्री Email ID अपडेट अंतिम तिथि (Last Date)', value: '31-12-2026' },
+    { key: 'feeLastDate', label: '₹75 मानक शुल्क लागू तिथि', value: '01-01-2027 से' }
+  ],
+  overviewRows: [
+    { label: 'सेवा का नाम (Service)', val: 'आधार कार्ड Email ID Add / Update (निःशुल्क सुविधा)' },
+    { label: 'जारीकर्ता संस्था (Authority)', val: 'भारतीय विशिष्ट पहचान प्राधिकरण (UIDAI)' },
+    { label: 'फ्री अपडेट आखिरी तारीख', val: '31 दिसंबर 2026' },
+    { label: 'शुल्क (31 दिसंबर 2026 तक)', val: '₹0/- (केवल आधिकारिक Aadhaar App पर)' },
+    { label: 'शुल्क (अंतिम तिथि के बाद)', val: '₹75/- (मानक डेमोग्राफिक अपडेट शुल्क)' },
+    { label: 'मान्य प्लेटफॉर्म', val: 'केवल नया आधिकारिक Aadhaar App (Android / iOS)' },
+    { label: 'कहाँ फ्री नहीं है', val: 'पुराना mAadhaar ऐप और myaadhaar.uidai.gov.in वेब पोर्टल' },
+    { label: 'सत्यापन माध्यम', val: 'Email OTP + Face Authentication (फ़्रंट कैमरा)' },
+    { label: 'आधिकारिक वेबसाइट', val: 'uidai.gov.in / myaadhaar.uidai.gov.in' },
+    { label: 'UIDAI टोल-फ्री हेल्पलाइन', val: '1947 | ईमेल: help@uidai.gov.in' }
+  ],
+  sectionOrder: [
+    'overview',
+    'latest_news',
+    'custom_aadhaar_fee_comparison',
+    'custom_aadhaar_email_benefits',
+    'how_to_apply',
+    'documents',
+    'important_links',
+    'faqs'
+  ],
+  deletedSectionKeys: [
+    'post_breakdown',
+    'qualification',
+    'age_limit',
+    'selection_process',
+    'postal_address',
+    'official_notification'
+  ],
+  latestNews: [
+    {
+      id: 'aadhaar-free-email-dec-2026-alert',
+      date: '26 दिसंबर 2026',
+      badge: 'LAST DATE: 31 DEC 2026',
+      headline: 'UIDAI का बड़ा अलर्ट: 31 दिसंबर 2026 तक Aadhaar App से Email ID फ्री में जोड़ें या बदलें',
+      details: '31 दिसंबर 2026 के बाद आधार में ईमेल आईडी जोड़ने या बदलने पर ₹75 का मानक शुल्क देना होगा। फ्री अपडेट केवल आधिकारिक नए Aadhaar App पर ईमेल OTP और फेस ऑथेंटिकेशन से उपलब्ध है।',
+      linkUrl: 'https://uidai.gov.in/',
+      linkText: 'आधिकारिक UIDAI पोर्टल देखें',
+      isHighlighted: true
+    }
+  ],
+  customSections: [
+    {
+      id: 'aadhaar_fee_comparison',
+      title: 'Aadhaar Email ID Update Fee & Platform Comparison',
+      titleHi: 'आधार Email ID अपडेट: प्लेटफॉर्म और शुल्क की तुलना',
+      content: 'Comparison of where the free Aadhaar email update offer applies until 31 December 2026.',
+      contentHi: 'गलत ऐप या पोर्टल पर शुल्क न लगे, इसके लिए नीचे दी गई तालिका अवश्य देखें:',
+      sectionType: 'table',
+      tableData: {
+        headers: ['प्लेटफॉर्म / माध्यम', '31 दिसंबर 2026 तक शुल्क', '31 दिसंबर 2026 के बाद शुल्क'],
+        rows: [
+          ['आधिकारिक नया Aadhaar App (Play Store / App Store)', '₹0/- (पूर्णतः निःशुल्क)', '₹75/- (मानक शुल्क)'],
+          ['पुराना mAadhaar App', 'फ्री छूट उपलब्ध नहीं (नियमानुसार शुल्क)', 'नियमानुसार मानक शुल्क'],
+          ['वेब पोर्टल (myaadhaar.uidai.gov.in)', 'फ्री छूट उपलब्ध नहीं (नियमानुसार शुल्क)', 'नियमानुसार मानक शुल्क'],
+          ['आधार सेवा केंद्र (Aadhaar Seva Kendra)', 'मानक डेमोग्राफिक शुल्क लागू', '₹75/- (मानक शुल्क)']
+        ]
+      }
+    },
+    {
+      id: 'aadhaar_email_benefits',
+      title: 'Why You Should Link Your Email ID with Aadhaar Card',
+      titleHi: 'आधार कार्ड में Email ID लिंक करने के मुख्य फायदे और सुरक्षा सावधानियां',
+      content: 'Key security benefits and safety tips for Aadhaar holders.',
+      contentHi: `आधार से आपकी सही ईमेल आईडी जुड़ी होने पर ये महत्वपूर्ण लाभ मिलते हैं:
+• रीयल-टाइम सुरक्षा अलर्ट: जब भी आपके आधार नंबर का उपयोग OTP या बायोमेट्रिक ऑथेंटिकेशन के लिए होता है, तो UIDAI तुरंत आपके ईमेल पर सूचना भेजता है।
+• धोखाधड़ी से बचाव: किसी भी अनधिकृत उपयोग या संदिग्ध गतिविधि का तुरंत पता लगाकर समय पर आधार लॉक किया जा सकता है।
+• ऑनलाइन सेवाओं में आसानी: ई-आधार डाउनलोड, URN ट्रैकिंग और सरकारी पोर्टलों की सूचनाएं सीधे ईमेल पर प्राप्त होती हैं।
+• सुरक्षा चेतावनी: किसी भी अनजान व्यक्ति, अनधिकृत ऐप या फर्जी वेबसाइट को अपना आधार नंबर, OTP या बैंक विवरण साझा न करें। केवल Google Play Store / Apple App Store से आधिकारिक UIDAI Aadhaar App ही डाउनलोड करें।`,
+      sectionType: 'alert_box'
+    }
+  ],
+  selectionProcess: [
+    'Install or update the official Aadhaar App (Android / iOS)',
+    'Verify Email ID via OTP and complete Face Authentication scan',
+    'Submit request and track status using the generated URN'
+  ],
+  selectionProcessHi: [
+    'आधिकारिक नया Aadhaar App डाउनलोड या अपडेट करें',
+    'ईमेल OTP सत्यापन एवं फ़्रंट कैमरे से फेस ऑथेंटिकेशन पूरा करें',
+    'अनुरोध सबमिट करें और प्राप्त URN नंबर से स्टेटस ट्रैक करें'
+  ],
+  requiredDocumentsHi: [
+    'आधार कार्ड नंबर (Aadhaar Number)',
+    'आधार से लिंक सक्रिय मोबाइल नंबर (लॉगिन OTP के लिए)',
+    'नया या सक्रिय Email ID (जिस पर ईमेल OTP प्राप्त हो सके)',
+    'फ़्रंट कैमरा वाला स्मार्टफोन (Face Authentication स्कैन हेतु)',
+    'कोई अतिरिक्त कागज़ी दस्तावेज़ या पता प्रमाण अपलोड करने की आवश्यकता नहीं है'
+  ],
+  howToApplyHi: [
+    'चरण 1: अपने स्मार्टफोन में Google Play Store या Apple App Store से आधिकारिक नया "Aadhaar App" डाउनलोड या लेटेस्ट वर्जन में अपडेट करें।',
+    'चरण 2: ऐप खोलकर अपने 6-अंकों के PIN से लॉगिन करें (यदि पहली बार उपयोग कर रहे हैं तो आधार नंबर, रजिस्टर्ड मोबाइल OTP और फेस ऑथेंटिकेशन से प्रोफाइल रजिस्टर करें)।',
+    'चरण 3: ऐप के अंदर "Services" सेक्शन में जाएं और "E-mail Add/Update" विकल्प पर टैप करें (यहां ₹0 / Free स्टेटस दिखाई देगा)।',
+    'चरण 4: वह ईमेल आईडी दर्ज करें जिसे आप आधार में जोड़ना या बदलना चाहते हैं। अब अपने ईमेल इनबॉक्स में आया OTP डालकर वेरिफाई करें।',
+    'चरण 5: स्क्रीन पर दिए गए निर्देशों के अनुसार फ़्रंट कैमरे से त्वरित Face Authentication स्कैन पूरा करें।',
+    'चरण 6: अनुरोध सबमिट करें और प्राप्त Update Request Number (URN) / पावती रसीद को स्टेटस ट्रैक करने के लिए सुरक्षित रख लें।'
+  ],
+  directLinks: [
+    {
+      label: 'UIDAI आधिकारिक वेबसाइट (uidai.gov.in)',
+      actionText: 'Official Website',
+      url: 'https://uidai.gov.in/',
+      isPrimary: true
+    },
+    {
+      label: 'myAadhaar पोर्टल (URN अपडेट स्टेटस चेक करने हेतु)',
+      actionText: 'Check Status',
+      url: 'https://myaadhaar.uidai.gov.in/',
+      isPrimary: true
+    },
+    {
+      label: 'आधिकारिक WhatsApp चैनल से जुड़ें (ताज़ा सरकारी न्यूज़)',
+      actionText: 'Join WhatsApp',
+      url: 'https://whatsapp.com/channel/0029VbEOVh74dTnTUUmjcS0j'
+    },
+    {
+      label: 'टेलीग्राम चैनल से जुड़ें',
+      actionText: 'Join Telegram',
+      url: 'https://t.me/sarkarivacancynew'
+    }
+  ],
+  officialLinks: {
+    applyOnlineUrl: 'https://uidai.gov.in/',
+    notificationPdfUrl: 'https://uidai.gov.in/',
+    officialWebsiteUrl: 'https://uidai.gov.in/'
+  },
+  faqs: [
+    {
+      q: 'What is the last date to update Email ID in Aadhaar for free?',
+      qHi: 'आधार कार्ड में Email ID फ्री में अपडेट करने की आखिरी तारीख क्या है?',
+      a: 'The last date to add or update your Email ID in Aadhaar for free is 31 December 2026 via the official Aadhaar App. From 1 January 2027, the standard ₹75 fee will apply.',
+      aHi: 'आधिकारिक Aadhaar App के माध्यम से आधार कार्ड में Email ID फ्री में जोड़ने या अपडेट करने की आखिरी तारीख 31 दिसंबर 2026 है। इसके बाद ₹75 मानक अपडेट शुल्क लगेगा।'
+    },
+    {
+      q: 'Is free Aadhaar Email update available on myaadhaar.uidai.gov.in or mAadhaar app?',
+      qHi: 'क्या यह फ्री अपडेट पुराने mAadhaar ऐप या myaadhaar.uidai.gov.in वेबसाइट पर उपलब्ध है?',
+      a: 'No. The free email add/update waiver is available exclusively on the official new Aadhaar App on Android and iOS, not on the older mAadhaar app or the web portal.',
+      aHi: 'नहीं। यह निःशुल्क सुविधा केवल आधिकारिक नए "Aadhaar App" पर उपलब्ध है। पुराने mAadhaar ऐप या वेब पोर्टल (myaadhaar.uidai.gov.in) पर मानक शुल्क लागू रहता है।'
+    },
+    {
+      q: 'What documents are needed to add or update Email ID in Aadhaar App?',
+      qHi: 'Aadhaar App में ईमेल आईडी जोड़ने के लिए कौन से दस्तावेज़ चाहिए?',
+      a: 'No physical document upload is needed. You only need your Aadhaar number, registered mobile OTP, the new email ID for OTP verification, and front-camera face authentication.',
+      aHi: 'किसी कागज़ी दस्तावेज़ को अपलोड करने की आवश्यकता नहीं है। केवल आधार नंबर, रजिस्टर्ड मोबाइल OTP, नई ईमेल आईडी का OTP सत्यापन और फ़्रंट कैमरे से फेस ऑथेंटिकेशन पूरा करना होता है।'
+    },
+    {
+      q: 'What is the benefit of linking an Email ID with Aadhaar?',
+      qHi: 'आधार कार्ड से ईमेल आईडी लिंक करने का क्या फायदा है?',
+      a: 'UIDAI sends real-time email alerts whenever an OTP or biometric authentication request is made against your Aadhaar, helping you immediately spot unauthorized usage or fraud attempts.',
+      aHi: 'ईमेल लिंक होने पर जब भी आपके आधार से OTP या बायोमेट्रिक ऑथेंटिकेशन होता है, तो UIDAI तुरंत ईमेल अलर्ट भेजता है जिससे किसी भी अनधिकृत उपयोग की तुरंत जानकारी मिल जाती है।'
+    }
+  ],
+  status: 'active',
+  createdAt: '2026-12-26',
+  updatedAt: '2026-12-26'
+};
+
 export const ALL_SECTION_UPDATES_NOV_2026: VacancyItem[] = [
+  AADHAAR_EMAIL_FREE_UPDATE_DEC_2026_NEWS,
   PM_SURYA_GHAR_MUFT_BIJLI_YOJANA_2026,
   RAJASTHAN_ITI_ADMISSION_2027_ONLINE_FORM,
   RPSC_RAS_PRELIMS_RESULT_SCORECARD_2026,
