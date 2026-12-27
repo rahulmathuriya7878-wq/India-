@@ -4873,7 +4873,236 @@ export const AADHAAR_EMAIL_FREE_UPDATE_DEC_2026_NEWS: VacancyItem = {
   updatedAt: '2026-12-26'
 };
 
+export const UGC_NET_DECEMBER_2026_ANSWER_KEY: VacancyItem = {
+  id: 'ugc-net-december-2026-answer-key',
+  title: 'UGC NET December 2026 Answer Key Released: Download Provisional Answer Key, Response Sheet & Challenge Link',
+  titleHi: 'UGC NET दिसंबर 2026 आंसर की जारी: प्रोविजनल उत्तर कुंजी, रिस्पॉन्स शीट व ऑनलाइन आपत्ति डायरेक्ट लिंक',
+  shortTitle: 'UGC NET December 2026 Answer Key',
+  shortTitleHi: 'UGC NET दिसंबर 2026 आंसर की जारी',
+  organization: 'UGC NET',
+  department: 'National Testing Agency (NTA) — University Grants Commission',
+  departmentHi: 'नेशनल टेस्टिंग एजेंसी (NTA) — विश्वविद्यालय अनुदान आयोग (UGC NET)',
+  advtNo: 'NTA/UGC-NET/DEC-2026/ANSWER-KEY',
+  category: 'answer_key',
+  tags: [
+    'ugc net answer key 2026',
+    'ugc net december 2026 answer key',
+    'nta ugc net response sheet',
+    'ugc net answer key link',
+    'examinationservices.nic.in',
+    'ugcnet.nta.nic.in'
+  ],
+  isTrending: true,
+  isHighDemand: true,
+  isHot: true,
+  isNew: true,
+  clicksCount: 42500,
+  savesCount: 9600,
+  totalPosts: 'सभी विषयों की प्रोविजनल आंसर की व रिस्पॉन्स शीट जारी',
+  postName: 'UGC-NET December 2026 Examination (JRF, Assistant Professor & Ph.D. Admission)',
+  postNameHi: 'यूजीसी नेट दिसंबर 2026 परीक्षा (JRF, असिस्टेंट प्रोफेसर एवं Ph.D. प्रवेश)',
+  qualification: ['PostGraduate'],
+  qualificationDetails: 'Candidates who appeared in the UGC NET December 2026 CBT Examination held from 14 to 18 December and on 21 December 2026.',
+  qualificationDetailsHi: '14 से 18 दिसंबर एवं 21 दिसंबर 2026 को आयोजित UGC NET दिसंबर 2026 कंप्यूटर आधारित परीक्षा (CBT) में सम्मिलित सभी अभ्यर्थी।',
+  briefSummary: 'National Testing Agency (NTA) has activated the UGC NET December 2026 Answer Key and Response Sheet portal link at examinationservices.nic.in. Candidates who appeared in the 14–18 Dec & 21 Dec 2026 CBT exams can log in with their Application Number and Password to check their response sheet, download the provisional answer key, and raise objections as per the official NTA notice.',
+  briefSummaryHi: 'नेशनल टेस्टिंग एजेंसी (NTA) द्वारा यूजीसी नेट (UGC NET) दिसंबर 2026 परीक्षा की उत्तर कुंजी (Provisional Answer Key) एवं रिस्पॉन्स शीट देखने के लिए आधिकारिक पोर्टल लिंक सक्रिय कर दिया गया है। 14 से 18 दिसंबर तथा 21 दिसंबर 2026 को आयोजित CBT परीक्षा में शामिल अभ्यर्थी नीचे दिए गए डायरेक्ट लिंक (examinationservices.nic.in) पर अपने Application Number व Password से लॉगिन करके अपनी उत्तर कुंजी व रिस्पॉन्स शीट जांच सकते हैं।',
+  description: 'Check UGC NET December 2026 Answer Key via the official NIC Examination Services link, download candidate response sheet, verify score calculation (+2 marks per correct answer, no negative marking), check objection instructions, and contact NTA helpdesk.',
+  descriptionHi: 'यूजीसी नेट दिसंबर 2026 परीक्षा (14 से 18 दिसंबर व 21 दिसंबर 2026) में सम्मिलित अभ्यर्थी अब आधिकारिक लॉगिन लिंक के माध्यम से अपनी प्रोविजनल आंसर की और रिकॉर्डेड रिस्पॉन्स शीट का मिलान कर सकते हैं।\n\n• आधिकारिक लॉगिन लिंक: https://examinationservices.nic.in/ExamSys27/Registration/Index.aspx\n• लॉगिन विवरण: Application Number, Password एवं स्क्रीन पर प्रदर्शित Security Pin।\n• अंक गणना नियम: पेपर-1 (50 प्रश्न, 100 अंक) व पेपर-2 (100 प्रश्न, 200 अंक) — कुल 150 प्रश्न (300 अंक)। प्रत्येक सही उत्तर पर +2 अंक मिलेंगे और गलत उत्तर पर कोई नेगेटिव मार्किंग नहीं है।\n• आपत्ति निर्देश: किसी प्रश्न के उत्तर पर संदेह होने पर निर्धारित अवधि में प्रामाणिक संदर्भ साक्ष्य अपलोड कर ऑनलाइन चैलेंज दर्ज किया जा सकता है (अंतिम तिथि व शुल्क विवरण NTA के आधिकारिक पब्लिक नोटिस अनुसार जांचें)।',
+  jobLocation: 'All India (NTA CBT Exam Centres)',
+  salary: 'JRF, Assistant Professor & Ph.D. Admission Eligibility',
+  salaryHi: 'जूनियर रिसर्च फेलोशिप (JRF), असिस्टेंट प्रोफेसर एवं Ph.D. प्रवेश पात्रता',
+  applicationMode: 'Online Login (Application No. + Password + Security Pin)',
+  ageLimit: {
+    min: 18,
+    max: 30,
+    asOnDate: '2026-12-01'
+  },
+  applicationFee: [
+    { category: 'प्रोविजनल आंसर की व रिस्पॉन्स शीट डाउनलोड', amount: '₹0/- (निःशुल्क — लॉगिन द्वारा उपलब्ध)' },
+    { category: 'ऑनलाइन आपत्ति शुल्क (Answer Key Challenge Fee)', amount: 'NTA के आधिकारिक नोटिस एवं पोर्टल नियमानुसार देय' }
+  ],
+  importantDates: [
+    { key: 'notificationDate', label: 'आंसर की लिंक सक्रिय तिथि (Answer Key Link Date)', value: '2026-12-27' },
+    { key: 'applyStartDate', label: 'डाउनलोड / लॉगिन प्रारंभ (Portal Active)', value: '2026-12-27' },
+    { key: 'applyLastDate', label: 'ऑनलाइन आपत्ति अंतिम तिथि (Objection Last Date)', value: 'आधिकारिक नोटिस अनुसार (NTA Portal)' },
+    { key: 'feeLastDate', label: 'आपत्ति शुल्क भुगतान अंतिम तिथि', value: 'आधिकारिक नोटिस अनुसार (NTA Portal)' },
+    { key: 'examDate', label: 'UGC NET परीक्षा तिथियां (Exam Held Dates)', value: '14 से 18 दिसंबर व 21 दिसंबर 2026' }
+  ],
+  officialNotificationExcerpt: {
+    authority: 'National Testing Agency (NTA) — UGC-NET December 2026 Examination',
+    refNo: 'परीक्षा माध्यम: CBT (150 प्रश्न / 300 अंक) | नेगेटिव मार्किंग: लागू नहीं',
+    date: 'अपडेट तिथि: 27 दिसम्बर, 2026',
+    titleRed: 'UGC-NET दिसंबर 2026 उत्तर कुंजी (Answer Key) व रिस्पॉन्स शीट लिंक सक्रिय',
+    titleSubtitle: 'डायरेक्ट पोर्टल: examinationservices.nic.in/ExamSys27/Registration/Index.aspx | आधिकारिक वेबसाइट: ugcnet.nta.nic.in',
+    body: 'UGC NET दिसंबर 2026 परीक्षा (14 से 18 दिसंबर एवं 21 दिसंबर 2026) में सम्मिलित अभ्यर्थी examinationservices.nic.in के आधिकारिक पोर्टल पर अपने Application Number, Password और Security Pin की सहायता से लॉगिन करके अपनी Question Paper, Recorded Responses तथा Provisional Answer Key देख सकते हैं। किसी प्रश्न के उत्तर को चुनौती देने की अंतिम तिथि, शुल्क एवं प्रक्रिया हेतु NTA द्वारा ugcnet.nta.nic.in पर जारी आधिकारिक पब्लिक नोटिस का अवलोकन अवश्य करें।'
+  },
+  sectionOrder: [
+    'overview',
+    'latest_news',
+    'dates',
+    'application_fee',
+    'custom_ugc_net_dec_2026_marking_scheme',
+    'custom_ugc_net_dec_2026_ak_helpdesk',
+    'qualification',
+    'selection_process',
+    'documents',
+    'how_to_apply',
+    'official_notification',
+    'important_links',
+    'faqs'
+  ],
+  deletedSectionKeys: [
+    'post_breakdown',
+    'age_limit',
+    'postal_address'
+  ],
+  latestNews: [
+    {
+      id: 'ugc-net-dec-2026-answer-key-link',
+      date: '27 दिसंबर 2026',
+      badge: 'ANSWER KEY LINK',
+      headline: 'UGC NET दिसंबर 2026 आंसर की व रिस्पॉन्स शीट चेक करने का डायरेक्ट लिंक सक्रिय',
+      details: 'अभ्यर्थी examinationservices.nic.in/ExamSys27/Registration/Index.aspx लिंक पर अपने Application Number और Password से लॉगिन करके उत्तर कुंजी एवं रिस्पॉन्स शीट देख सकते हैं।',
+      linkUrl: 'https://examinationservices.nic.in/ExamSys27/Registration/Index.aspx',
+      linkText: 'Check Answer Key (Direct Link)',
+      isHighlighted: true
+    },
+    {
+      id: 'ugc-net-dec-2026-exam-held-info',
+      date: '21 दिसंबर 2026',
+      badge: 'EXAM COMPLETED',
+      headline: '14–18 दिसंबर एवं 21 दिसंबर 2026 को दो शिफ्टों में संपन्न हुई परीक्षा की स्कोर गणना नियम',
+      details: 'दोनों पेपर में कुल 150 प्रश्न (300 अंक) शामिल थे। प्रत्येक सही उत्तर के +2 अंक जोड़ें; गलत उत्तर पर कोई अंक नहीं काटा जाएगा।',
+      isHighlighted: false
+    }
+  ],
+  customSections: [
+    {
+      id: 'ugc_net_dec_2026_marking_scheme',
+      title: 'UGC NET December 2026 Answer Key Score Calculation & Marking Scheme',
+      titleHi: 'UGC NET दिसंबर 2026 आंसर की से संभावित अंक (Score) गणना नियम',
+      content: 'Use your Question ID and Correct Option ID from the Provisional Answer Key to calculate your expected score out of 300:',
+      contentHi: 'रिस्पॉन्स शीट में दिए गए Question ID और Chosen Option को प्रोविजनल आंसर की के Correct Option ID से मिलाकर नीचे दिए पैटर्न अनुसार अपना संभावित स्कोर निकालें:',
+      sectionType: 'table',
+      tableData: {
+        headers: ['पेपर / भाग', 'प्रश्नों की संख्या', 'अधिकतम अंक', 'अंक योजना (Marking Rule)'],
+        rows: [
+          ['पेपर 1 (Teaching & Research Aptitude)', '50 प्रश्न', '100 अंक', 'सही उत्तर: +2 अंक | गलत उत्तर: 0 (कोई नेगेटिव मार्किंग नहीं)'],
+          ['पेपर 2 (चयनित मुख्य विषय)', '100 प्रश्न', '200 अंक', 'सही उत्तर: +2 अंक | गलत उत्तर: 0 (कोई नेगेटिव मार्किंग नहीं)'],
+          ['कुल योग (Paper 1 + Paper 2)', '150 प्रश्न', '300 अंक', 'अवधि: 180 मिनट | ड्रॉप किए गए प्रश्नों पर NTA नियमानुसार अंक']
+        ]
+      }
+    },
+    {
+      id: 'ugc_net_dec_2026_ak_helpdesk',
+      title: 'NTA UGC NET Answer Key Portal & Helpdesk Support',
+      titleHi: 'UGC NET आंसर की पोर्टल एवं NTA हेल्पडेस्क संपर्क विवरण',
+      content: 'Official portal links and NTA helpline details if you encounter login or answer key display issues:',
+      contentHi: 'लॉगिन, रिस्पॉन्स शीट या उत्तर कुंजी मिलान से जुड़ी किसी तकनीकी समस्या के लिए नीचे दिए आधिकारिक माध्यमों का उपयोग करें:',
+      sectionType: 'table',
+      tableData: {
+        headers: ['माध्यम / विवरण', 'आधिकारिक जानकारी'],
+        rows: [
+          ['आंसर की / लॉगिन डायरेक्ट लिंक', 'https://examinationservices.nic.in/ExamSys27/Registration/Index.aspx'],
+          ['आधिकारिक वेबसाइट व पब्लिक नोटिस', 'https://ugcnet.nta.nic.in/'],
+          ['NTA हेल्पलाइन नंबर', '011-40759000 / 011-69227700 (सुबह 8:00 बजे से रात 10:00 बजे तक)'],
+          ['टोल-फ्री नंबर व ईमेल', '1800 180 4747 | ईमेल: ugcnet@nta.ac.in']
+        ]
+      }
+    }
+  ],
+  selectionProcess: [
+    'Computer Based Examination (CBT — Held on 14 to 18 Dec & 21 Dec 2026)',
+    'Provisional Answer Key & Recorded Response Sheet Verification',
+    'Online Answer Key Challenge Review by Subject Experts',
+    'Final Answer Key, Result & Cut-off Declaration for JRF, Assistant Professor & Ph.D.'
+  ],
+  selectionProcessHi: [
+    'कंप्यूटर आधारित परीक्षा (CBT — 14 से 18 दिसंबर व 21 दिसंबर 2026 को आयोजित)',
+    'प्रोविजनल उत्तर कुंजी एवं रिस्पॉन्स शीट का मिलान',
+    'अभ्यर्थियों की ऑनलाइन आपत्तियों की विषय विशेषज्ञों द्वारा समीक्षा',
+    'फाइनल आंसर की के आधार पर JRF, असिस्टेंट प्रोफेसर व Ph.D. परिणाम एवं कट-ऑफ घोषणा'
+  ],
+  requiredDocumentsHi: [
+    'UGC NET दिसंबर 2026 Application Number एवं Password (या जन्मतिथि लॉगिन विवरण)',
+    'परीक्षा विषय कोड, परीक्षा तिथि एवं शिफ्ट का विवरण (एडमिट कार्ड अनुसार)',
+    'किसी प्रश्न पर आपत्ति दर्ज करने हेतु प्रामाणिक संदर्भ पुस्तक / आधिकारिक स्रोत का PDF साक्ष्य',
+    'ऑनलाइन आपत्ति शुल्क भुगतान हेतु UPI / डेबिट कार्ड / क्रेडिट कार्ड / नेट बैंकिंग (यदि चैलेंज करें)'
+  ],
+  howToApplyHi: [
+    'चरण 1: सबसे पहले नीचे दिए गए डायरेक्ट लिंक (https://examinationservices.nic.in/ExamSys27/Registration/Index.aspx) पर क्लिक करें या आधिकारिक पोर्टल https://ugcnet.nta.nic.in/ खोलें।',
+    'चरण 2: लॉगिन पेज पर अपना Application Number, आवेदन के समय बनाया गया Password और स्क्रीन पर दिख रहा Security Pin दर्ज करके Sign In करें।',
+    'चरण 3: डैशबोर्ड पर "View Question Paper / Response Sheet" तथा "Answer Key Challenge" विकल्प खोलें।',
+    'चरण 4: प्रत्येक प्रश्न की Question ID के सामने अपनी Chosen Option ID और NTA की Correct Option ID का मिलान करें तथा PDF सुरक्षित सेव कर लें।',
+    'चरण 5: यदि किसी उत्तर पर आपत्ति हो तो NTA द्वारा निर्धारित समय-सीमा में प्रश्न चुनें, प्रामाणिक संदर्भ साक्ष्य अपलोड करें और निर्धारित शुल्क का ऑनलाइन भुगतान कर कन्फर्मेशन पेज सेव रखें।'
+  ],
+  directLinks: [
+    {
+      label: 'UGC NET Answer Key & Response Sheet Direct Link (NIC Portal)',
+      actionText: 'Answer Key Link',
+      url: 'https://examinationservices.nic.in/ExamSys27/Registration/Index.aspx',
+      isPrimary: true
+    },
+    {
+      label: 'UGC NET Official Portal & Public Notice (ugcnet.nta.nic.in)',
+      actionText: 'Official Website',
+      url: 'https://ugcnet.nta.nic.in/',
+      isPrimary: true
+    },
+    {
+      label: 'UGC NET दिसंबर 2026 एडमिट कार्ड व विषयवार परीक्षा शेड्यूल',
+      actionText: 'View Schedule',
+      url: '/ugc-net-december-2026-admit-card'
+    },
+    {
+      label: 'Join Official WhatsApp Channel',
+      actionText: 'Join WhatsApp',
+      url: 'https://whatsapp.com/channel/0029VbEOVh74dTnTUUmjcS0j'
+    },
+    {
+      label: 'Join Telegram Channel',
+      actionText: 'Join Telegram',
+      url: 'https://t.me/sarkarivacancynew'
+    }
+  ],
+  officialLinks: {
+    applyOnlineUrl: 'https://examinationservices.nic.in/ExamSys27/Registration/Index.aspx',
+    notificationPdfUrl: 'https://ugcnet.nta.nic.in/',
+    officialWebsiteUrl: 'https://ugcnet.nta.nic.in/'
+  },
+  faqs: [
+    {
+      q: 'Where can I check the UGC NET December 2026 Answer Key and Response Sheet?',
+      qHi: 'UGC NET दिसंबर 2026 की आंसर की व रिस्पॉन्स शीट किस लिंक से देखें?',
+      a: 'Candidates can log in at https://examinationservices.nic.in/ExamSys27/Registration/Index.aspx or visit ugcnet.nta.nic.in using their Application Number, Password, and Security Pin.',
+      aHi: 'अभ्यर्थी डायरेक्ट लिंक https://examinationservices.nic.in/ExamSys27/Registration/Index.aspx या आधिकारिक पोर्टल ugcnet.nta.nic.in पर Application Number, Password और Security Pin डालकर लॉगिन कर सकते हैं।'
+    },
+    {
+      q: 'How do I calculate my score using the UGC NET Answer Key?',
+      qHi: 'UGC NET आंसर की से अपने संभावित अंक (Score) की गणना कैसे करें?',
+      a: 'Match your Chosen Option ID against the Provisional Answer Key Correct Option ID for all 150 questions (Paper 1: 50, Paper 2: 100). Award +2 marks for each correct answer; there is no negative marking.',
+      aHi: 'अपनी रिस्पॉन्स शीट की Question ID व Chosen Option का मिलान प्रोविजनल आंसर की से करें। प्रत्येक सही उत्तर के +2 अंक जोड़ें; गलत उत्तर पर कोई नेगेटिव मार्किंग नहीं है।'
+    },
+    {
+      q: 'What if I forget my Application Number or Password while checking the UGC NET Answer Key?',
+      qHi: 'लॉगिन करते समय Password भूल जाने पर क्या करें?',
+      a: 'Use the "Forgot Password?" option on the examinationservices.nic.in login page via Security Question, Mobile OTP, or registered Email reset link.',
+      aHi: 'लॉगिन पेज पर उपलब्ध "Forgot Password?" विकल्प के माध्यम से पंजीकृत मोबाइल नंबर पर OTP या ईमेल रीसेट लिंक की सहायता से नया पासवर्ड बनाया जा सकता है।'
+    },
+    {
+      q: 'Whom should I contact if the UGC NET Response Sheet or Answer Key link shows an error?',
+      qHi: 'पोर्टल पर लॉगिन या रिस्पॉन्स शीट देखने में समस्या आए तो कहाँ संपर्क करें?',
+      a: 'Contact the NTA Helpdesk at 011-40759000 / 011-69227700, toll-free 1800 180 4747, or email ugcnet@nta.ac.in with your application number and issue details.',
+      aHi: 'किसी तकनीकी समस्या के लिए NTA हेल्पडेस्क नंबर 011-40759000 / 011-69227700, टोल-फ्री 1800 180 4747 अथवा ugcnet@nta.ac.in पर अपने आवेदन नंबर सहित संपर्क करें।'
+    }
+  ],
+  status: 'answer_key_out',
+  createdAt: '2026-12-27',
+  updatedAt: '2026-12-27'
+};
+
 export const ALL_SECTION_UPDATES_NOV_2026: VacancyItem[] = [
+  UGC_NET_DECEMBER_2026_ANSWER_KEY,
   AADHAAR_EMAIL_FREE_UPDATE_DEC_2026_NEWS,
   PM_SURYA_GHAR_MUFT_BIJLI_YOJANA_2026,
   RAJASTHAN_ITI_ADMISSION_2027_ONLINE_FORM,
