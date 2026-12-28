@@ -127,7 +127,7 @@ export const ContactUs: React.FC<ContactUsProps> = ({ lang, onBack }) => {
             <div>
               <strong className="block text-slate-900 font-bold">{isHi ? 'वेबसाइट (Website):' : 'Website:'}</strong>
               <a
-                href="https://sarkarivacancynews.com/"
+                href="https://sarkarivacancynews.com"
                 className="text-sky-700 hover:underline break-all font-medium"
               >
                 https://sarkarivacancynews.com

@@ -167,12 +167,15 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href="/sitemap.xml"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/sitemap-html"
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    onSelectPolicy('sitemap');
+                  }}
                   className="text-slate-600 hover:text-[#15803d] hover:underline transition"
                 >
-                  XML Sitemap
+                  {isHi ? 'साइटमैप (Sitemap)' : 'HTML Sitemap'}
                 </a>
               </li>
             </ul>

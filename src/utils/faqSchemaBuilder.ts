@@ -1059,6 +1059,9 @@ const buildFaqPageSchemaObject = ({
   let faqItems: DynamicFaqItem[];
 
   if (vacancy && vacancy.id) {
+    if (isSectionDeleted(vacancy, 'faqs')) {
+      return null;
+    }
     const canonicalUrl = buildCanonicalUrl({ vacancyId: vacancy.id });
     pageId = `${canonicalUrl}#faq`;
     faqItems = generateDynamicPostFaqs(vacancy);
@@ -1071,23 +1074,30 @@ const buildFaqPageSchemaObject = ({
     faqItems = getDefaultHomeFaqs(lang);
   }
 
+  const mainEntity = faqItems
+    .filter((item) => Boolean((isHi ? item.qHi || item.q : item.q) && (isHi ? item.aHi || item.a : item.a)))
+    .map((item) => ({
+      '@type': 'Question',
+      name: stripCleanText(isHi ? item.qHi || item.q : item.q || item.qHi),
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: stripCleanText(isHi ? item.aHi || item.a : item.a || item.aHi),
+      },
+    }));
+
+  if (mainEntity.length === 0) {
+    return null;
+  }
+
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     '@id': pageId,
-    mainEntity: faqItems
-      .filter((item) => Boolean((isHi ? item.qHi || item.q : item.q) && (isHi ? item.aHi || item.a : item.a)))
-      .map((item) => ({
-        '@type': 'Question',
-        name: stripCleanText(isHi ? item.qHi || item.q : item.q || item.qHi),
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: stripCleanText(isHi ? item.aHi || item.a : item.a || item.aHi),
-        },
-      })),
+    mainEntity,
   };
 };
 
 export const buildFaqPageJsonLd = (options: BuildFaqSchemaOptions = {}): string => {
-  return JSON.stringify(buildFaqPageSchemaObject(options), null, 2);
+  const obj = buildFaqPageSchemaObject(options);
+  return obj ? JSON.stringify(obj, null, 2) : '';
 };

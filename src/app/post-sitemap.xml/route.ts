@@ -60,6 +60,7 @@ export async function GET() {
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
       'Cache-Control': 'public, max-age=300, s-maxage=300, stale-while-revalidate=600',
+      'X-Robots-Tag': 'noindex, follow',
     },
   });
 }

@@ -128,7 +128,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
           <a
             href="/sitemap.xml"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer nofollow"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition"
           >
             <Globe className="w-3.5 h-3.5 text-emerald-400" />
@@ -138,7 +138,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
           <a
             href="/rss.xml"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer nofollow"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-xs font-bold transition"
           >
             <Rss className="w-3.5 h-3.5 text-orange-600" />
@@ -148,7 +148,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
           <a
             href="/robots.txt"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer nofollow"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-bold transition"
           >
             <FileText className="w-3.5 h-3.5 text-slate-600" />
@@ -157,7 +157,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
           <a
             href="/8f2c3a1e4d9b7e05a6c8b1d4e2f3a5b7.txt"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer nofollow"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold transition"
             title="IndexNow Key File"
           >

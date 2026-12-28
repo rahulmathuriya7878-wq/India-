@@ -91,9 +91,6 @@ export const metadata: Metadata = {
       'bAKCo-Lc77-L8y34N_6hBGgCnBeCRLdCr8Ev1R6Wspc',
     ],
     'google-adsense-account': 'ca-pub-3176571184961509',
-    'revisit-after': '1 days',
-    'rating': 'general',
-    'distribution': 'global',
   },
 };
 

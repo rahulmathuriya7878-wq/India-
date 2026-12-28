@@ -11,12 +11,13 @@ export interface UseDynamicFaqSchemaOptions {
   vacancies?: VacancyItem[];
   activePolicyView?: string | null;
   lang?: LanguageMode;
+  enabled?: boolean;
 }
 
 /**
  * Keeps `<script id="dynamic-faq-schema-ld" type="application/ld+json">` synchronized
- * with the active post's dynamic content FAQs (Admit Card, Result, Jobs, Schemes)
- * or category archive FAQs (Admit Card / Result sections) or default portal FAQs.
+ * with the active portal route's visible FAQs, and skips/cleans up on non-portal routes
+ * (such as `/photo-signature-resize-tool` which owns its own `@graph` FAQPage schema).
  */
 export function useDynamicFaqSchema({
   vacancy,
@@ -24,10 +25,11 @@ export function useDynamicFaqSchema({
   vacancies = [],
   activePolicyView = null,
   lang = 'hi',
+  enabled = true,
 }: UseDynamicFaqSchemaOptions): void {
   const faqJson = useMemo(() => {
-    if (activePolicyView && !vacancy) {
-      return null;
+    if (!enabled || (activePolicyView && !vacancy)) {
+      return '';
     }
 
     return buildFaqPageJsonLd({
@@ -37,15 +39,15 @@ export function useDynamicFaqSchema({
       lang,
       origin: getCanonicalOrigin(),
     });
-  }, [vacancy, selectedCategory, vacancies, activePolicyView, lang]);
+  }, [enabled, vacancy, selectedCategory, vacancies, activePolicyView, lang]);
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
     let faqScript = document.getElementById('dynamic-faq-schema-ld') as HTMLScriptElement | null;
 
-    if (!faqJson) {
+    if (!enabled || !faqJson) {
       if (faqScript) {
-        faqScript.textContent = '';
+        faqScript.remove();
       }
       return;
     }
@@ -57,5 +59,5 @@ export function useDynamicFaqSchema({
       document.head.appendChild(faqScript);
     }
     faqScript.textContent = faqJson;
-  }, [faqJson]);
+  }, [enabled, faqJson]);
 }

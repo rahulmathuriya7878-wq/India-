@@ -3,6 +3,7 @@ import { INITIAL_VACANCIES } from '@/data/mockVacancies';
 import { filterVacanciesByCategory } from '@/utils/categoryFilter';
 import { filterActivePostsWithinDays, toIso8601DateString } from '@/utils/dateUtils';
 import { buildFaqPageJsonLd } from '@/utils/faqSchemaBuilder';
+import { buildJobPostingJsonLd } from '@/utils/jobSchemaBuilder';
 import { getSocialOgImageUrl } from '@/utils/shareUtils';
 import {
   buildBreadcrumbSchema,
@@ -161,14 +162,16 @@ export function buildPortalSsrSchemas({
     : '';
 
   let ssrPageEntityJson = '';
+  let ssrJobPostingJson = '';
   if (matchedVacancy) {
     const postTitle = matchedVacancy.titleHi || matchedVacancy.title;
     const postUrl = `${CANONICAL_ORIGIN}/${encodeURIComponent(matchedVacancy.id)}`;
     const pubDate = toIso8601DateString(matchedVacancy.createdAt || '2026-11-10');
     const modDate = toIso8601DateString(matchedVacancy.updatedAt || matchedVacancy.createdAt || '2026-11-10');
+    const entityType = matchedVacancy.category === 'news' ? 'NewsArticle' : 'Article';
     ssrPageEntityJson = JSON.stringify({
       '@context': 'https://schema.org',
-      '@type': 'NewsArticle',
+      '@type': entityType,
       '@id': `${postUrl}#article`,
       mainEntityOfPage: {
         '@type': 'WebPage',
@@ -195,6 +198,15 @@ export function buildPortalSsrSchemas({
         },
       },
     }).replace(/</g, '\\u003c');
+
+    const jobSchemaRaw = buildJobPostingJsonLd({
+      vacancy: matchedVacancy,
+      lang: 'hi',
+      origin: CANONICAL_ORIGIN,
+    });
+    if (jobSchemaRaw) {
+      ssrJobPostingJson = jobSchemaRaw.replace(/</g, '\\u003c');
+    }
   } else if (policyParam && POLICY_META[policyParam]) {
     const pMeta = POLICY_META[policyParam];
     const policyUrl = `${CANONICAL_ORIGIN}${getPolicyPath(policyParam)}`;
@@ -240,7 +252,7 @@ export function buildPortalSsrSchemas({
     }).replace(/</g, '\\u003c');
   }
 
-  return { ssrBreadcrumbJson, ssrFaqJson, ssrPageEntityJson };
+  return { ssrBreadcrumbJson, ssrFaqJson, ssrPageEntityJson, ssrJobPostingJson };
 }
 
 export function getActiveVacancyBySlug(slug: string): VacancyItem | null {

@@ -2,105 +2,39 @@
 
 import { useEffect, useMemo } from 'react';
 import { LanguageMode, VacancyItem } from '../types';
-import { resolveJobSchemaDates } from '../utils/dateUtils';
-import { buildCanonicalUrl, DEFAULT_PRODUCTION_ORIGIN } from '../utils/seoCanonical';
+import { buildJobPostingJsonLd } from '../utils/jobSchemaBuilder';
 
 export interface UseDynamicJobSchemaOptions {
   vacancy: VacancyItem | null;
   lang?: LanguageMode;
   origin?: string;
+  enabled?: boolean;
 }
 
 /**
- * Dynamically builds (via useMemo) and injects/updates `<script id="dynamic-job-schema-ld" type="application/ld+json">`
- * in `document.head` (via useEffect) with strictly validated ISO 8601 `datePosted` and `validThrough` dates
- * for Google Rich Results compliance.
+ * Dynamically synchronizes `<script id="dynamic-job-schema-ld" type="application/ld+json">`
+ * in `document.head` using the shared SSR/CSR `buildJobPostingJsonLd` builder.
  */
 export function useDynamicJobSchema({
   vacancy,
   lang = 'hi',
   origin,
+  enabled = true,
 }: UseDynamicJobSchemaOptions): void {
   const jobSchemaJson = useMemo(() => {
-    if (!vacancy) return null;
-
-    const isHi = lang === 'hi';
-    const canonicalUrl = buildCanonicalUrl({ vacancyId: vacancy.id });
-    const baseOrigin = (origin || DEFAULT_PRODUCTION_ORIGIN).replace(/\/+$/, '');
-    const title = isHi ? vacancy.titleHi || vacancy.title : vacancy.title;
-    const description =
-      (isHi
-        ? vacancy.briefSummaryHi || vacancy.descriptionHi
-        : vacancy.briefSummary || vacancy.description) ||
-      `${title} - sarkarivacancynews.com`;
-
-    // Only recruitment job postings should emit JobPosting schema;
-    // admit cards, results, answer keys, exam dates, admissions, news, and schemes use NewsArticle/Article.
-    const isRecruitmentJob =
-      vacancy.category === 'latest_job' ||
-      vacancy.category === 'upcoming' ||
-      (vacancy.category as string) === 'job' ||
-      (vacancy.category as string) === 'ugc_net';
-
-    if (!isRecruitmentJob) {
-      return null;
-    }
-
-    const { datePosted, validThrough } = resolveJobSchemaDates(vacancy);
-    const orgName =
-      vacancy.departmentHi ||
-      vacancy.department ||
-      vacancy.organization ||
-      'Government Recruitment Board';
-    const orgUrl = vacancy.officialLinks?.officialWebsiteUrl || `${baseOrigin}/`;
-
-    const schemaPayload: Record<string, unknown> = {
-      '@context': 'https://schema.org/',
-      '@type': 'JobPosting',
-      '@id': `${canonicalUrl}#job`,
-      title,
-      description,
-      identifier: {
-        '@type': 'PropertyValue',
-        name: orgName,
-        value: vacancy.id,
-      },
-      datePosted,
-      validThrough,
-      employmentType: 'FULL_TIME',
-      directApply: Boolean(vacancy.officialLinks?.applyOnlineUrl),
-      applicantLocationRequirements: {
-        '@type': 'Country',
-        name: 'India',
-      },
-      hiringOrganization: {
-        '@type': 'Organization',
-        name: orgName,
-        sameAs: orgUrl,
-      },
-      jobLocation: {
-        '@type': 'Place',
-        address: {
-          '@type': 'PostalAddress',
-          addressRegion: vacancy.jobLocation || 'India',
-          addressCountry: 'IN',
-        },
-      },
-    };
-
-    return JSON.stringify(schemaPayload, null, 2);
-  }, [vacancy, lang, origin]);
+    if (!enabled || !vacancy) return null;
+    return buildJobPostingJsonLd({ vacancy, lang, origin });
+  }, [enabled, vacancy, lang, origin]);
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
 
-    // Remove legacy duplicate script if present so Rich Results sees a single canonical schema
     const legacyEl = document.getElementById('vacancy-job-posting-ld');
     if (legacyEl) {
       legacyEl.remove();
     }
 
-    if (!jobSchemaJson) {
+    if (!enabled || !jobSchemaJson) {
       const existing = document.getElementById('dynamic-job-schema-ld');
       if (existing) existing.remove();
       return;
@@ -114,12 +48,5 @@ export function useDynamicJobSchema({
       document.head.appendChild(scriptEl);
     }
     scriptEl.textContent = jobSchemaJson;
-
-    return () => {
-      const target = document.getElementById('dynamic-job-schema-ld');
-      if (target && !jobSchemaJson) {
-        target.remove();
-      }
-    };
-  }, [jobSchemaJson]);
+  }, [enabled, jobSchemaJson]);
 }

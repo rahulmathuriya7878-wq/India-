@@ -265,7 +265,7 @@ export default async function VacancySlugPage({ params }: SlugPageProps) {
     permanentRedirect(`/${encodeURIComponent(matchedVacancy.id)}`);
   }
 
-  const { ssrBreadcrumbJson, ssrFaqJson, ssrPageEntityJson } = buildPortalSsrSchemas({
+  const { ssrBreadcrumbJson, ssrFaqJson, ssrPageEntityJson, ssrJobPostingJson } = buildPortalSsrSchemas({
     activeVacancies,
     matchedVacancy,
     normalizedCat: matchedVacancy.category,
@@ -287,6 +287,13 @@ export default async function VacancySlugPage({ params }: SlugPageProps) {
           id="ssr-page-entity-schema-ld"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: ssrPageEntityJson }}
+        />
+      )}
+      {ssrJobPostingJson && (
+        <script
+          id="dynamic-job-schema-ld"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: ssrJobPostingJson }}
         />
       )}
       {ssrFaqJson && (

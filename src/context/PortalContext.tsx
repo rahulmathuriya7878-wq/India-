@@ -28,12 +28,13 @@ import {
   normalizePortalCategory,
 } from '../utils/categoryFilter';
 import { INITIAL_VACANCIES } from '../data/mockVacancies';
+import { mergeStoredVacanciesWithInitial } from '../utils/vacancyStorageMerge';
 import type { LastDateFilterMode, LastDateSortMode } from '../utils/lastDateFilter';
 import type { VacancyItem, CategoryType, LanguageMode } from '../types';
 
 export type PolicyViewType = 'privacy' | 'terms' | 'contact' | 'about' | 'disclaimer' | 'sitemap';
 
-const STORAGE_KEY_VACANCIES = 'raj_vacancies_v36';
+const STORAGE_KEY_VACANCIES = 'raj_vacancies_v37';
 
 export function getPortalSectionTitle(cat: string, lang: LanguageMode = 'hi'): string {
   const isHi = lang === 'hi';
@@ -102,13 +103,58 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     pathname !== '/photo-signature-resize-tool' &&
     pathname !== '/admin' &&
     !pathname?.startsWith('/admin/');
+  const initialRouteState = useMemo(() => {
+    const cleanPath = (pathname || '/').replace(/^\/+|\/+$/g, '');
+    if (
+      !cleanPath ||
+      cleanPath === 'photo-signature-resize-tool' ||
+      cleanPath === 'admin' ||
+      cleanPath.startsWith('admin/') ||
+      cleanPath.includes('.')
+    ) {
+      return {
+        selectedCategory: 'ALL' as CategoryType | 'ALL',
+        selectedVacancy: null as VacancyItem | null,
+        activePolicyView: null as PolicyViewType | null,
+      };
+    }
+    let decodedSlug = cleanPath;
+    try {
+      decodedSlug = decodeURIComponent(cleanPath);
+    } catch {}
+    const pathPolicy = resolvePolicyFromSlug(decodedSlug);
+    if (pathPolicy) {
+      return {
+        selectedCategory: 'ALL' as CategoryType | 'ALL',
+        selectedVacancy: null as VacancyItem | null,
+        activePolicyView: pathPolicy as PolicyViewType,
+      };
+    }
+    const pathCategory = resolveCategoryFromSlug(decodedSlug);
+    if (pathCategory) {
+      return {
+        selectedCategory: normalizePortalCategory(pathCategory),
+        selectedVacancy: null as VacancyItem | null,
+        activePolicyView: null as PolicyViewType | null,
+      };
+    }
+    const lower = decodedSlug.toLowerCase();
+    const matchedVacancy =
+      INITIAL_VACANCIES.find((v) => v.id === decodedSlug || v.id.toLowerCase() === lower) || null;
+    return {
+      selectedCategory: 'ALL' as CategoryType | 'ALL',
+      selectedVacancy: matchedVacancy,
+      activePolicyView: null as PolicyViewType | null,
+    };
+  }, [pathname]);
+
   const [lang] = useState<LanguageMode>('hi');
   const [deletedIds, setDeletedIds] = useState<string[]>([]);
   const [vacancies, setVacancies] = useState<VacancyItem[]>(INITIAL_VACANCIES);
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<CategoryType | 'ALL'>('ALL');
-  const [selectedVacancy, setSelectedVacancy] = useState<VacancyItem | null>(null);
-  const [activePolicyView, setActivePolicyView] = useState<PolicyViewType | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<CategoryType | 'ALL'>(initialRouteState.selectedCategory);
+  const [selectedVacancy, setSelectedVacancy] = useState<VacancyItem | null>(initialRouteState.selectedVacancy);
+  const [activePolicyView, setActivePolicyView] = useState<PolicyViewType | null>(initialRouteState.activePolicyView);
   const [isAlertSheetOpen, setIsAlertSheetOpen] = useState(false);
   const [isAlertSubscribed, setIsAlertSubscribed] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -152,7 +198,8 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         if (
           key &&
           ((key.startsWith('raj_vacancies_v') && key !== STORAGE_KEY_VACANCIES) ||
-            key.startsWith('raj_saved_ids_v'))
+            key.startsWith('raj_saved_ids_v') ||
+            key.startsWith('raj_offline_job_'))
         ) {
           localStorage.removeItem(key);
         }
@@ -173,63 +220,20 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     } catch {}
 
     try {
-      let loaded = INITIAL_VACANCIES;
+      let storedList: VacancyItem[] | null = null;
       const stored = localStorage.getItem(STORAGE_KEY_VACANCIES);
       if (stored) {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          loaded = parsed;
+          storedList = parsed;
         }
       }
 
-      let filteredLoaded = stripMediaFromOldPosts(
-        loaded.filter(
-          (v) =>
-            !initialDeleted.includes(v.id) &&
-            v.id !== 'ugc-net-2026-june' &&
-            v.id !== 'ugc-net-2026-dec' &&
-            v.id !== 'bsf-si-ldce-recruitment-2026' &&
-            v.id !== 'rajasthan-cet-2027-updated-recruitment' &&
-            v.id !== 'csir-npl-mts-recruitment-2026' &&
-            v.id !== 'indian-army-tes-57-recruitment-2026' &&
-            v.id !== 'rajasthan-police-constable-recruitment-2026' &&
-            v.id !== 'rajasthan-high-court-system-assistant-clerk-2026' &&
-            v.id !== 'rrc-nr-apprentice-recruitment-2026' &&
-            v.id !== 'dsssb-sweeper-chowkidar-recruitment-2026' &&
-            v.id !== 'ibps-so-specialist-officer-recruitment-2026' &&
-            v.id !== 'ssc-gd-constable-recruitment-2026'
-        ),
-        MEDIA_RETENTION_MAX_AGE_DAYS
-      );
-
-      INITIAL_VACANCIES.forEach((initItem) => {
-        if (!initialDeleted.includes(initItem.id)) {
-          if (!filteredLoaded.some((v) => v.id === initItem.id)) {
-            filteredLoaded = [initItem, ...filteredLoaded];
-          }
-        }
+      const merged = mergeStoredVacanciesWithInitial({
+        stored: storedList,
+        initialVacancies: INITIAL_VACANCIES,
+        deletedIds: initialDeleted,
       });
-
-      const merged = stripMediaFromOldPosts(
-        filteredLoaded.map((item) => {
-          const initMatch = INITIAL_VACANCIES.find((init) => init.id === item.id);
-          if (initMatch) {
-            return {
-              ...initMatch,
-              ...item,
-              officialLinks: initMatch.officialLinks || item.officialLinks,
-              handwrittenNotes: item.handwrittenNotes || initMatch.handwrittenNotes,
-              briefSummaryHi:
-                item.briefSummaryHi && item.briefSummaryHi.length > 30
-                  ? item.briefSummaryHi
-                  : initMatch.briefSummaryHi,
-              descriptionHi: initMatch.descriptionHi || item.descriptionHi,
-            };
-          }
-          return item;
-        }),
-        MEDIA_RETENTION_MAX_AGE_DAYS
-      );
       setVacancies(merged);
     } catch (e) {
       console.error('Failed to hydrate stored vacancies', e);
@@ -334,18 +338,20 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     []
   );
 
-  // Sync dynamic JSON-LD schemas
+  // Sync dynamic JSON-LD schemas (strictly scoped to main portal routes)
   useDynamicBreadcrumbSchema({
     lang,
     selectedCategory,
     selectedVacancy,
     activePolicyView,
+    enabled: isHomeRoute,
   });
 
   useDynamicJobSchema({
     vacancy: selectedVacancy,
     lang,
     origin: getCanonicalOrigin(),
+    enabled: isHomeRoute,
   });
 
   useDynamicFaqSchema({
@@ -354,6 +360,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     vacancies,
     activePolicyView,
     lang,
+    enabled: isHomeRoute,
   });
 
   // Update URL & <head> tags on client navigation (only on the main '/' portal route)

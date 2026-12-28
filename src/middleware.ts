@@ -315,9 +315,21 @@ export function middleware(request: NextRequest) {
       return NextResponse.redirect(new URL(`${rawPath}${nextUrl.search}`, CANONICAL_ORIGIN), 301);
     }
     const staticRes = NextResponse.next();
+    const lowerAssetPath = rawPath.toLowerCase();
     if (isPreviewMirrorHost) {
       staticRes.headers.set('X-Robots-Tag', 'noindex, nofollow');
-    } else if (!isLocalHost) {
+    } else if (
+      lowerAssetPath === '/manifest.webmanifest' ||
+      lowerAssetPath.endsWith('.ico')
+    ) {
+      staticRes.headers.set('X-Robots-Tag', 'noindex');
+    } else if (
+      lowerAssetPath === '/robots.txt' ||
+      lowerAssetPath.endsWith('.xml')
+    ) {
+      staticRes.headers.set('X-Robots-Tag', 'noindex, follow');
+    }
+    if (!isLocalHost && !isPreviewMirrorHost) {
       staticRes.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
     }
     return staticRes;

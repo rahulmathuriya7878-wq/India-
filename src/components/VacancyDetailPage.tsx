@@ -879,7 +879,6 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     // Dynamic Title & SEO
-    const originalTitle = document.title;
     const seoBaseTitle =
       editablePost.shortTitleHi || editablePost.shortTitle || postTitle;
     const cleanTitle = formatSeoTitle(seoBaseTitle);
@@ -887,7 +886,6 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
 
     // Dynamic Meta Description & OpenGraph Tags
     const metaDesc = document.querySelector('meta[name="description"]');
-    const originalDesc = metaDesc?.getAttribute('content') || '';
     const isSchemePost = editablePost.category === 'scheme';
     const isAdmissionMeta = editablePost.category === 'admission';
     const isAdmitPostMeta = editablePost.category === 'admit_card' || editablePost.status === 'admit_card_out';
@@ -924,12 +922,12 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
     const twImage = document.querySelector('meta[name="twitter:image"]');
     if (twImage) twImage.setAttribute('content', featuredThumbUrl);
 
-    // Meta keywords & viral tags injection for search engines & web crawlers
+    // Update post-specific keywords cleanly without non-standard spam tags or title/meta cleanup clobbering
     const activeTagsList = (editablePost.tags && Array.isArray(editablePost.tags) && editablePost.tags.length > 0)
       ? editablePost.tags.map(t => t.replace(/^#/, ''))
       : isUpRelatedPost(editablePost)
-      ? [cleanTitle, editablePost.organization || 'UP Govt', 'Uttar Pradesh', 'sarkarivacancynews.com', 'Sarkari Result']
-      : [cleanTitle, editablePost.organization || 'Rajasthan Govt', 'sarkarivacancynews.com', 'Sarkari Result', 'RPSC', 'RSMSSB'];
+      ? [cleanTitle, editablePost.organization || 'UP Govt', 'Uttar Pradesh', 'sarkarivacancynews.com']
+      : [cleanTitle, editablePost.organization || 'Rajasthan Govt', 'sarkarivacancynews.com'];
     const keywordsStr = activeTagsList.join(', ');
 
     let metaKeywords = document.querySelector('meta[name="keywords"]');
@@ -940,30 +938,12 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
     }
     metaKeywords.setAttribute('content', keywordsStr);
 
-    let metaNewsKeywords = document.querySelector('meta[name="news_keywords"]');
-    if (!metaNewsKeywords) {
-      metaNewsKeywords = document.createElement('meta');
-      metaNewsKeywords.setAttribute('name', 'news_keywords');
-      document.head.appendChild(metaNewsKeywords);
-    }
-    metaNewsKeywords.setAttribute('content', keywordsStr);
-
-    let metaViral = document.querySelector('meta[name="viral-tags"]');
-    if (!metaViral) {
-      metaViral = document.createElement('meta');
-      metaViral.setAttribute('name', 'viral-tags');
-      document.head.appendChild(metaViral);
-    }
-    metaViral.setAttribute('content', keywordsStr);
+    document.querySelector('meta[name="news_keywords"]')?.remove();
+    document.querySelector('meta[name="viral-tags"]')?.remove();
 
     // Dynamic Canonical URL injection for Google Search Indexing (Strict Self-Referential Canonical)
     const postCanonicalUrl = buildCanonicalUrl({ vacancyId: editablePost.id });
     applyCanonicalTag(postCanonicalUrl);
-
-    return () => {
-      document.title = originalTitle;
-      if (metaDesc) metaDesc.setAttribute('content', originalDesc);
-    };
   }, [vacancy.id, postTitle, editablePost]);
 
   // Previous and Next Post for navigation footer
@@ -1022,19 +1002,16 @@ export const VacancyDetailPage: React.FC<VacancyDetailPageProps> = ({
   const answerKeyBaseTitle = shortJobName.replace(/\s*(?:जारी|Released|Out)\s*$/i, '').trim() || shortJobName;
   const admitTitles = useMemo(() => getAdmitCardTitles(editablePost), [editablePost]);
 
-  // FAQs dynamically synchronized with page content & FAQPage JSON-LD
+  // FAQs dynamically synchronized 1:1 with visible DOM and FAQPage JSON-LD
   const faqList = useMemo(() => {
-    if (isAdmitOrResult) {
-      return generateDynamicPostFaqs(editablePost);
-    }
-    if (editablePost.faqs && editablePost.faqs.length > 0) {
-      return editablePost.faqs;
-    }
-    if (vacancy.faqs && vacancy.faqs.length > 0) {
-      return vacancy.faqs;
-    }
-    return generateDynamicPostFaqs(editablePost);
-  }, [isAdmitOrResult, editablePost, vacancy.faqs]);
+    const sourcePost =
+      editablePost.faqs && editablePost.faqs.length > 0
+        ? editablePost
+        : vacancy.faqs && vacancy.faqs.length > 0
+        ? { ...editablePost, faqs: vacancy.faqs }
+        : editablePost;
+    return generateDynamicPostFaqs(sourcePost);
+  }, [editablePost, vacancy.faqs]);
 
   const ADMIT_CARD_SECTION_ORDER = [
     'overview',

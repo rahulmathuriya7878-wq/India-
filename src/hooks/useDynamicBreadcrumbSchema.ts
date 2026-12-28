@@ -16,6 +16,7 @@ export interface UseDynamicBreadcrumbSchemaOptions {
   selectedCategory: string;
   selectedVacancy: VacancyItem | null;
   activePolicyView?: ActivePolicyType;
+  enabled?: boolean;
 }
 
 const POLICY_LABELS: Record<string, { hi: string; en: string }> = {
@@ -29,19 +30,25 @@ const POLICY_LABELS: Record<string, { hi: string; en: string }> = {
 
 /**
  * Dynamically updates <script id="dynamic-breadcrumb-schema-ld" type="application/ld+json">
- * in document <head> to match the active navigation hierarchy:
- * - Main Page: Home
- * - Category View: Home > Selected Category
- * - Full Job Post: Home > Category > Job Title
- * - Policy Page: Home > Policy Title
+ * in document <head> to match the active portal navigation hierarchy, and cleans up
+ * on standalone routes (such as `/photo-signature-resize-tool`) that define their own `@graph` BreadcrumbList.
  */
 export function useDynamicBreadcrumbSchema({
   lang,
   selectedCategory,
   selectedVacancy,
   activePolicyView = null,
+  enabled = true,
 }: UseDynamicBreadcrumbSchemaOptions): void {
   useEffect(() => {
+    if (typeof document === 'undefined') return;
+
+    if (!enabled) {
+      const existing = document.getElementById('dynamic-breadcrumb-schema-ld');
+      if (existing) existing.remove();
+      return;
+    }
+
     const origin = getCanonicalOrigin();
     const isHi = lang === 'hi';
 
@@ -90,5 +97,5 @@ export function useDynamicBreadcrumbSchema({
     }
 
     applyBreadcrumbSchema({ origin, lang });
-  }, [lang, selectedCategory, selectedVacancy, activePolicyView]);
+  }, [enabled, lang, selectedCategory, selectedVacancy, activePolicyView]);
 }
