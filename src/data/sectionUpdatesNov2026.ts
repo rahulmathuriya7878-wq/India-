@@ -3283,106 +3283,105 @@ export const RAJASTHAN_CET_12TH_ANSWER_KEY_2026: VacancyItem = {
 
 export const RAILWAY_GROUP_D_35600_VACANCY_2026_NEWS: VacancyItem = {
   id: 'railway-group-d-35600-vacancy-2026-news',
-  title: 'Railway Group D 35,600 Vacancy 2026 Approved: 15 Categories Post Breakup, NWR 1,354 Posts & Indent Schedule',
-  titleHi: 'रेलवे ग्रुप-D के 35,600 पदों पर जल्द आएगी भर्ती: रेल मंत्रालय ने दी मंजूरी, 15 श्रेणियों व उत्तर पश्चिम रेलवे (1,354 पद) का पूरा विवरण',
-  shortTitle: 'Railway Group D 35,600 Posts News 2026',
-  shortTitleHi: 'रेलवे ग्रुप-D 35,600 पदों पर जल्द भर्ती (मंजूरी मिली)',
+  title: 'Railway Group D Recruitment 2027 (35,600 Posts): 10th Pass Online Form, Apply 05 January to 03 February 2027',
+  titleHi: 'रेलवे ग्रुप डी में 35,600 पदों पर भर्ती 2027: योग्यता 10वीं पास, ऑनलाइन आवेदन 5 जनवरी से 3 फरवरी 2027 तक',
+  shortTitle: 'Railway Group D 35,600 Recruitment 2027',
+  shortTitleHi: 'रेलवे ग्रुप-D भर्ती 2027 (35,600 पद, 10वीं पास)',
   organization: 'Railway Board',
-  department: 'Railway Board, Ministry of Railways, Government of India',
-  departmentHi: 'रेलवे बोर्ड, रेल मंत्रालय, भारत सरकार',
-  advtNo: 'रेल मंत्रालय / रेलवे बोर्ड पद स्वीकृति सूचना 2026',
-  category: 'news',
+  department: 'Railway Recruitment Boards (RRBs), Ministry of Railways, Government of India',
+  departmentHi: 'रेलवे भर्ती बोर्ड (RRB), रेलवे बोर्ड, रेल मंत्रालय, भारत सरकार',
+  advtNo: 'RRB Level-1 (Group D) भर्ती 2026-27 — 35,600 पद',
+  category: 'latest_job',
   tags: [
-    'news',
-    'latest news',
-    'railway group d 35600 vacancy 2026',
-    'railway level 1 recruitment 2026',
+    'railway group d recruitment 2027',
+    'railway group d 35600 vacancy',
+    'rrb level 1 online form 2027',
+    '10th pass railway job 2027',
+    'rrbapply gov in group d 2027',
     'north western railway 1354 posts',
-    'rrb ajmer group d news',
-    '10th pass railway job'
+    'track maintainer pointsman vacancy 2027'
   ],
   isTrending: true,
   isHighDemand: true,
   isHot: true,
   isNew: true,
-  clicksCount: 19200,
-  savesCount: 4480,
-  totalPosts: '35,600 पद (रेलवे बोर्ड से स्वीकृत)',
+  clicksCount: 24600,
+  savesCount: 5840,
+  totalPosts: '35,600 पद (15 श्रेणियां)',
   postName: 'Railway Level-1 (Group D) — 15 Categories (Track Maintainer, Pointsman, Assistant S&T, C&W, Workshop & Others)',
   postNameHi: 'रेलवे लेवल-1 (ग्रुप-डी) — 15 श्रेणियां (ट्रैक मेंटेनर, पॉइंट्समैन, असिस्टेंट एसएंडटी, सीएंडडब्ल्यू, वर्कशॉप व अन्य)',
   qualification: ['10th', 'ITI/Diploma'],
-  qualificationDetails: '10th Pass / or ITI equivalent (detailed eligibility criteria will be released in the official RRB notification).',
-  qualificationDetailsHi: '10वीं पास / या ITI समकक्ष (विस्तृत पात्रता व नियम आधिकारिक RRB अधिसूचना जारी होने पर स्पष्ट होंगे)।',
-  briefSummary: 'The Railway Board (Ministry of Railways) has approved recruitment for 35,600 Level-1 (Group D) posts across 15 categories in 2026, including 1,354 posts for North Western Railway. Final indenting runs from 18 to 26 December 2026 before the nodal RRB process begins.',
-  briefSummaryHi: 'रेलवे में नौकरी की तैयारी कर रहे युवाओं के लिए बड़ी खबर है। रेल मंत्रालय (रेलवे बोर्ड) ने वर्ष 2026 में लेवल-1 (ग्रुप डी) श्रेणी के 35,600 पदों पर भर्ती को मंजूरी दे दी है। भर्ती 15 अलग-अलग श्रेणियों में होगी, जिसमें ट्रैक मेंटेनर (14,000) और पॉइंट्समैन (12,000) के पद सबसे अधिक हैं। उत्तर पश्चिम रेलवे के हिस्से में कुल 1,354 पद स्वीकृत किए गए हैं।',
-  description: 'Railway Group D (Level-1) 35,600 posts approved by Railway Board for 2026 across 15 categories. Check category-wise vacancies (Track Maintainer 14,000, Pointsman 12,000, Asst S&T 3,000), North Western Railway 1,354 posts, indent schedule (18–26 Dec), and inter-railway transfer rules.',
-  descriptionHi: 'रेलवे बोर्ड ने वर्ष 2026 में लेवल-1 (ग्रुप डी) के कुल 35,600 पदों को मंजूरी दे दी है और इन पदों पर भर्ती की अधिसूचना जल्द जारी की जा सकती है।\n\n• प्रमुख श्रेणियां: ट्रैक मेंटेनर (14,000), पॉइंट्समैन (12,000), असिस्टेंट एसएंडटी (3,000), असिस्टेंट सीएंडडब्ल्यू (1,300) और असिस्टेंट वर्कशॉप (1,300) सहित कुल 15 श्रेणियों में पद स्वीकृत हैं। शेष पद इलेक्ट्रिकल, इंजीनियरिंग, मैकेनिकल, जनरल और अकाउंट्स विभाग की विभिन्न श्रेणियों में रखे गए हैं।\n• उत्तर पश्चिम रेलवे (NWR) के हिस्से में 1,354 पद: जोनवार वितरण सूची के अनुसार उत्तर पश्चिम रेलवे के लिए लेवल-1 के कुल 1,354 पद स्वीकृत किए गए हैं। आदेश में आरआरबी अजमेर के लिए अलग से कुल पदों का आंकड़ा नहीं दिया गया है, बल्कि जोनवार स्वीकृत पदों का विवरण दिया गया है।\n• अब जोनल रेलवे भेजेंगे अंतिम मांग: सभी जोनल रेलवे और उत्पादन इकाइयों को तत्काल अंतिम इंडेंट तैयार कर ऑनलाइन इंडेंट मैनेजमेंट सिस्टम पोर्टल पर दर्ज करने के निर्देश दिए गए हैं। 18 से 22 दिसंबर तक इंडेंटिंग यूनिट, 23 से 24 दिसंबर तक पीसीपीओ (PCPO) और 24 से 26 दिसंबर तक आरआरबी (RRB) स्तर पर प्रक्रिया पूरी की जाएगी। 26 दिसंबर से नोडल आरआरबी की प्रक्रिया शुरू होगी।\n• इंटर रेलवे ट्रांसफर का भी हिसाब: बोर्ड के अनुसार स्वीकृत पदों में दो तरह की रिक्तियां शामिल हैं—पहली संबंधित जोन की अनुमानित रिक्तियों के अनुपात में और दूसरी इंटर रेलवे रिक्वेस्ट ट्रांसफर के लंबित आवेदनों के कारण बनने वाली रिक्तियां। ऐसे कर्मचारियों को नई भर्ती से अभ्यर्थियों के कार्यभार ग्रहण करने के बाद संबंधित जोन से अनिवार्य रूप से कार्यमुक्त करना होगा।',
-  jobLocation: 'भारतीय रेलवे के सभी जोन (उत्तर पश्चिम रेलवे: 1,354 पद)',
-  salary: 'Railway Level-1 Pay Matrix (आधिकारिक विज्ञप्ति अनुसार)',
-  salaryHi: 'लेवल-1 पे मैट्रिक्स (आधिकारिक अधिसूचना जारी होने पर स्पष्ट होगा)',
+  qualificationDetails: '10th Pass (Matriculation) from a recognized board (or equivalent ITI/NAC qualification as per official Railway Recruitment Board norms).',
+  qualificationDetailsHi: 'मान्यता प्राप्त बोर्ड से 10वीं पास (मैट्रिक उत्तीर्ण) या समकक्ष ITI/NAC योग्यता (रेलवे भर्ती बोर्ड के आधिकारिक CEN नियमों के अनुसार)।',
+  briefSummary: 'Railway Recruitment Board (RRB) has announced Railway Group D (Level-1) Recruitment 2027 for 35,600 posts across 15 categories. 10th pass candidates can apply online from 05 January 2027 to 03 February 2027 via rrbapply.gov.in.',
+  briefSummaryHi: 'भारतीय रेलवे में नौकरी की तैयारी कर रहे 10वीं पास युवाओं के लिए बड़ी खुशखबरी है। रेलवे बोर्ड द्वारा स्वीकृत लेवल-1 (ग्रुप डी) के कुल 35,600 पदों पर भर्ती के लिए ऑनलाइन आवेदन 5 जनवरी 2027 से शुरू होकर 3 फरवरी 2027 तक चलेंगे। भर्ती 15 अलग-अलग श्रेणियों (ट्रैक मेंटेनर 14,000, पॉइंट्समैन 12,000 व अन्य) में की जाएगी।',
+  description: 'Complete details of Railway Group D Recruitment 2027 for 35,600 Level-1 posts across 15 categories: 10th pass eligibility, online application dates from 05 January 2027 to 03 February 2027, category-wise post breakup (Track Maintainer 14,000, Pointsman 12,000, Asst S&T 3,000, NWR 1,354 posts), selection process, and rrbapply.gov.in apply link.',
+  descriptionHi: `रेलवे बोर्ड (रेल मंत्रालय) द्वारा स्वीकृत लेवल-1 (ग्रुप डी) श्रेणी के कुल 35,600 पदों पर भर्ती का आवेदन कार्यक्रम जारी हो गया है। इस भर्ती के अंतर्गत 10वीं पास अभ्यर्थी निर्धारित तिथियों में ऑनलाइन आवेदन कर सकेंगे।
+
+• कुल पद व विभाग: रेलवे लेवल-1 (ग्रुप डी) की 15 श्रेणियों में कुल 35,600 पद (देशभर के सभी रेलवे जोन, उत्तर पश्चिम रेलवे के 1,354 पद सहित)।
+• प्रमुख श्रेणियां: ट्रैक मेंटेनर (14,000), पॉइंट्समैन (12,000), असिस्टेंट एसएंडटी (3,000), असिस्टेंट सीएंडडब्ल्यू (1,300) और असिस्टेंट वर्कशॉप (1,300) सहित कुल 15 श्रेणियां।
+• शैक्षणिक योग्यता: मान्यता प्राप्त बोर्ड से 10वीं पास (मैट्रिक) या समकक्ष ITI/NAC।
+• ऑनलाइन आवेदन तिथियां: 05 जनवरी 2027 से प्रारंभ होकर 03 फरवरी 2027 तक (कुल 30 दिन की आवेदन अवधि)।
+• आवेदन प्रक्रिया: अभ्यर्थी रेलवे भर्ती बोर्ड के आधिकारिक आवेदन पोर्टल (rrbapply.gov.in) या अपने संबंधित क्षेत्रीय RRB वेबसाइट के माध्यम से ऑनलाइन फॉर्म भर सकेंगे। आवेदन से पूर्व रेलवे के आधिकारिक CEN नोटिफिकेशन में आयु सीमा, शुल्क, जोनवार रिक्तियां व चिकित्सा मानक (Medical Standard) अवश्य जांच लें।`,
+  jobLocation: 'All India (भारतीय रेलवे के सभी जोन — उत्तर पश्चिम रेलवे: 1,354 पद)',
+  salary: 'Railway Level-1 Pay Matrix (as per official RRB CEN notification)',
+  salaryHi: 'रेलवे लेवल-1 पे मैट्रिक्स (आधिकारिक RRB CEN विज्ञप्ति अनुसार)',
+  applicationMode: 'Online (https://www.rrbapply.gov.in/)',
   ageLimit: {
     min: 18,
     max: 33,
-    asOnDate: 'TBA',
-    relaxationNotes: 'Exact age limit will be notified in the official RRB Level-1 notification.',
-    relaxationNotesHi: 'आयु सीमा व छूट का सटीक विवरण आधिकारिक RRB अधिसूचना में जारी होगा।'
+    asOnDate: 'आधिकारिक RRB CEN विज्ञप्ति अनुसार',
+    relaxationNotes: 'Minimum age 18 years; exact upper age limit, cut-off date, and OBC/SC/ST/PwBD/Ex-Servicemen relaxation rules apply as per the official RRB Level-1 CEN notification.',
+    relaxationNotesHi: 'न्यूनतम आयु 18 वर्ष निर्धारित है। अधिकतम आयु सीमा, गणना तिथि तथा OBC/SC/ST/PwBD व भूतपूर्व सैनिक वर्गों को नियमानुसार छूट का विवरण आधिकारिक RRB CEN अधिसूचना अनुसार लागू होगा।'
   },
-  applicationFee: [],
+  applicationFee: [
+    { category: 'सामान्य / OBC / EWS वर्ग', amount: 'आधिकारिक RRB CEN विज्ञप्ति अनुसार (RRB पोर्टल देखें)' },
+    { category: 'SC / ST / महिला / दिव्यांग / भूतपूर्व सैनिक / EBC', amount: 'आधिकारिक RRB CEN विज्ञप्ति अनुसार' },
+    { category: 'भुगतान माध्यम (Payment Mode)', amount: 'ऑनलाइन (UPI / नेट बैंकिंग / डेबिट कार्ड / क्रेडिट कार्ड)' }
+  ],
   importantDates: [
-    { key: 'notificationDate', label: 'रेलवे बोर्ड द्वारा पद मंजूरी सूचना', value: 'दिसंबर 2026 (35,600 पद स्वीकृत)' },
-    { key: 'indentUnit', label: 'इंडेंटिंग यूनिट अंतिम इंडेंट प्रक्रिया', value: '18 से 22 दिसंबर 2026' },
-    { key: 'indentPcpo', label: 'पीसीपीओ (PCPO) स्तर पर प्रक्रिया', value: '23 से 24 दिसंबर 2026' },
-    { key: 'indentRrb', label: 'आरआरबी (RRB) स्तर पर प्रक्रिया', value: '24 से 26 दिसंबर 2026' },
-    { key: 'nodalRrbStart', label: 'नोडल आरआरबी की प्रक्रिया प्रारंभ', value: '26 दिसंबर 2026 से' },
-    { key: 'officialNoticeStatus', label: 'ऑनलाइन आवेदन व आधिकारिक विज्ञप्ति', value: 'जल्द जारी की जाएगी' }
+    { key: 'notificationDate', label: 'भर्ती अपडेट / विज्ञप्ति सूचना (Notification Date)', value: '2026-12-28' },
+    { key: 'applyStartDate', label: 'ऑनलाइन आवेदन प्रारंभ तिथि (Apply Start Date)', value: '2027-01-05' },
+    { key: 'applyLastDate', label: 'ऑनलाइन आवेदन अंतिम तिथि (Apply Last Date)', value: '2027-02-03' },
+    { key: 'feeLastDate', label: 'आवेदन शुल्क जमा अंतिम तिथि (Fee Last Date)', value: '2027-02-03' },
+    { key: 'examDate', label: 'परीक्षा तिथि (CBT Exam Date)', value: 'आधिकारिक RRB पोर्टल पर यथासमय घोषित' }
   ],
   overviewRows: [
-    { label: 'विभाग / बोर्ड (Department)', val: 'रेलवे बोर्ड, रेल मंत्रालय, भारत सरकार' },
-    { label: 'भर्ती श्रेणी (Post Level)', val: 'लेवल-1 (ग्रुप-डी) — 15 विभिन्न श्रेणियां' },
-    { label: 'कुल स्वीकृत पद (Total Approved)', val: '35,600 पद (देशभर के सभी रेलवे जोन)' },
-    { label: 'उत्तर पश्चिम रेलवे (NWR) पद', val: '1,354 पद स्वीकृत (RRB अजमेर हेतु अलग आंकड़ा नहीं)' },
-    { label: 'सबसे अधिक पद वाली श्रेणियां', val: 'ट्रैक मेंटेनर (14,000), पॉइंट्समैन (12,000), असिस्टेंट एसएंडटी (3,000)' },
-    { label: 'शैक्षणिक योग्यता (Qualification)', val: '10वीं पास / या ITI समकक्ष' },
-    { label: 'अंतिम इंडेंट प्रक्रिया (Indenting)', val: '18 से 26 दिसंबर 2026 (ऑनलाइन इंडेंट मैनेजमेंट सिस्टम)' },
-    { label: 'नोडल आरआरबी प्रक्रिया प्रारंभ', val: '26 दिसंबर 2026 से' },
-    { label: 'आधिकारिक आवेदन स्थिति', val: 'रेल मंत्रालय से मंजूरी मिली, विस्तृत अधिसूचना जल्द जारी होगी' }
+    { label: 'भर्ती बोर्ड / मंत्रालय', val: 'रेलवे भर्ती बोर्ड (RRB), रेल मंत्रालय, भारत सरकार' },
+    { label: 'पद का नाम (Post Name)', val: 'रेलवे लेवल-1 (ग्रुप डी) — 15 श्रेणियां' },
+    { label: 'कुल पद (Total Posts)', val: '35,600 पद (देशभर के सभी रेलवे जोन)' },
+    { label: 'शैक्षणिक योग्यता (Qualification)', val: '10वीं पास (मैट्रिक उत्तीर्ण)' },
+    { label: 'आवेदन प्रारंभ तिथि (Apply Start Date)', val: '05 जनवरी 2027 (05/01/2027)' },
+    { label: 'आवेदन अंतिम तिथि (Apply Last Date)', val: '03 फरवरी 2027 (03/02/2027)' },
+    { label: 'आवेदन माध्यम (Apply Mode)', val: 'ऑनलाइन (rrbapply.gov.in)' },
+    { label: 'उत्तर पश्चिम रेलवे (NWR) पद', val: '1,354 पद स्वीकृत' }
   ],
-  sectionOrder: [
-    'overview',
-    'latest_news',
-    'dates',
-    'custom_railway_group_d_15_categories_table',
-    'custom_railway_group_d_indent_schedule',
-    'custom_railway_group_d_nwr_transfer_info',
-    'official_notification',
-    'important_links',
-    'faqs'
-  ],
-  deletedSectionKeys: [
-    'application_fee',
-    'post_breakdown',
-    'qualification',
-    'age_limit',
-    'selection_process',
-    'postal_address',
-    'documents',
-    'how_to_apply'
+  postBreakdown: [
+    {
+      postName: 'Railway Level-1 (Group D) — 15 Categories',
+      postNameHi: 'रेलवे ग्रुप डी (लेवल-1) — ट्रैक मेंटेनर, पॉइंट्समैन व अन्य 15 श्रेणियां',
+      categoryOrSubjectHi: 'ट्रैक मेंटेनर: 14,000 | पॉइंट्समैन: 12,000 | असिस्टेंट एसएंडटी: 3,000 | अन्य श्रेणियां: 6,600',
+      postsCount: 35600,
+      qualification: '10th Pass (Matriculation) or equivalent as per RRB CEN norms',
+      qualificationHi: 'मान्यता प्राप्त बोर्ड से 10वीं पास (मैट्रिक) या समकक्ष योग्यता',
+      payLevel: 'Level-1 (7th CPC)'
+    }
   ],
   officialNotificationExcerpt: {
-    authority: 'रेलवे बोर्ड, रेल मंत्रालय, भारत सरकार',
-    refNo: 'Level-1 (Group D) 2026 — जोनवार एवं श्रेणीवार पद स्वीकृति',
-    date: 'इंडेंट प्रक्रिया: 18 से 26 दिसंबर 2026 | नोडल RRB प्रक्रिया: 26 दिसंबर से',
-    titleRed: 'रेलवे ग्रुप-D के 35,600 पदों पर जल्द आएगी भर्ती — 15 श्रेणियों में मंजूरी',
-    titleSubtitle: 'ट्रैक मेंटेनर: 14,000 | पॉइंट्समैन: 12,000 | असिस्टेंट एसएंडटी: 3,000 | उत्तर पश्चिम रेलवे (NWR): 1,354 पद',
-    body: 'रेलवे बोर्ड ने सभी जोनल रेलवे और उत्पादन इकाइयों को तत्काल अंतिम इंडेंट तैयार कर ऑनलाइन इंडेंट मैनेजमेंट सिस्टम पोर्टल पर दर्ज करने के निर्देश दिए हैं। स्वीकृत 35,600 पदों में संबंधित जोन की अनुमानित रिक्तियों तथा इंटर रेलवे रिक्वेस्ट ट्रांसफर के लंबित आवेदनों से बनने वाली रिक्तियां शामिल हैं। नई भर्ती के अभ्यर्थियों के कार्यभार ग्रहण करने के बाद इंटर रेलवे ट्रांसफर वाले कर्मचारियों को संबंधित जोन से अनिवार्य रूप से कार्यमुक्त करना होगा।'
+    authority: 'रेलवे भर्ती बोर्ड (RRB) — रेलवे बोर्ड, रेल मंत्रालय, भारत सरकार',
+    refNo: 'Level-1 (Group D) भर्ती 2026-27 — 35,600 पद',
+    date: 'ऑनलाइन आवेदन: 05 जनवरी 2027 से 03 फरवरी 2027 तक',
+    titleRed: 'रेलवे ग्रुप डी में 35,600 पदों पर भर्ती — योग्यता 10वीं पास, आवेदन 5 जनवरी से 3 फरवरी 2027 तक',
+    titleSubtitle: 'ट्रैक मेंटेनर: 14,000 | पॉइंट्समैन: 12,000 | असिस्टेंट एसएंडटी: 3,000 | उत्तर पश्चिम रेलवे: 1,354 पद',
+    body: 'रेलवे बोर्ड द्वारा स्वीकृत लेवल-1 (ग्रुप डी) की 15 श्रेणियों के कुल 35,600 पदों पर भर्ती हेतु 10वीं पास अभ्यर्थी 05 जनवरी 2027 से 03 फरवरी 2027 तक ऑनलाइन आवेदन कर सकेंगे। अंतिम इंडेंट प्रक्रिया (18 से 26 दिसंबर 2026) के पश्चात नोडल RRB द्वारा आवेदन पोर्टल (rrbapply.gov.in) पर विस्तृत जोनवार व श्रेणीवार नियम जारी किए जाएंगे।'
   },
   customSections: [
     {
       id: 'railway_group_d_15_categories_table',
       title: '15 Categories Approved Vacancies (Total: 35,600 Posts)',
       titleHi: '15 श्रेणियों में स्वीकृत 35,600 पदों का श्रेणीवार विवरण',
-      content: 'Category-wise approved Level-1 (Group D) posts by the Railway Board for 2026:',
-      contentHi: 'रेलवे बोर्ड द्वारा स्वीकृत लेवल-1 (ग्रुप-डी) की सभी 15 श्रेणियों के पदों की संख्या नीचे तालिका में दी गई है:',
+      content: 'Category-wise approved Level-1 (Group D) posts across 15 categories totaling 35,600 vacancies:',
+      contentHi: 'रेलवे लेवल-1 (ग्रुप-डी) की सभी 15 श्रेणियों में स्वीकृत 35,600 पदों की श्रेणीवार संख्या नीचे तालिका में दी गई है:',
       sectionType: 'table',
       tableData: {
         headers: ['क्र.सं.', 'पद का नाम (श्रेणी)', 'स्वीकृत पद'],
@@ -3402,81 +3401,131 @@ export const RAILWAY_GROUP_D_35600_VACANCY_2026_NEWS: VacancyItem = {
           ['13', 'असिस्टेंट एसएंडटी (Assistant S&T)', '3,000'],
           ['14', 'पॉइंट्समैन (Pointsman)', '12,000'],
           ['15', 'ट्रैक मेंटेनर (Track Maintainer)', '14,000'],
-          ['कुल', 'कुल स्वीकृत पद (Grand Total)', '35,600']
-        ]
-      }
-    },
-    {
-      id: 'railway_group_d_indent_schedule',
-      title: 'Zonal Railway & Nodal RRB Final Indent Schedule (18–26 December 2026)',
-      titleHi: 'जोनल रेलवे व आरआरबी द्वारा अंतिम मांग (Indent) प्रक्रिया का शेड्यूल',
-      content: 'Official internal indenting timeline issued to all Zonal Railways and Production Units:',
-      contentHi: 'सभी जोनल रेलवे और उत्पादन इकाइयों को ऑनलाइन इंडेंट मैनेजमेंट सिस्टम पोर्टल पर अंतिम इंडेंट दर्ज करने के लिए निम्नलिखित समय-सारिणी दी गई है:',
-      sectionType: 'table',
-      tableData: {
-        headers: ['प्रक्रिया का स्तर', 'निर्धारित तिथियां'],
-        rows: [
-          ['इंडेंटिंग यूनिट (Indenting Unit)', '18 से 22 दिसंबर 2026'],
-          ['पीसीपीओ (PCPO) स्तर', '23 से 24 दिसंबर 2026'],
-          ['आरआरबी (RRB) स्तर', '24 से 26 दिसंबर 2026'],
-          ['नोडल आरआरबी की प्रक्रिया प्रारंभ', '26 दिसंबर 2026 से']
+          ['कुल', 'कुल पद (Grand Total)', '35,600']
         ]
       }
     },
     {
       id: 'railway_group_d_nwr_transfer_info',
-      title: 'North Western Railway (1,354 Posts) & Inter-Railway Transfer Provision',
-      titleHi: 'उत्तर पश्चिम रेलवे के हिस्से में 1,354 पद व इंटर रेलवे ट्रांसफर का हिसाब',
-      content: 'Zone-wise allocation notes and pending inter-railway transfer adjustment details:',
-      contentHi: 'जोनवार वितरण सूची के अनुसार उत्तर पश्चिम रेलवे के लिए लेवल-1 के कुल 1,354 पद स्वीकृत किए गए हैं। इसमें विभिन्न विभागों की अलग-अलग श्रेणियों के पद शामिल हैं। हालांकि, आदेश में आरआरबी अजमेर के लिए अलग से कुल पदों का आंकड़ा नहीं दिया गया है—केवल जोनवार स्वीकृत पदों का विवरण दिया गया है।\n\nरिक्तियों में दो तरह की रिक्तियां शामिल हैं:\n1. संबंधित जोन की अनुमानित रिक्तियों के अनुपात में पद।\n2. इंटर रेलवे रिक्वेस्ट ट्रांसफर के लंबित आवेदनों के कारण बनने वाली रिक्तियां। ऐसे कर्मचारियों को नई भर्ती से अभ्यर्थियों के कार्यभार ग्रहण करने के बाद संबंधित जोन से अनिवार्य रूप से कार्यमुक्त करना होगा।',
+      title: 'North Western Railway (1,354 Posts) & Zone-wise Notes',
+      titleHi: 'उत्तर पश्चिम रेलवे (1,354 पद) एवं महत्वपूर्ण विभागीय बिंदु',
+      content: 'Zone-wise allocation notes and inter-railway transfer adjustment provision:',
+      contentHi: 'जोनवार वितरण सूची के अनुसार उत्तर पश्चिम रेलवे (North Western Railway) के लिए लेवल-1 के कुल 1,354 पद स्वीकृत किए गए हैं। स्वीकृत 35,600 पदों में संबंधित जोन की अनुमानित रिक्तियों तथा इंटर रेलवे रिक्वेस्ट ट्रांसफर के लंबित आवेदनों से बनने वाली रिक्तियां शामिल हैं। जोनवार व श्रेणीवार अंतिम रिक्ति तालिका आधिकारिक RRB CEN नोटिफिकेशन में प्रकाशित की जाएगी।',
       sectionType: 'alert_box'
     }
   ],
   latestNews: [
     {
+      id: 'railway-group-d-35600-apply-dates-2027',
+      date: '28 दिसंबर 2026',
+      badge: 'LATEST JOB UPDATE',
+      headline: 'रेलवे ग्रुप डी में 35,600 पदों पर भर्ती: योग्यता 10वीं पास, आवेदन 5 जनवरी से 3 फरवरी 2027 तक',
+      details: 'रेलवे बोर्ड द्वारा स्वीकृत लेवल-1 (ग्रुप डी) के 35,600 पदों पर ऑनलाइन आवेदन 05 जनवरी 2027 से प्रारंभ होकर 03 फरवरी 2027 तक चलेंगे। 10वीं पास अभ्यर्थी आधिकारिक पोर्टल rrbapply.gov.in पर आवेदन कर सकेंगे।',
+      linkUrl: 'https://www.rrbapply.gov.in/',
+      linkText: 'RRB Apply पोर्टल देखें',
+      isHighlighted: true
+    },
+    {
       id: 'railway-group-d-35600-approval-dec-2026',
       date: '19 दिसंबर 2026',
-      badge: 'BREAKING NEWS',
-      headline: 'रेलवे बोर्ड ने लेवल-1 (ग्रुप-डी) के 35,600 पदों पर भर्ती को दी मंजूरी — 26 दिसंबर से नोडल RRB प्रक्रिया शुरू',
-      details: 'रेल मंत्रालय ने 15 श्रेणियों में 35,600 पदों को स्वीकृति दी है, जिसमें ट्रैक मेंटेनर के 14,000 और पॉइंट्समैन के 12,000 पद शामिल हैं। उत्तर पश्चिम रेलवे के लिए 1,354 पद स्वीकृत हैं। 18 से 22 दिसंबर तक इंडेंटिंग यूनिट, 23 से 24 दिसंबर तक पीसीपीओ और 24 से 26 दिसंबर तक आरआरबी स्तर पर अंतिम इंडेंट प्रक्रिया पूरी की जाएगी।',
+      badge: '35,600 पद स्वीकृत',
+      headline: 'रेलवे बोर्ड ने 15 श्रेणियों में लेवल-1 के 35,600 पदों को दी थी मंजूरी',
+      details: 'रेल मंत्रालय ने ट्रैक मेंटेनर (14,000), पॉइंट्समैन (12,000), असिस्टेंट एसएंडटी (3,000) व उत्तर पश्चिम रेलवे के 1,354 पदों सहित कुल 35,600 पदों के लिए अंतिम इंडेंट प्रक्रिया पूरी कर भर्ती शेड्यूल तय किया।',
       linkUrl: 'https://www.rrbajmer.gov.in/',
       linkText: 'RRB अजमेर वेबसाइट देखें',
-      isHighlighted: true
+      isHighlighted: false
     }
   ],
-  selectionProcess: [],
-  selectionProcessHi: [],
+  selectionProcess: [
+    'Computer Based Test (CBT)',
+    'Physical Efficiency Test (PET)',
+    'Document Verification (DV)',
+    'Medical Examination as per Railway Standards'
+  ],
+  selectionProcessHi: [
+    'कंप्यूटर आधारित परीक्षा (CBT)',
+    'शारीरिक दक्षता परीक्षा (PET)',
+    'दस्तावेज सत्यापन (Document Verification)',
+    'रेलवे मानकों के अनुसार चिकित्सा परीक्षण (Medical Examination)'
+  ],
+  requiredDocumentsHi: [
+    '10वीं कक्षा (मैट्रिक) की अंकतालिका एवं प्रमाण पत्र (जन्मतिथि एवं योग्यता सत्यापन हेतु)',
+    'ITI / NAC प्रमाण पत्र (जहां पद विशेष के लिए लागू हो)',
+    'आधार कार्ड / वैध फोटो पहचान पत्र',
+    'जाति प्रमाण पत्र (OBC-NCL / SC / ST — निर्धारित केंद्रीय प्रारूप में, यदि लागू हो)',
+    'ईडब्ल्यूएस (EWS) आय एवं संपत्ति प्रमाण पत्र (यदि लागू हो)',
+    'नवीनतम पासपोर्ट साइज रंगीन फोटो व स्पष्ट हस्ताक्षर (निर्धारित आकार में)',
+    'सक्रिय ईमेल आईडी व मोबाइल नंबर (RRB OTP एवं लॉगिन हेतु)'
+  ],
+  howToApplyHi: [
+    'चरण 1: 05 जनवरी 2027 से रेलवे भर्ती बोर्ड के आधिकारिक आवेदन पोर्टल https://www.rrbapply.gov.in/ या अपने क्षेत्रीय RRB पोर्टल पर जाएं।',
+    'चरण 2: नए अभ्यर्थी "Create an Account" पर क्लिक करके मोबाइल नंबर व ईमेल OTP से पंजीकरण पूरा करें (पहले से खाता होने पर सीधे लॉगिन करें)।',
+    'चरण 3: रेलवे ग्रुप-डी (Level-1) 35,600 पद भर्ती लिंक चुनें और अपना संबंधित रेलवे जोन (RRB/RRC) व पद वरीयता सावधानीपूर्वक भरें।',
+    'चरण 4: व्यक्तिगत विवरण, 10वीं पास शैक्षणिक योग्यता, श्रेणी (Category) तथा आयु संबंधी जानकारी दर्ज करें।',
+    'चरण 5: निर्धारित प्रारूप में नवीनतम पासपोर्ट फोटो, हस्ताक्षर व आवश्यक दस्तावेज अपलोड कर ऑनलाइन आवेदन शुल्क जमा करें।',
+    'चरण 6: 03 फरवरी 2027 से पहले फॉर्म को फाइनल सबमिट करें और भविष्य के उपयोग हेतु आवेदन पत्र की PDF/प्रिंटआउट सुरक्षित रखें।'
+  ],
   directLinks: [
-    { label: 'RRB Ajmer Official Website (आधिकारिक अपडेट के लिए)', actionText: 'RRB Ajmer', url: 'https://www.rrbajmer.gov.in/', isPrimary: true },
-    { label: 'Join Official WhatsApp Channel (ताज़ा भर्ती अलर्ट)', actionText: 'Join WhatsApp', url: 'https://whatsapp.com/channel/0029VbEOVh74dTnTUUmjcS0j' },
-    { label: 'Join Telegram Channel', actionText: 'Join Telegram', url: 'https://t.me/sarkarivacancynew' }
+    {
+      label: 'RRB Apply Online Portal (ऑनलाइन आवेदन 05 जनवरी से 03 फरवरी 2027)',
+      actionText: 'Apply Online',
+      url: 'https://www.rrbapply.gov.in/',
+      isPrimary: true
+    },
+    {
+      label: 'RRB Ajmer Official Website (आधिकारिक जोन अपडेट)',
+      actionText: 'RRB Ajmer',
+      url: 'https://www.rrbajmer.gov.in/',
+      isPrimary: true
+    },
+    {
+      label: 'RRB Chandigarh Official Website (आधिकारिक पोर्टल)',
+      actionText: 'Official Website',
+      url: 'https://www.rrbcdg.gov.in/'
+    },
+    {
+      label: 'फोटो व सिग्नेचर रिसाइज टूल (ऑनलाइन फॉर्म के लिए तैयार करें)',
+      actionText: 'Resize Tool',
+      url: '/photo-signature-resize-tool'
+    },
+    {
+      label: 'Join Official WhatsApp Channel (ताज़ा भर्ती अलर्ट)',
+      actionText: 'Join WhatsApp',
+      url: 'https://whatsapp.com/channel/0029VbEOVh74dTnTUUmjcS0j'
+    },
+    {
+      label: 'Join Telegram Channel',
+      actionText: 'Join Telegram',
+      url: 'https://t.me/sarkarivacancynew'
+    }
   ],
   officialLinks: {
-    officialWebsiteUrl: 'https://www.rrbajmer.gov.in/'
+    applyOnlineUrl: 'https://www.rrbapply.gov.in/',
+    officialWebsiteUrl: 'https://www.rrbapply.gov.in/'
   },
   faqs: [
     {
-      q: 'How many Railway Group D (Level-1) posts have been approved for 2026?',
-      qHi: 'रेलवे ग्रुप-डी (लेवल-1) 2026 के लिए कुल कितने पदों को मंजूरी मिली है?',
-      a: 'The Railway Board has approved a total of 35,600 Level-1 (Group D) posts across 15 categories, with Track Maintainer (14,000) and Pointsman (12,000) having the highest number of posts.',
-      aHi: 'रेलवे बोर्ड ने 15 अलग-अलग श्रेणियों में कुल 35,600 पदों को मंजूरी दी है। इनमें ट्रैक मेंटेनर (14,000) और पॉइंट्समैन (12,000) के पदों की संख्या सबसे अधिक है।'
+      q: 'What are the online application dates for Railway Group D 35,600 Recruitment 2027?',
+      qHi: 'रेलवे ग्रुप डी 35,600 पदों पर भर्ती के लिए ऑनलाइन आवेदन कब से कब तक भरे जाएंगे?',
+      a: 'Online applications for Railway Group D (35,600 posts) will be accepted from 05 January 2027 to 03 February 2027 on the official RRB portal (rrbapply.gov.in).',
+      aHi: 'रेलवे ग्रुप डी (35,600 पद) भर्ती के लिए ऑनलाइन आवेदन 05 जनवरी 2027 से प्रारंभ होकर 03 फरवरी 2027 तक आधिकारिक पोर्टल rrbapply.gov.in पर स्वीकार किए जाएंगे।'
     },
     {
-      q: 'How many posts are approved for North Western Railway (NWR)?',
-      qHi: 'उत्तर पश्चिम रेलवे के हिस्से में कितने पद स्वीकृत किए गए हैं?',
-      a: 'A total of 1,354 Level-1 posts have been approved for North Western Railway in the zone-wise distribution list. Separate figures for RRB Ajmer are not listed in the order.',
-      aHi: 'जोनवार वितरण सूची के अनुसार उत्तर पश्चिम रेलवे के लिए कुल 1,354 पद स्वीकृत किए गए हैं। आदेश में आरआरबी अजमेर के लिए अलग से कुल पदों का आंकड़ा नहीं दिया गया है।'
+      q: 'What is the educational qualification required for Railway Group D 35,600 posts?',
+      qHi: 'रेलवे ग्रुप-डी के 35,600 पदों के लिए शैक्षणिक योग्यता क्या है?',
+      a: 'Candidates must have passed Class 10th (Matriculation) from a recognized board (or hold equivalent ITI/NAC as applicable per official RRB norms).',
+      aHi: 'अभ्यर्थी का मान्यता प्राप्त बोर्ड से 10वीं पास (मैट्रिक उत्तीर्ण) होना आवश्यक है (पदवार समकक्ष ITI/NAC नियम आधिकारिक RRB CEN विज्ञप्ति अनुसार लागू होंगे)।'
     },
     {
-      q: 'What is the qualification and final indent schedule for Railway Group D 35,600 posts?',
-      qHi: 'इस भर्ती की शैक्षणिक योग्यता और अंतिम इंडेंट प्रक्रिया का शेड्यूल क्या है?',
-      a: 'The qualification is 10th pass or ITI equivalent. Final indenting runs 18–22 Dec (Indenting Unit), 23–24 Dec (PCPO), 24–26 Dec (RRB), and Nodal RRB process begins from 26 December 2026.',
-      aHi: 'शैक्षणिक योग्यता 10वीं पास / या ITI समकक्ष रखी गई है। अंतिम इंडेंट प्रक्रिया 18 से 22 दिसंबर (इंडेंटिंग यूनिट), 23 से 24 दिसंबर (पीसीपीओ), 24 से 26 दिसंबर (आरआरबी) तक चलेगी और 26 दिसंबर से नोडल आरआरबी की प्रक्रिया शुरू होगी।'
+      q: 'How many total posts and categories are included in Railway Group D Recruitment 2027?',
+      qHi: 'रेलवे ग्रुप-डी भर्ती 2027 में कुल कितने पद और कौन-सी प्रमुख श्रेणियां शामिल हैं?',
+      a: 'A total of 35,600 Level-1 posts across 15 categories are included, led by Track Maintainer (14,000), Pointsman (12,000), Assistant S&T (3,000), Assistant C&W (1,300), and Assistant Workshop (1,300), with 1,354 posts approved for North Western Railway.',
+      aHi: 'इस भर्ती में 15 श्रेणियों के कुल 35,600 पद शामिल हैं, जिनमें ट्रैक मेंटेनर (14,000), पॉइंट्समैन (12,000), असिस्टेंट एसएंडटी (3,000), असिस्टेंट सीएंडडब्ल्यू (1,300) और असिस्टेंट वर्कशॉप (1,300) प्रमुख हैं। उत्तर पश्चिम रेलवे के लिए 1,354 पद स्वीकृत हैं।'
     }
   ],
-  status: 'upcoming',
+  status: 'active',
   createdAt: '2026-12-19',
-  updatedAt: '2026-12-19'
+  updatedAt: '2026-12-28'
 };
 
 export const RRB_NTPC_GRADUATE_ADMIT_CARD_2026: VacancyItem = {
@@ -5102,6 +5151,7 @@ export const UGC_NET_DECEMBER_2026_ANSWER_KEY: VacancyItem = {
 };
 
 export const ALL_SECTION_UPDATES_NOV_2026: VacancyItem[] = [
+  RAILWAY_GROUP_D_35600_VACANCY_2026_NEWS,
   UGC_NET_DECEMBER_2026_ANSWER_KEY,
   AADHAAR_EMAIL_FREE_UPDATE_DEC_2026_NEWS,
   PM_SURYA_GHAR_MUFT_BIJLI_YOJANA_2026,
@@ -5111,7 +5161,6 @@ export const ALL_SECTION_UPDATES_NOV_2026: VacancyItem[] = [
   IGNOU_JANUARY_2027_ADMISSION_VACANCY,
   RAJASTHAN_BEROJGARI_BHATTA_YOJANA_2026,
   RRB_NTPC_GRADUATE_ADMIT_CARD_2026,
-  RAILWAY_GROUP_D_35600_VACANCY_2026_NEWS,
   RAJASTHAN_CET_12TH_ANSWER_KEY_2026,
   RRC_ER_ACT_APPRENTICE_2026_NEWS,
   RAJASTHAN_WHATSAPP_EMITRA_2026_NEWS,
